@@ -1,4 +1,4 @@
-# Hauspost
+# Gastfibel
 
 Statische Vorschau für individuell gestaltete Gästemappen. Das fiktive Haus am See zeigt dieselben Gästeinformationen auf Deutsch, Englisch und Rumänisch.
 
@@ -8,7 +8,7 @@ Statische Vorschau für individuell gestaltete Gästemappen. Das fiktive Haus am
 
 ## Funktionen prüfen
 
-1. Öffne „Beispiel ansehen“ und wechsle zwischen den drei Sprachen.
+1. Wechsle die Sprache im Seitenkopf oder in der Mustermappe. Beide Menüs steuern die gesamte Seite.
 2. Prüfe die ausgewählte Sprache in der Druckvorschau. Der Browser kann die Mappe als PDF speichern.
 3. Öffne „Mappe anfragen“, trage Beispieldaten ein und erstelle den Anfragetext. Änderungen am Formular blenden den alten Entwurf aus.
 
