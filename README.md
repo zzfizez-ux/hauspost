@@ -17,3 +17,9 @@ Das Formular erzeugt nur einen kopierbaren Text im Browser. Es übermittelt kein
 ## Projektstand
 
 Vor dem Einsatz als Geschäftsseite müssen Kontaktweg, Anbieterangaben und Datenschutz geklärt und die Vorschauhinweise angepasst werden.
+
+## Kostenlose Willkommenskarte
+
+Der Abschnitt `#karte` erzeugt eine PNG-Datei mit 1200 × 1500 Pixeln im Browser. Die Karte übernimmt zunächst die Seitensprache. Nach einer eigenen Sprachauswahl bleibt die Karte in der gewählten Sprache. Freitext wird unverändert übernommen. Angaben zur Unterkunft werden weder an einen Server geschickt noch durch die Anwendung dauerhaft gespeichert.
+
+Beim Testen alle drei Farbvarianten und Sprachen, lange Namen, leere Zeitfelder und den Bilddownload prüfen. Die Karte enthält die Beispielunterkunft, solange das Namensfeld leer ist.
