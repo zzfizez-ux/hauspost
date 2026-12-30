@@ -21,6 +21,24 @@ dialog button,.btn{text-align:center}
 @media(max-width:580px){nav div a.btn{display:none}nav,nav div{gap:6px}footer{flex-wrap:wrap}#siteLang{font-size:14px}h1{font-size:clamp(34px,10.5vw,55px)}.paper h2{font-size:clamp(25px,7vw,35px)}.badge span{font-size:11px}}
 @media print{body:has(#demo[open])>*:not(#demo),body:has(#request[open])>*:not(#request){display:none!important}dialog[open]{margin:0 auto;max-width:100%;height:auto;max-height:none;overflow:visible;padding:0}article p{break-inside:avoid}article b{break-after:avoid}}
 .imprint{display:none}@media print{.imprint{display:block}}
+.try{display:inline-block;margin-top:22px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.studio{background:#e8eee3}
+#karte{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#karte h2{margin:14px 0}
+#karte p{margin:12px 0 20px}
+#karte .hint{font-size:14px;margin:6px 0 16px}
+#karte textarea{height:80px;margin-bottom:0;resize:vertical}
+#karte select{background:white;border:1px solid #96a79e;border-radius:6px;padding:12px;width:100%;margin-top:5px;font:16px Arial;color:inherit}
+.times,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#karte label{display:block;min-width:0}
+#karte input{min-width:0;max-width:100%}
+.preview{text-align:center}
+#postcard{display:block;width:min(100%,414px);height:auto;margin:0 auto 24px;box-shadow:0 12px 28px #133e3526}
+#cardStatus{font-size:14px;margin-top:8px}
+@media(max-width:800px){#karte{grid-template-columns:minmax(0,1fr);gap:30px}.grid{gap:26px}#karte p{max-width:none}}
+@media(max-width:410px){.choices{grid-template-columns:1fr}}
+@media print{.studio,.try{display:none!important}}
+#karte .more{background:transparent;color:#123e35;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
 </style>
 <nav><strong><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d95230" d="M1 12 16 1l15 11v17l-15 2L1 29Z"/><path fill="#faf7ed" d="M5 13q6 0 10 3v11q-5-3-10-3zm22 0q-6 0-10 3v11q5-3 10-3z"/></svg>Gastfibel</strong><div>
 <select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="siteLang"><option value="de">Deutsch</option>
@@ -35,6 +53,7 @@ dialog button,.btn{text-align:center}
 <div class="actions">
 <button onclick="showExample()" data-de="Beispiel ansehen   →" data-en="View sample →" data-ro="Vezi exemplul →">Beispiel ansehen   →</button><a class="link" href="#anfrage" data-de="Für 49 € anfragen" data-en="Request a guide for €49" data-ro="Solicită ghidul la 49 €">Für 49 € anfragen</a>
 </div>
+<a class="try" href="#karte" data-de="Kostenlose Willkommenskarte gestalten ↓" data-en="Create a free welcome card ↓" data-ro="Creează gratuit un mesaj de bun venit ↓">Kostenlose Willkommenskarte gestalten ↓</a>
 </div>
 <div class="stage">
 <div class="paper">
@@ -45,6 +64,33 @@ dialog button,.btn{text-align:center}
 <b data-de="49 €" data-en="€49" data-ro="49 €">49 €</b><span data-de="einmalig" data-en="one-off" data-ro="o singură dată">einmalig</span>
 </div>
 </div></main>
+<div class="studio">
+<section id="karte" aria-labelledby="cardTitle">
+<div class="inputs">
+<small data-de="Gratis · Ohne Anmeldung" data-en="Free · No sign-up" data-ro="Gratuit · Fără cont">Gratis · Ohne Anmeldung</small>
+<h2 id="cardTitle" data-de="Deine Willkommenskarte" data-en="Your welcome card" data-ro="Cardul tău de bun venit">Deine Willkommenskarte</h2>
+<p data-de="Gestalte einen Gruß für deine Gäste und speichere ihn als Bild. Die Angaben bleiben auf diesem Gerät." data-en="Create a greeting for your guests and save it as an image. Your details stay on this device." data-ro="Creează un mesaj pentru oaspeți și salvează-l ca imagine. Datele rămân pe acest dispozitiv.">Gestalte einen Gruß für deine Gäste und speichere ihn als Bild. Die Angaben bleiben auf diesem Gerät.</p>
+<label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input id="cardName" maxlength="40" autocomplete="off"></label>
+<div class="times">
+<label><span data-de="Anreise ab" data-en="Check-in from" data-ro="Sosire de la">Anreise ab</span><input id="arrival" type="time" value="15:00" required></label>
+<label><span data-de="Abreise bis" data-en="Check-out by" data-ro="Plecare până la">Abreise bis</span><input id="departure" type="time" value="10:00" required></label>
+</div>
+<label><span data-de="Persönlicher Hinweis (optional)" data-en="Personal note (optional)" data-ro="Mesaj personal (opțional)">Persönlicher Hinweis (optional)</span><textarea id="cardNote" rows="2" maxlength="140"></textarea></label>
+<p class="hint" data-de="Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen." data-en="Your own text stays in its original language. Leave out passwords and access codes." data-ro="Textul tău nu se traduce automat. Nu include parole sau coduri de acces.">Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen.</p>
+<div class="choices">
+<label><span data-de="Sprache der Karte" data-en="Card language" data-ro="Limba cardului">Sprache der Karte</span><select id="cardLanguage"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select></label>
+<label><span data-de="Farbwelt" data-en="Colour palette" data-ro="Culori">Farbwelt</span><select id="palette"><option value="forest" data-de="Tannenwald" data-en="Pine forest" data-ro="Pădure de brad">Tannenwald</option><option value="blue" data-de="Meeresblau" data-en="Ocean blue" data-ro="Albastru marin">Meeresblau</option><option value="clay" data-de="Terrakotta" data-en="Terracotta" data-ro="Teracotă">Terrakotta</option></select></label>
+</div>
+</div>
+<div class="preview">
+<canvas id="postcard" width="1200" height="1500" role="img"></canvas>
+<button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
+<div role="status" id="cardStatus"></div>
+<button type="button" class="more" onclick="showExample()" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
+</div>
+</section>
+</div>
+
 </head>
 <body>
 <div class="band"><section id="ablauf"><h2 data-de="Von der Notiz zur Gästemappe" data-en="From notes to guest guide" data-ro="De la notițe la ghid">Von der Notiz zur Gästemappe</h2>
@@ -141,12 +187,13 @@ function setLanguage(code) {
   draft.setAttribute('aria-label',t.draft);
   for (const field of [house,notes]) field.setCustomValidity('');
   if (!result.hidden) createDraft();
+  renderCard();
   try { localStorage.setItem('gastfibel-language',language); } catch {}
 }
 for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => setLanguage(event.target.value);
 let preferred;
 try { preferred = localStorage.getItem('gastfibel-language'); } catch {}
-setLanguage(preferred);
+
 function showExample() { demo.showModal(); }
 function check() {
   if (location.hash === '#anfrage' && !request.open) request.showModal();
@@ -178,6 +225,115 @@ copy.onclick = async () => {
     copy.textContent = strings[language].manual;
   }
 };
+// The card is drawn locally, without fetching or uploading guest information.
+const postcard = $('#postcard');
+const cardLocale = $('#cardLanguage');
+const palettes = {
+  forest:['#fff8e6','#103e35','#9dbdab','#3e7866','#e66b40'],
+  blue:['#f3f8f6','#163a59','#a4ccda','#467997','#eda643'],
+  clay:['#fff2e2','#662f29','#e8af83','#b65b42','#eb9134']
+};
+const cardWords = {
+  de:['Willkommen','Anreise ab','Abreise bis','Schön, dass ihr da seid!','Der Parkplatz ist links neben dem Haus.','Bitte beide Zeiten angeben.','Bild konnte nicht erstellt werden.'],
+  en:['Welcome','Check-in from','Check-out by','We’re glad you’re here!','Parking is to the left of the house.','Please enter both times.','Could not create the image.'],
+  ro:['Bine ați venit','Sosire de la','Plecare până la','Ne bucurăm că sunteți aici!','Parcarea este în stânga casei.','Completează ambele ore.','Imaginea nu a putut fi creată.']
+};
+let customLanguage = false;
+function wrapCardText(ctx, text, width) {
+  const lines = [];
+  let line = '';
+  for (const word of text.trim().split(/\s+/)) {
+    const next = line ? line+' '+word : word;
+    if (ctx.measureText(next).width <= width) { line = next; continue; }
+    if (line) lines.push(line);
+    line = '';
+    for (const char of word) {
+      if (line && ctx.measureText(line+char).width > width) { lines.push(line); line = ''; }
+      line += char;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function renderCard() {
+  if (!customLanguage) cardLocale.value = language;
+  const code = cardLocale.value;
+  const words = cardWords[code];
+  const name = $('#cardName').value.trim() || strings[code].example;
+  const note = $('#cardNote').value.trim() || words[3];
+  const times = [$('#arrival').value,$('#departure').value];
+  $('#cardName').placeholder = strings[code].example;
+  $('#cardNote').placeholder = cardWords[language][4];
+  $('#cardStatus').textContent = times.every(Boolean) ? '' : cardWords[language][5];
+  postcard.lang = code;
+  postcard.setAttribute('aria-label',[words[0],name,words[1],times[0],words[2],times[1],note].join(' · '));
+  const ctx = postcard.getContext('2d');
+  if (!ctx) { $('#cardStatus').textContent = cardWords[language][6]; return; }
+  const [paper,ink,far,near,sun] = palettes[$('#palette').value];
+  ctx.fillStyle = paper;
+  ctx.fillRect(0,0,1200,1500);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(38,38,1124,1424);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  function line(text,x,y,font,width) {
+    ctx.fillStyle = ink;
+    ctx.font = font;
+    ctx.fillText(text,x,y,width);
+  }
+  function block(text,y,size,rows,style) {
+    let lines;
+    do {
+      ctx.font = style+' '+size+'px Georgia, serif';
+      lines = wrapCardText(ctx,text,1010);
+      if (lines.length <= rows) break;
+      size -= 2;
+    } while (size > 14);
+    lines.forEach((value,i)=>line(value,600,y+(i-(lines.length-1)/2)*size*1.14,ctx.font,1010));
+  }
+  line(words[0].toLocaleUpperCase(code),600,130,'bold 38px Arial',1010);
+  block(name,297,110,2,'normal');
+  ctx.fillStyle = sun;
+  ctx.beginPath(); ctx.arc(765,590,115,0,Math.PI*2); ctx.fill();
+  function shape(color,points) {
+    ctx.fillStyle = color; ctx.beginPath();
+    for (const [x,y] of points) ctx.lineTo(x,y);
+    ctx.closePath(); ctx.fill();
+  }
+  shape(far,[[90,700],[348,465],[620,699],[916,554],[1110,715],[1110,880],[90,880]]);
+  shape(near,[[90,567],[530,800],[817,720],[1110,580],[1110,880],[90,880]]);
+  shape(ink,[[90,725],[604,843],[1110,704],[1110,880],[90,880]]);
+  for (const [x,y,h] of [[169,790,206],[251,809,142],[970,792,175],[1034,778,112]]) {
+    shape(ink,[[x-h*.28,y],[x,y-h],[x+h*.28,y]]);
+  }
+  ctx.fillStyle=paper; ctx.fillRect(475,718,170,104);
+  shape(sun,[[444,728],[560,635],[676,728]]);
+  ctx.fillStyle=ink; ctx.fillRect(542,759,36,64);
+  times.forEach((value,i)=>{
+    const x = 340+i*520;
+    line(words[i+1],x,969,'bold 36px Arial',480);
+    line(value || '—',x,1055,'74px Georgia',460);
+  });
+  ctx.fillRect(599,935,2,160);
+  block(note,1255,48,5,'italic');
+  line('Gastfibel',600,1405,'bold 31px Georgia',980);
+}
+for (const id of ['#cardName','#cardNote','#arrival','#departure','#palette']) $(id).oninput = renderCard;
+cardLocale.onchange = () => { customLanguage = true; renderCard(); };
+$('#saveCard').onclick = () => {
+  for (const id of ['#arrival','#departure']) if (!$(id).reportValidity()) return;
+  renderCard();
+  postcard.toBlob(blob => {
+    if (!blob) { $('#cardStatus').textContent = cardWords[language][6]; return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Gastfibel-'+cardLocale.value+'.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  },'image/png');
+};
+
 </script>
 </body>
 </html>
