@@ -125,6 +125,10 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 #request #editDraft{display:block;width:100%;margin-top:12px;background:#e4ecdf;color:#123e35}
 @media print{#request #editDraft,.fieldInfo{display:none!important}}
 #openPng{display:inline-block;padding:12px 4px;text-decoration:underline;text-underline-offset:4px;font-weight:bold;font-size:16px}
+#copyGuide{display:block;width:100%;min-height:44px;background:#e4ecdf;color:#123e35;padding:12px}
+#guideNotice:not(:empty){display:block;font-size:16px;margin-block:8px}
+#manualLink{margin-block:10px}
+@media print{.guideShare{display:none!important}}
 </style>
 </head>
 <body>
@@ -205,7 +209,11 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 <div class="row" style="margin-top:16px"><select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="lang"><option value="de">Deutsch</option>
 <option value="en">English</option>
 <option value="ro">Română</option></select></div>
-<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><article id="lakeGuide"><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
+<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><div class="guideShare">
+<button type="button" id="copyGuide" data-de="Link zum Muster kopieren" data-en="Copy sample link" data-ro="Copiază linkul exemplului">Link zum Muster kopieren</button>
+<span id="guideNotice" role="status"></span>
+<div hidden id="manualLink"><label for="guideUrl" data-de="Musterlink zum Kopieren" data-en="Sample link to copy" data-ro="Linkul exemplului pentru copiere">Musterlink zum Kopieren</label><input id="guideUrl" readonly type="text"></div>
+</div><article id="lakeGuide"><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
 <b data-de="Ankommen · ab 15 Uhr" data-en="Arrival · from 3 pm" data-ro="Sosire · de la ora 15:00">Ankommen · ab 15 Uhr</b><p data-de="Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder." data-en="Parking space 3 is to the left of the woodshed. A motion sensor lights up the path to the front door." data-ro="Locul de parcare nr. 3 este în stânga magaziei de lemne. Un senzor de mișcare aprinde lumina pe aleea spre intrare.">Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder.</p>
 <b data-de="WLAN &amp; Wärme" data-en="Wi-Fi &amp; heating" data-ro="Wi-Fi și încălzire">WLAN &amp; Wärme</b><p data-de="Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit." data-en="The Wi-Fi card is next to the reading lamp. Use the dial by the kitchen to adjust the underfloor heating. Allow about an hour for it to warm up." data-ro="Cartonașul cu datele Wi-Fi se află lângă lampa de citit. Reglați încălzirea prin pardoseală de la butonul rotativ de lângă bucătărie. Durează cam o oră până se încălzește.">Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit.</p>
 <b data-de="Unser Lieblingsweg" data-en="Our favourite walk" data-ro="Plimbarea noastră preferată">Unser Lieblingsweg</b><p data-de="Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg." data-en="Follow the gravel path behind the house towards the lake. Keep left and you’ll reach the little swimming jetty in ten minutes." data-ro="Urmați poteca de pietriș din spatele casei spre lac. Țineți stânga și în zece minute ajungeți la micul ponton.">Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg.</p>
@@ -357,8 +365,54 @@ saveText.onclick=()=>{
   draft.focus();draft.select();$('#draftStatus').textContent=strings[language].manual;
  }
 };
-function setLanguage(code) {
+let shareRevision=0;
+function resetGuideLink(){
+ shareRevision++;
+ $('#guideNotice').textContent='';
+ $('#manualLink').hidden=true;
+ $('#guideUrl').value='';
+}
+function selectedGuide(){
+ return $('#guideChoice').value==='city'?'city':'lake';
+}
+function syncAddress(){
+ if(!['https:','http:'].includes(location.protocol))return;
+ const url=new URL(location.href);
+ if(language==='de')url.searchParams.delete('lang');
+ else url.searchParams.set('lang',language);
+ if(demo.open)url.searchParams.set('guide',selectedGuide());
+ else url.searchParams.delete('guide');
+ if(url.href!==location.href){
+  try{history.replaceState(history.state,'',url.href)}catch{}
+ }
+}
+function sampleAddress(){
+ const url=new URL('https://zzfizez-ux.github.io/hauspost/');
+ url.searchParams.set('lang',language);
+ url.searchParams.set('guide',selectedGuide());
+ return url.href;
+}
+$('#copyGuide').onclick=async()=>{
+ resetGuideLink();
+ const stamp=shareRevision,link=sampleAddress();
+ try{
+  await navigator.clipboard.writeText(link);
+  if(stamp===shareRevision)$('#guideNotice').textContent=local('Musterlink kopiert.','Sample link copied.','Linkul exemplului a fost copiat.');
+ }catch{
+  if(stamp!==shareRevision)return;
+  $('#guideNotice').textContent=local('Bitte kopiere den markierten Link.','Copy the selected link.','Copiază linkul selectat.');
+  $('#manualLink').hidden=false;
+  const field=$('#guideUrl');
+  field.value=link;
+  field.focus();
+  field.select();
+ }
+};
+demo.onclose=()=>{resetGuideLink();syncAddress()};
+function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
+  if(writeAddress)syncAddress();
+  resetGuideLink();
   const t = strings[language];
   document.documentElement.lang = language;
   document.querySelectorAll('[data-de]').forEach(node => node.textContent = node.dataset[language]);
@@ -382,7 +436,7 @@ function setLanguage(code) {
 for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => setLanguage(event.target.value);
 
 
-function showExample() { demo.showModal(); demo.scrollTop=0; $('#guideChoice').focus(); }
+function showExample() { demo.showModal(); syncAddress(); demo.scrollTop=0; $('#guideChoice').focus(); }
 let requestTrigger=null;
 for(const link of document.querySelectorAll('a[href="#anfrage"]')){
  link.setAttribute('aria-haspopup','dialog');
@@ -404,6 +458,7 @@ request.onclose = () => {
     fromSample=false;
     $('#backToGuide').hidden=true;
     demo.showModal();
+    syncAddress();
     $('#sampleEnquiry').focus();
   }
   if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
@@ -608,6 +663,8 @@ function updateGuidePdf(){
  link.setAttribute('aria-label',link.dataset[language]+' · '+$(city?'#cityTitle':'#demoTitle').textContent+' · '+language.toUpperCase());
 }
 $('#guideChoice').onchange=()=>{
+ resetGuideLink();
+ syncAddress();
  updateGuidePdf();
  const city=$('#guideChoice').value==='city';
  $('#cityGuide').hidden=!city;
@@ -665,8 +722,23 @@ $('#transfer').onclick=()=>{
  request.scrollTop=0;
  $('#requestTitle').focus({preventScroll:true});
 };
-setLanguage(new URLSearchParams(location.search).get('lang') || 'de');
-check();
+function restoreAddress(initial=false){
+ const query=new URLSearchParams(location.search);
+ const guide=query.get('guide');
+ const lang=query.get('lang')||'de';
+ if(initial===true||lang!==language)setLanguage(lang,false);
+ if((guide==='lake'||guide==='city')&&location.hash!=='#anfrage'){
+  if(request.open){fromSample=false;request.close()}
+  $('#guideChoice').value=guide;
+  if(!demo.open)showExample();
+  $('#guideChoice').onchange();
+ }else{
+  if(demo.open)demo.close();
+  check();
+ }
+}
+window.addEventListener('popstate',restoreAddress);
+restoreAddress(true);
 </script>
 </body>
 </html>
