@@ -115,6 +115,15 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 .pdfFallback a{display:inline-block;padding:10px;text-decoration:underline}
 @media print{#guidePdf,.pdfFallback{display:none!important}}
 .scope{background:#edf1e8;padding:12px 16px;border-radius:12px;font-size:1rem;line-height:1.45}#request #second{width:100%;min-width:0}
+
+#request .fieldInfo{display:flex;gap:6px 12px;flex-wrap:wrap;margin:-9px 0 16px;align-items:baseline}
+#request .fieldInfo .error{margin:0;flex:1 1 11rem}
+#request .fieldInfo .error:empty{display:none}
+#request .count{margin-left:auto;font-size:14px;color:#425e55;font-variant-numeric:tabular-nums}
+#request .mandatory,#request .noteHelp{color:#425e55;font-size:15px;font-weight:400}
+#request .noteHelp{display:block;line-height:1.4;margin:4px 0 8px}
+#request #editDraft{display:block;width:100%;margin-top:12px;background:#e4ecdf;color:#123e35}
+@media print{#request #editDraft,.fieldInfo{display:none!important}}
 </style>
 </head>
 <body>
@@ -206,12 +215,12 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 <p data-de="Vorschau. Die Angaben bleiben auf diesem Gerät. Es wird nichts abgeschickt." data-en="Preview only. Your details stay on this device. Nothing is sent." data-ro="Previzualizare. Datele rămân pe acest dispozitiv. Nu se trimite nimic.">Vorschau. Die Angaben bleiben auf diesem Gerät. Es wird nichts abgeschickt.</p>
 <p class="scope" id="scope" data-de="Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra." data-en="One property · up to four PDF pages per language · one round of revisions. A second language is optional at no extra cost." data-ro="O proprietate · până la patru pagini PDF în fiecare limbă · o rundă de modificări. A doua limbă este opțională și inclusă în preț.">Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra.</p>
 <button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website und des Entwurfs" data-en="Website and draft language" data-ro="Limba site-ului și a cererii">Sprache der Website und des Entwurfs</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
-<label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input required maxlength="70" id="house" aria-describedby="houseError" placeholder="Haus am See"></label><span class="error" id="houseError"></span><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
+<label for="house"><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><input required maxlength="70" id="house" aria-describedby="houseError houseCount" placeholder="Haus am See"><div class="fieldInfo"><span class="error" id="houseError"></span><span class="count" id="houseCount"></span></div><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
 <option value="ro" data-de="Deutsch und Rumänisch" data-en="German and Romanian" data-ro="Germană și română">Deutsch und Rumänisch</option>
-</select></label><label><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span><textarea required id="notes" aria-describedby="notesError" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea></label><span class="error" id="notesError"></span><button data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
+</select></label><label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><button data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
 </form>
 <div hidden id="result">
-<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" readonly></textarea><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
+<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><button type="button" id="editDraft" data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</button><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
 <button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button></div></dialog>
 <div id="draftSheet" aria-hidden="true">
  <div class="sheetBrand">Gastfibel</div>
@@ -254,10 +263,18 @@ let language = 'de';
 const local=(de,en,ro)=>({de,en,ro})[language];
 const feedback=$('#feedback'), styleChoice=$('#reference'),saveText=$('#saveText');
 let revision=0,attempted=false,fromSample=false;
+function updateCounts(){
+ for(const f of [house,notes]){
+  const n=f.value.length,limit=f.maxLength;
+  $('#'+f.id+'Count').textContent=local(n+' von '+limit+' Zeichen',n+' of '+limit+' characters',n+' din '+limit+' caractere');
+ }
+}
 function validate(){
  let first=null;
  for(const f of [house,notes]){
-  const msg=!f.value.trim()?strings[language].required:f.value.length>f.maxLength?local('Text zu lang.','Text too long.','Text prea lung.'):'';
+  const msg=!f.value.trim()?(f===house
+   ?local('Gib den Namen der Unterkunft ein.','Enter the property name.','Introdu numele proprietății.')
+   :local('Nenne mindestens ein Thema, z. B. Parken.','Add at least one topic, such as parking.','Adaugă cel puțin un subiect, de exemplu parcarea.')):f.value.length>f.maxLength?local('Text zu lang.','Text too long.','Text prea lung.'):'';
   f.setCustomValidity(msg);
   f.setAttribute('aria-invalid',String(!!msg));
   $('#'+f.id+'Error').textContent=msg;
@@ -276,6 +293,7 @@ function createDraft(){
  $('#draftStatus').textContent=local('Entwurf bereit. Nichts gesendet.','Draft ready. Nothing sent.','Cererea este pregătită. Nu s-a trimis nimic.');
 }
 function invalidate(){
+ updateCounts();
  revision++;
  result.hidden=true;
  draft.value='';
@@ -303,6 +321,9 @@ $('#sampleEnquiry').onclick=()=>{
  $('#requestTitle').focus();
 };
 $('#backToGuide').onclick=()=>request.close();
+$('#editDraft').onclick=()=>{
+ if(!result.hidden)house.focus();
+};
 $('#printDraft').onclick=()=>{
  if(!request.open||result.hidden||!draft.value)return;
  if(typeof window.print==='function'){
@@ -347,6 +368,7 @@ function setLanguage(code) {
   $('.paper img').alt = t.art;
   house.placeholder = t.example;
   notes.placeholder = t.hint;
+  updateCounts();
   draft.setAttribute('aria-label',t.draft);
   $('#draftLang').value=language;
   if(attempted)validate();
@@ -358,8 +380,20 @@ for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => set
 
 
 function showExample() { demo.showModal(); demo.scrollTop=0; $('#guideChoice').focus(); }
+let requestTrigger=null;
+for(const link of document.querySelectorAll('a[href="#anfrage"]')){
+ link.setAttribute('aria-haspopup','dialog');
+ link.setAttribute('aria-controls','request');
+ link.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0)requestTrigger=link;
+ });
+}
 function check() {
-  if(location.hash==='#anfrage'){if(!request.open) request.showModal()}else if(request.open)request.close();
+  if(location.hash==='#anfrage'){if(!request.open){
+    request.showModal();
+    request.scrollTop=0;
+    $('#requestTitle').focus({preventScroll:true});
+  }}else if(request.open)request.close();
 }
 request.onclose = () => {
   if(request.open)return;
@@ -370,6 +404,10 @@ request.onclose = () => {
     $('#sampleEnquiry').focus();
   }
   if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
+  if(requestTrigger){
+    requestTrigger.focus({preventScroll:true});
+    requestTrigger=null;
+  }
 };
 window.onhashchange = check;
 // The card is drawn locally, without fetching or uploading guest information.
