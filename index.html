@@ -153,6 +153,9 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 .dataInfo summary{padding:10px 0;font-weight:bold;font-size:16px}
 .dataInfo a{font-size:16px}
 @media print{.dataInfo,.dataJump{display:none!important}}
+#karte :is(#saveCardPdf,#saveCard){display:block;width:min(100%,414px);margin:10px auto}
+#karte #saveCard{background:#e4ecdf;color:#123e35}
+#openCardPdf,#openPng{display:inline-block;padding:12px 0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -209,6 +212,8 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 </div>
 <div class="preview">
 <canvas id="postcard" width="1200" height="1500" role="img"></canvas>
+<button id="saveCardPdf" type="button" data-de="Karte als A4-PDF speichern ↓" data-en="Save card as A4 PDF ↓" data-ro="Salvează cardul ca PDF A4 ↓">Karte als A4-PDF speichern ↓</button>
+<div id="pdfCardFallback" hidden><a id="openCardPdf" target="_blank" rel="noopener noreferrer" data-de="PDF öffnen (neuer Tab)" data-en="Open PDF (new tab)" data-ro="Deschide PDF-ul (filă nouă)">PDF öffnen (neuer Tab)</a></div>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
 <div id="pngFallback" hidden><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
 <button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite"></div>
@@ -527,7 +532,7 @@ const cardWords = {
 };
 let customLanguage = false;
 // Gastfibel 17. Coordinates are in the 1200 x 1500 export canvas.
-let cardRenderId=0, pngUrl=null;
+let cardRenderId=0, cardFileUrl=null;
 function cardLines(ctx,source,width,locale){
  const lines=[];
  const measure=s=>ctx.measureText(s).width;
@@ -579,11 +584,13 @@ function cardMessage(i){
 }
 function renderCard() {
   cardRenderId++;
-  if(pngUrl){
+  if(cardFileUrl){
+   $('#pdfCardFallback').hidden=true;
+   $('#openCardPdf').removeAttribute('href');
    $('#pngFallback').hidden=true;
    $('#openPng').removeAttribute('href');
-   const previous=pngUrl;
-   pngUrl=null;
+   const previous=cardFileUrl;
+   cardFileUrl=null;
    setTimeout(()=>URL.revokeObjectURL(previous),30000);
   }
   let invalid=null;
@@ -669,34 +676,72 @@ for(const id of ['#cardName','#cardNote','#arrival','#departure','#palette']){
  if(id==='#cardNote'||id==='#cardName')input.setAttribute('aria-describedby','cardStatus');
 }
 cardLocale.onchange=()=>{customLanguage=true;renderCard()};
-$('#saveCard').onclick=()=>{
+// One A4 sheet. Embed only the rendered pixels, never interpolate user text into PDF syntax.
+function makeCardPdf(jpeg){
+ const parts=[],offsets=[0],encoder=new TextEncoder();
+ let length=0;
+ function add(value){
+  const bytes=typeof value==='string'?encoder.encode(value):value;
+  parts.push(bytes);
+  length+=bytes.byteLength;
+ }
+ function object(dict,stream){
+  const id=offsets.length;
+  offsets.push(length);
+  add(id+' 0 obj\n<< '+dict);
+  if(stream){
+   add(' /Length '+stream.byteLength+' >>\nstream\n');
+   add(stream);
+   add('\nendstream');
+  }else add(' >>');
+  add('\nendobj\n');
+ }
+ add('%PDF-1.4\n%âãÏÓ\n');
+ object('/Type /Catalog /Pages 2 0 R');
+ object('/Type /Pages /Count 1 /Kids [3 0 R]');
+ object('/Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Card 4 0 R >> >> /Contents 5 0 R');
+ object('/Type /XObject /Subtype /Image /Width 1200 /Height 1500 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpeg);
+ object('',encoder.encode('q 448 0 0 560 73.64 140.945 cm /Card Do Q'));
+ const start=length;
+ add('xref\n0 6\n0000000000 65535 f \n');
+ for(const n of offsets.slice(1))add(String(n).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function exportCard(pdf){
  const status=$('#cardStatus');
  for(const id of ['#arrival','#departure']){
   if(!$(id).reportValidity()){status.textContent=cardWords[language][5];return}
  }
  const problem=renderCard();
  if(problem){problem.focus();return}
- const stamp=cardRenderId,filename='Gastfibel-'+cardLocale.value+'.png';
+ const stamp=cardRenderId,filename='Gastfibel-'+cardLocale.value+(pdf?'-A4.pdf':'.png');
+ const mime=pdf?'image/jpeg':'image/png';
+ const message=i=>pdf?cardMessage(i).replace('PNG','PDF'):cardMessage(i);
  const error=()=>{if(stamp===cardRenderId)status.textContent=cardWords[language][6]};
- status.textContent=cardMessage(2);
+ status.textContent=message(2);
  try{
-  postcard.toBlob(blob=>{
+  postcard.toBlob(async blob=>{
    if(stamp!==cardRenderId)return;
-   if(!blob||blob.type!=='image/png'||!blob.size){error();return}
+   if(!blob||blob.type!==mime||!blob.size){error();return}
    try{
+    if(pdf)blob=makeCardPdf(new Uint8Array(await blob.arrayBuffer()));
+    if(stamp!==cardRenderId)return;
     const a=document.createElement('a');
-    pngUrl=URL.createObjectURL(blob);
-    a.href=pngUrl;
-    $('#openPng').href=pngUrl;
-    $('#pngFallback').hidden=false;
+    cardFileUrl=URL.createObjectURL(blob);
+    a.href=cardFileUrl;
+    $(pdf?'#openCardPdf':'#openPng').href=cardFileUrl;
+    $(pdf?'#pdfCardFallback':'#pngFallback').hidden=false;
     a.download=filename;
     document.body.appendChild(a);
     try{a.click()}finally{a.remove()}
-    if(stamp===cardRenderId)status.textContent=cardMessage(3);
+    if(stamp===cardRenderId)status.textContent=message(3);
    }catch{error()}
-  },'image/png');
+  },mime,0.96);
  }catch{error()}
 };
+$('#saveCard').onclick=()=>exportCard(false);
+$('#saveCardPdf').onclick=()=>exportCard(true);
 function updateGuidePdf(){
  const city=$('#guideChoice').value==='city';
  const file='Gastfibel-'+(city?'city':'lake')+'-'+language+'.pdf';
@@ -724,7 +769,9 @@ $('#printCard').onclick=()=>{
  const issue=renderCard();
  if(issue){issue.focus();return}
  document.body.classList.add('printCard');
- try{window.print()}finally{document.body.classList.remove('printCard')}
+ try{window.print()}catch{
+  $('#cardStatus').textContent=local('Drucken nicht verfügbar. Speichere die Karte als A4-PDF.','Printing unavailable. Save the card as an A4 PDF.','Tipărirea nu este disponibilă. Salvează cardul ca PDF A4.');
+ }finally{document.body.classList.remove('printCard')}
 };
 // Only update values still owned by the last explicit card transfer.
 let picked=false, importedName=null, importedNotes=null, importedTimes=null;
