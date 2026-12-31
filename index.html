@@ -408,7 +408,16 @@ form.onsubmit=e=>{
  createDraft();focusRequestField(draft);
 };
 $('#draftLang').onchange=e=>setLanguage(e.target.value);
+// Only the selected public sample is part of navigation history.
+let returningToSample=false;
 $('#sampleEnquiry').onclick=()=>{
+ if(!demo.open)return;
+ syncAddress();
+ if(['https:','http:'].includes(location.protocol)){
+  const url=new URL(location.href);
+  url.hash='anfrage';
+  try{history.pushState({gastfibelSample:selectedGuide()},'',url.href)}catch{}
+ }
  fromSample=true;
  styleChoice.value=$('#guideChoice').value;
  if(!result.hidden)createDraft();
@@ -467,7 +476,7 @@ function syncAddress(){
  const url=new URL(location.href);
  if(language==='de')url.searchParams.delete('lang');
  else url.searchParams.set('lang',language);
- if(demo.open)url.searchParams.set('guide',selectedGuide());
+ if(demo.open||fromSample)url.searchParams.set('guide',selectedGuide());
  else url.searchParams.delete('guide');
  if(url.href!==location.href){
   try{history.replaceState(history.state,'',url.href)}catch{}
@@ -495,7 +504,11 @@ $('#copyGuide').onclick=async()=>{
   field.select();
  }
 };
-demo.onclose=()=>{resetGuideLink();syncAddress()};
+demo.onclose=()=>{
+ if(demo.open)return;
+ resetGuideLink();
+ if(!request.open)syncAddress();
+};
 function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
   if(writeAddress)syncAddress();
@@ -545,11 +558,17 @@ request.onclose = () => {
   if(fromSample){
     fromSample=false;
     $('#backToGuide').hidden=true;
+    if(history.state?.gastfibelSample===selectedGuide()&&location.hash==='#anfrage'){
+      returningToSample=true;
+      history.back();
+      return;
+    }
     demo.showModal();
     syncAddress();
     $('#sampleEnquiry').focus();
   }
   if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
+  if(demo.open)$('#guideChoice').onchange();
   if(requestTrigger){
     requestTrigger.focus({preventScroll:true});
     requestTrigger=null;
@@ -873,14 +892,24 @@ $('#transfer').onclick=()=>{
 function restoreAddress(initial=false){
  const query=new URLSearchParams(location.search);
  const guide=query.get('guide');
+ const sample=guide==='lake'||guide==='city';
+ const enquiry=location.hash==='#anfrage';
+ const returning=sample&&!enquiry&&(returningToSample||fromSample);
+ returningToSample=false;
  const lang=query.get('lang')||'de';
- if(initial===true||lang!==language)setLanguage(lang,false);
- if((guide==='lake'||guide==='city')&&location.hash!=='#anfrage'){
-  if(request.open){fromSample=false;request.close()}
-  $('#guideChoice').value=guide;
+ if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
+ if(sample)$('#guideChoice').value=guide;
+ if(sample&&!enquiry){
+  fromSample=false;
+  $('#backToGuide').hidden=true;
+  if(request.open)request.close();
   if(!demo.open)showExample();
   $('#guideChoice').onchange();
+  if(returning)$('#sampleEnquiry').focus();
  }else{
+  fromSample=sample&&enquiry;
+  $('#backToGuide').hidden=!fromSample;
+  if(fromSample&&initial===true)styleChoice.value=guide;
   if(demo.open)demo.close();
   check();
  }
