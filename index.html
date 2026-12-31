@@ -85,6 +85,10 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
  #sampleEnquiry,#saveText,#backToGuide,#draftStatus,#feedback,#draftLang,label[for=draftLang],#draft,#request:has(#result:not([hidden])) form{display:none!important}
  #request #paperDraft{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.5 Arial}
 }
+#guidePdf{display:block;width:100%;margin:12px 0;white-space:normal;line-height:1.35}
+.pdfFallback{background:#e8eee3;padding:18px;border-radius:12px}
+.pdfFallback a{display:inline-block;padding:10px;text-decoration:underline}
+@media print{#guidePdf,.pdfFallback{display:none!important}}
 </style>
 </head>
 <body>
@@ -111,7 +115,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 <div class="badge">
 <b data-de="49 €" data-en="€49" data-ro="49 €">49 €</b><span data-de="einmalig" data-en="one-off" data-ro="o singură dată">einmalig</span>
 </div>
-</div></main>
+</div></main><noscript><section class="pdfFallback"><h2>Gastfibel · PDF</h2><div lang="de"><b>Deutsch</b><a download href="pdf/Gastfibel-lake-de.pdf">Haus am See</a><a download href="pdf/Gastfibel-city-de.pdf">Loft am Markt</a></div><div lang="en"><b>English</b><a download href="pdf/Gastfibel-lake-en.pdf">Lake House</a><a download href="pdf/Gastfibel-city-en.pdf">Market Square Loft</a></div><div lang="ro"><b>Română</b><a download href="pdf/Gastfibel-lake-ro.pdf">Casa de la lac</a><a download href="pdf/Gastfibel-city-ro.pdf">Loft în Piața Centrală</a></div></section></noscript>
 <div class="studio">
 <section id="karte" aria-labelledby="cardTitle">
 <div class="inputs">
@@ -164,7 +168,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 <div class="row" style="margin-top:16px"><select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="lang"><option value="de">Deutsch</option>
 <option value="en">English</option>
 <option value="ro">Română</option></select></div>
-<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><article id="lakeGuide"><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
+<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><article id="lakeGuide"><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
 <b data-de="Ankommen · ab 15 Uhr" data-en="Arrival · from 3 pm" data-ro="Sosire · de la ora 15:00">Ankommen · ab 15 Uhr</b><p data-de="Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder." data-en="Parking space 3 is to the left of the woodshed. A motion sensor lights up the path to the front door." data-ro="Locul de parcare nr. 3 este în stânga magaziei de lemne. Un senzor de mișcare aprinde lumina pe aleea spre intrare.">Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder.</p>
 <b data-de="WLAN &amp; Wärme" data-en="Wi-Fi &amp; heating" data-ro="Wi-Fi și încălzire">WLAN &amp; Wärme</b><p data-de="Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit." data-en="The Wi-Fi card is next to the reading lamp. Use the dial by the kitchen to adjust the underfloor heating. Allow about an hour for it to warm up." data-ro="Cartonașul cu datele Wi-Fi se află lângă lampa de citit. Reglați încălzirea prin pardoseală de la butonul rotativ de lângă bucătărie. Durează cam o oră până se încălzește.">Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit.</p>
 <b data-de="Unser Lieblingsweg" data-en="Our favourite walk" data-ro="Plimbarea noastră preferată">Unser Lieblingsweg</b><p data-de="Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg." data-en="Follow the gravel path behind the house towards the lake. Keep left and you’ll reach the little swimming jetty in ten minutes." data-ro="Urmați poteca de pietriș din spatele casei spre lac. Țineți stânga și în zece minute ajungeți la micul ponton.">Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg.</p>
@@ -296,6 +300,7 @@ function setLanguage(code) {
   document.documentElement.lang = language;
   document.querySelectorAll('[data-de]').forEach(node => node.textContent = node.dataset[language]);
   $('#lang').value = $('#siteLang').value = language;
+  updateGuidePdf();
   $('#siteLang').setAttribute('aria-label',t.language);
   $('#lang').setAttribute('aria-label',t.guide);
   document.querySelectorAll('.close').forEach(button => button.setAttribute('aria-label',t.close));
@@ -501,7 +506,17 @@ $('#saveCard').onclick=()=>{
   },'image/png');
  }catch{error()}
 };
+function updateGuidePdf(){
+ const city=$('#guideChoice').value==='city';
+ const file='Gastfibel-'+(city?'city':'lake')+'-'+language+'.pdf';
+ const link=$('#guidePdf');
+ link.href='pdf/'+file;
+ link.download=file;
+ link.setAttribute('hreflang',language);
+ link.setAttribute('aria-label',link.dataset[language]+' · '+$(city?'#cityTitle':'#demoTitle').textContent+' · '+language.toUpperCase());
+}
 $('#guideChoice').onchange=()=>{
+ updateGuidePdf();
  const city=$('#guideChoice').value==='city';
  $('#cityGuide').hidden=!city;
  $('#lakeGuide').hidden=city;
