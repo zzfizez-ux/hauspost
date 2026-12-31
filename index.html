@@ -155,7 +155,8 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 @media print{.dataInfo,.dataJump{display:none!important}}
 #karte :is(#saveCardPdf,#saveCard){display:block;width:min(100%,414px);margin:10px auto}
 #karte #saveCard{background:#e4ecdf;color:#123e35}
-#openCardPdf,#openPng{display:inline-block;padding:12px 0;text-decoration:underline}
+#karte :is(#pngFallback,#pdfCardFallback):not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+#karte :is(#pngFallback,#pdfCardFallback) a{display:block;min-height:44px;padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -213,10 +214,10 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 <div class="preview">
 <canvas id="postcard" width="1200" height="1500" role="img"></canvas>
 <button id="saveCardPdf" type="button" data-de="Karte als A4-PDF speichern ↓" data-en="Save card as A4 PDF ↓" data-ro="Salvează cardul ca PDF A4 ↓">Karte als A4-PDF speichern ↓</button>
-<div id="pdfCardFallback" hidden><a id="openCardPdf" target="_blank" rel="noopener noreferrer" data-de="PDF öffnen (neuer Tab)" data-en="Open PDF (new tab)" data-ro="Deschide PDF-ul (filă nouă)">PDF öffnen (neuer Tab)</a></div>
+<div id="pdfCardFallback" hidden><a id="retryPDF" download data-de="PDF erneut speichern" data-en="Save PDF again" data-ro="Salvează din nou fișierul PDF">PDF erneut speichern</a><a id="openCardPdf" target="_blank" rel="noopener noreferrer" data-de="PDF öffnen (neuer Tab)" data-en="Open PDF (new tab)" data-ro="Deschide PDF-ul (filă nouă)">PDF öffnen (neuer Tab)</a></div>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
-<div id="pngFallback" hidden><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
-<button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite"></div>
+<div id="pngFallback" hidden><a id="retryPNG" download data-de="PNG erneut speichern" data-en="Save PNG again" data-ro="Salvează din nou fișierul PNG">PNG erneut speichern</a><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
+<button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite" aria-atomic="true"></div>
 <button type="button" class="more" onclick="showExample()" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
 </div>
 </section>
@@ -532,7 +533,17 @@ const cardWords = {
 };
 let customLanguage = false;
 // Gastfibel 17. Coordinates are in the 1200 x 1500 export canvas.
-let cardRenderId=0, cardFileUrl=null;
+let cardRenderId=0,cardSignature='';
+const cardFiles=new Map();
+function clearCardFiles(){
+ for(const file of cardFiles.values()){
+  file.panel.hidden=true;
+  file.open.removeAttribute('href');
+  file.retry.removeAttribute('href');
+  setTimeout(()=>URL.revokeObjectURL(file.url),30000);
+ }
+ cardFiles.clear();
+}
 function cardLines(ctx,source,width,locale){
  const lines=[];
  const measure=s=>ctx.measureText(s).width;
@@ -584,15 +595,6 @@ function cardMessage(i){
 }
 function renderCard() {
   cardRenderId++;
-  if(cardFileUrl){
-   $('#pdfCardFallback').hidden=true;
-   $('#openCardPdf').removeAttribute('href');
-   $('#pngFallback').hidden=true;
-   $('#openPng').removeAttribute('href');
-   const previous=cardFileUrl;
-   cardFileUrl=null;
-   setTimeout(()=>URL.revokeObjectURL(previous),30000);
-  }
   let invalid=null;
   if (!customLanguage) cardLocale.value = language;
   const code = cardLocale.value;
@@ -600,6 +602,11 @@ function renderCard() {
   const name = $('#cardName').value.trim() || strings[code].example;
   const note = $('#cardNote').value.trim() || words[3];
   const times = [$('#arrival').value,$('#departure').value];
+  const signature=JSON.stringify([code,name,note,times,$('#palette').value]);
+  if(signature!==cardSignature){
+   clearCardFiles();
+   cardSignature=signature;
+  }
   $('#cardName').placeholder = strings[code].example;
   $('#cardNote').placeholder = cardWords[code][4];
   $('#cardStatus').textContent = times.every(Boolean) ? '' : cardWords[language][5];
@@ -718,7 +725,21 @@ function exportCard(pdf){
  const stamp=cardRenderId,filename='Gastfibel-'+cardLocale.value+(pdf?'-A4.pdf':'.png');
  const mime=pdf?'image/jpeg':'image/png';
  const message=i=>pdf?cardMessage(i).replace('PNG','PDF'):cardMessage(i);
- const error=()=>{if(stamp===cardRenderId)status.textContent=cardWords[language][6]};
+ const retry=$(pdf?'#retryPDF':'#retryPNG');
+ const open=$(pdf?'#openCardPdf':'#openPng');
+ const panel=$(pdf?'#pdfCardFallback':'#pngFallback');
+ const error=()=>{if(stamp===cardRenderId)status.textContent=local(
+  'Datei konnte nicht erstellt werden. Bitte versuche das andere Format.',
+  'Could not create the file. Try the other format.',
+  'Fișierul nu a putut fi creat. Încearcă celălalt format.')};
+ function download(){
+  status.textContent=message(3)+' '+local(
+   'Fehlt die Datei? Nutze den Link zum erneuten Speichern oder öffne sie in einem neuen Tab.',
+   'No file? Use the link to save it again or open it in a new tab.',
+   'Nu găsești fișierul? Folosește linkul pentru a-l salva din nou sau deschide-l într-o filă nouă.');
+  retry.click();
+ }
+ if(cardFiles.has(mime)){download();return}
  status.textContent=message(2);
  try{
   postcard.toBlob(async blob=>{
@@ -727,15 +748,12 @@ function exportCard(pdf){
    try{
     if(pdf)blob=makeCardPdf(new Uint8Array(await blob.arrayBuffer()));
     if(stamp!==cardRenderId)return;
-    const a=document.createElement('a');
-    cardFileUrl=URL.createObjectURL(blob);
-    a.href=cardFileUrl;
-    $(pdf?'#openCardPdf':'#openPng').href=cardFileUrl;
-    $(pdf?'#pdfCardFallback':'#pngFallback').hidden=false;
-    a.download=filename;
-    document.body.appendChild(a);
-    try{a.click()}finally{a.remove()}
-    if(stamp===cardRenderId)status.textContent=message(3);
+    const url=URL.createObjectURL(blob);
+    cardFiles.set(mime,{url,panel,retry,open});
+    retry.download=filename;
+    retry.href=open.href=url;
+    panel.hidden=false;
+    download();
    }catch{error()}
   },mime,0.96);
  }catch{error()}
