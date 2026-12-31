@@ -125,7 +125,13 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 .pdfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .pdfGrid>div{background:#e8eee3;border-radius:14px;padding:20px;min-width:0}
 .pdfGrid h3{margin:0 0 10px}
-.pdfGrid a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding-block:10px;border-top:1px solid #b2c5b7;text-decoration:underline;text-underline-offset:4px}
+html:not(.interactive) .readGuide{display:none}
+.sampleRow{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;border-top:1px solid #b2c5b7;padding:12px 0}
+.sampleRow h4{flex:1 0 100%;font-size:1.04rem;line-height:1.35;margin:0}
+.sampleRow .readGuide,.sampleRow a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:bold 1rem/1.3 Arial;padding:9px 14px;max-width:100%}
+.sampleRow .readGuide{color:white;background:#123e35;border-radius:24px}
+.sampleRow .readGuide:hover{background:#255a50}
+.sampleRow a{gap:6px;text-decoration:underline;text-underline-offset:4px}
 .pdfGrid a::after{content:"↓";font-size:20px;text-decoration:none}
 .pdfGrid a:hover{color:#883319}
 .scope{background:#edf1e8;padding:12px 16px;border-radius:12px;font-size:1rem;line-height:1.45}#request #second{width:100%;min-width:0}
@@ -255,11 +261,23 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 </div></section></div>
 <section id="pdf" tabindex="-1" aria-labelledby="sampleDownloads">
 <h2 id="sampleDownloads" data-de="Gästemappen als PDF" data-en="PDF guest guides" data-ro="Ghiduri pentru oaspeți în format PDF">Gästemappen als PDF</h2>
-<p data-de="Zwei fiktive Unterkünfte, je eine Seite pro Sprache. Wähle eine PDF-Datei zum Herunterladen." data-en="Two fictional properties, one page per language. Choose a PDF to download." data-ro="Două proprietăți fictive, câte o pagină pentru fiecare limbă. Alege un PDF pentru descărcare.">Zwei fiktive Unterkünfte, je eine Seite pro Sprache. Wähle eine PDF-Datei zum Herunterladen.</p>
+<p data-de="Zwei fiktive Unterkünfte, je eine Seite pro Sprache. Beim Lesen wechselt die Website in die gewählte Sprache. PDF lädt die Datei direkt herunter." data-en="Two fictional properties, one page per language. Reading a sample switches the site to that language. PDF downloads the file directly." data-ro="Două proprietăți fictive, câte o pagină în fiecare limbă. Când citești un exemplu, site-ul trece la limba aleasă. Butonul PDF descarcă fișierul direct.">Zwei fiktive Unterkünfte, je eine Seite pro Sprache. PDF lädt die Datei direkt herunter.</p>
 <div class="pdfGrid">
-<div lang="de"><h3>Deutsch</h3><a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf">Haus am See</a><a download hreflang="de" href="pdf/Gastfibel-city-de.pdf">Loft am Markt</a></div>
-<div lang="en"><h3>English</h3><a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf">Lake House</a><a download hreflang="en" href="pdf/Gastfibel-city-en.pdf">Market Square Loft</a></div>
-<div lang="ro"><h3>Română</h3><a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf">Casa de la lac</a><a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf">Loft în Piața Centrală</a></div>
+<div lang="de"><h3>Deutsch</h3><div class="sampleRow"><h4>Haus am See</h4>
+<button type="button" class="readGuide" data-guide="lake" lang="de" aria-label="Lesen · Haus am See" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
+<a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="Herunterladen · Haus am See · PDF">PDF</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
+<button type="button" class="readGuide" data-guide="city" lang="de" aria-label="Lesen · Loft am Markt" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
+<a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="Herunterladen · Loft am Markt · PDF">PDF</a></div></div>
+<div lang="en"><h3>English</h3><div class="sampleRow"><h4>Lake House</h4>
+<button type="button" class="readGuide" data-guide="lake" lang="en" aria-label="Read · Lake House" aria-haspopup="dialog" aria-controls="demo">Read</button>
+<a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Download · Lake House · PDF">PDF</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
+<button type="button" class="readGuide" data-guide="city" lang="en" aria-label="Read · Market Square Loft" aria-haspopup="dialog" aria-controls="demo">Read</button>
+<a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Download · Market Square Loft · PDF">PDF</a></div></div>
+<div lang="ro"><h3>Română</h3><div class="sampleRow"><h4>Casa de la lac</h4>
+<button type="button" class="readGuide" data-guide="lake" lang="ro" aria-label="Citește · Casa de la lac" aria-haspopup="dialog" aria-controls="demo">Citește</button>
+<a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Descarcă · Casa de la lac · PDF">PDF</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
+<button type="button" class="readGuide" data-guide="city" lang="ro" aria-label="Citește · Loft în Piața Centrală" aria-haspopup="dialog" aria-controls="demo">Citește</button>
+<a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Descarcă · Loft în Piața Centrală · PDF">PDF</a></div></div>
 </div></section>
 <section id="fragen"><h2 data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</h2>
 <details><summary data-de="Was gehört in die Mappe?" data-en="What goes in the guide?" data-ro="Ce include ghidul?">Was gehört in die Mappe?</summary><p data-de="Anreise und Parken, Geräte, Hausregeln, Tipps vor Ort und Abreise. Zugangscodes, Passwörter und persönliche Gästedaten bleiben draußen." data-en="Arrival and parking, appliances, house rules, local tips and departure. Leave out access codes, passwords and personal guest details." data-ro="Sosirea și parcarea, utilizarea aparatelor, regulile casei, recomandări locale și plecarea. Nu include coduri de acces, parole sau date personale ale oaspeților.">Anreise und Parken, Geräte, Hausregeln, Tipps vor Ort und Abreise. Zugangscodes, Passwörter und persönliche Gästedaten bleiben draußen.</p></details><details><summary data-de="Brauche ich ein Abo?" data-en="Do I need a subscription?" data-ro="Am nevoie de abonament?">Brauche ich ein Abo?</summary><p data-de="Nein. Du erhältst eine PDF-Datei, die du selbst verschicken und ausdrucken kannst. Hosting und spätere Änderungen sind nicht enthalten." data-en="No. You get a PDF you can send and print yourself. Hosting and future updates are not included." data-ro="Nu. Primești un fișier PDF pe care îl poți trimite și tipări. Găzduirea online și modificările ulterioare nu sunt incluse.">Nein. Du erhältst eine PDF-Datei, die du selbst verschicken und ausdrucken kannst. Hosting und spätere Änderungen sind nicht enthalten.</p></details><details><summary data-de="Wann ist die Mappe fertig?" data-en="When will my guide be ready?" data-ro="Când va fi gata ghidul?">Wann ist die Mappe fertig?</summary><p data-de="Wir vereinbaren vor dem Auftrag einen Termin, sobald klar ist, welche Inhalte du hast. Die Anfrage ist unverbindlich." data-en="Once we know what content you have, we’ll agree on a delivery date before you place an order. Your enquiry carries no obligation." data-ro="După ce stabilim ce materiale ai, alegem împreună un termen de livrare înainte de comandă. Cererea nu te obligă la nimic.">Wir vereinbaren vor dem Auftrag einen Termin, sobald klar ist, welche Inhalte du hast. Die Anfrage ist unverbindlich.</p></details></section>
@@ -471,12 +489,12 @@ function resetGuideLink(){
 function selectedGuide(){
  return $('#guideChoice').value==='city'?'city':'lake';
 }
-function syncAddress(){
+function syncAddress(restoringGuide=false){
  if(!['https:','http:'].includes(location.protocol))return;
  const url=new URL(location.href);
  if(language==='de')url.searchParams.delete('lang');
  else url.searchParams.set('lang',language);
- if(demo.open||fromSample)url.searchParams.set('guide',selectedGuide());
+ if(demo.open||fromSample||restoringGuide===true)url.searchParams.set('guide',selectedGuide());
  else url.searchParams.delete('guide');
  if(url.href!==location.href){
   try{history.replaceState(history.state,'',url.href)}catch{}
@@ -507,7 +525,13 @@ $('#copyGuide').onclick=async()=>{
 demo.onclose=()=>{
  if(demo.open)return;
  resetGuideLink();
- if(!request.open)syncAddress();
+ if(!request.open){
+  syncAddress();
+  if(sampleTrigger){
+   sampleTrigger.focus();
+   sampleTrigger=null;
+  }
+ }
 };
 function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
@@ -539,6 +563,16 @@ for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => set
 
 function showExample() { demo.showModal(); syncAddress(); demo.scrollTop=0; $('#guideChoice').focus(); }
 let requestTrigger=null;
+let sampleTrigger=null;
+for(const button of document.querySelectorAll('.readGuide')){
+ button.onclick=()=>{
+  sampleTrigger=button;
+  $('#guideChoice').value=button.dataset.guide;
+  setLanguage(button.lang,false);
+  showExample();
+  $('#guideChoice').onchange();
+ };
+}
 for(const link of document.querySelectorAll('a[href="#anfrage"]')){
  link.setAttribute('aria-haspopup','dialog');
  link.setAttribute('aria-controls','request');
@@ -899,6 +933,8 @@ function restoreAddress(initial=false){
  const lang=query.get('lang')||'de';
  if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
  if(sample)$('#guideChoice').value=guide;
+ // Update the destination before exposing the dialog after history traversal.
+ if(returning)syncAddress(true);
  if(sample&&!enquiry){
   fromSample=false;
   $('#backToGuide').hidden=true;
