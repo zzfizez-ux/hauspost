@@ -124,6 +124,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 #request .noteHelp{display:block;line-height:1.4;margin:4px 0 8px}
 #request #editDraft{display:block;width:100%;margin-top:12px;background:#e4ecdf;color:#123e35}
 @media print{#request #editDraft,.fieldInfo{display:none!important}}
+#openPng{display:inline-block;padding:12px 4px;text-decoration:underline;text-underline-offset:4px;font-weight:bold;font-size:16px}
 </style>
 </head>
 <body>
@@ -172,6 +173,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 <div class="preview">
 <canvas id="postcard" width="1200" height="1500" role="img"></canvas>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
+<div id="pngFallback" hidden><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
 <button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite"></div>
 <button type="button" class="more" onclick="showExample()" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
 </div>
@@ -349,7 +351,7 @@ saveText.onclick=()=>{
   a.href=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
   a.download='Gastfibel-'+language+'.txt';
   document.body.appendChild(a);
-  try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+  try{a.click()}finally{a.remove()}
   $('#draftStatus').textContent=local('Download angefordert. Nichts gesendet.','Download requested. Nothing sent.','Descărcare solicitată. Nu s-a trimis nimic.');
  }catch{
   draft.focus();draft.select();$('#draftStatus').textContent=strings[language].manual;
@@ -426,7 +428,7 @@ const cardWords = {
 };
 let customLanguage = false;
 // Gastfibel 17. Coordinates are in the 1200 x 1500 export canvas.
-let cardRenderId=0;
+let cardRenderId=0, pngUrl=null;
 function cardLines(ctx,source,width,locale){
  const lines=[];
  const measure=s=>ctx.measureText(s).width;
@@ -478,6 +480,13 @@ function cardMessage(i){
 }
 function renderCard() {
   cardRenderId++;
+  if(pngUrl){
+   $('#pngFallback').hidden=true;
+   $('#openPng').removeAttribute('href');
+   const previous=pngUrl;
+   pngUrl=null;
+   setTimeout(()=>URL.revokeObjectURL(previous),30000);
+  }
   let invalid=null;
   if (!customLanguage) cardLocale.value = language;
   const code = cardLocale.value;
@@ -577,10 +586,13 @@ $('#saveCard').onclick=()=>{
    if(!blob||blob.type!=='image/png'||!blob.size){error();return}
    try{
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
+    pngUrl=URL.createObjectURL(blob);
+    a.href=pngUrl;
+    $('#openPng').href=pngUrl;
+    $('#pngFallback').hidden=false;
     a.download=filename;
     document.body.appendChild(a);
-    try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    try{a.click()}finally{a.remove()}
     if(stamp===cardRenderId)status.textContent=cardMessage(3);
    }catch{error()}
   },'image/png');
