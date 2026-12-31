@@ -39,7 +39,41 @@ dialog button,.btn{text-align:center}
 @media(max-width:410px){.choices{grid-template-columns:1fr}}
 @media print{.studio,.try{display:none!important}}
 #karte .more{background:transparent;color:#123e35;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+#guideChoice,#transfer,#largeText{display:block;width:100%;margin:10px 0;min-height:44px;font-size:16px}
+#guideChoice{padding:10px;border:1px solid #617b71;border-radius:10px;background:white;color:inherit}
+#largeText,#transfer{background:#e4ecdf;color:#123e35}
+#largeText[aria-pressed=true]{background:#123e35;color:white}
+#largeText[aria-pressed=true]::before{content:'✓ '}
+#karte input[type=time]{width:100%;min-width:0;padding:8px}
+#karte .more,.close,select{min-height:44px}
+#feedback{font-size:15px;margin-bottom:12px}
+:focus-visible{outline:3px solid #943417;outline-offset:3px}
+@media screen{
+#demo.large article :is(b,p){font-size:1.375rem;line-height:1.6}
+nav,nav div,.row,footer{flex-wrap:wrap;height:auto}
+nav{min-height:76px;padding:12px 0}
+main>*,.times>*,.choices>*,.row>*,nav>*{min-width:0;max-width:100%}
+body{overflow-wrap:anywhere}
+dialog{overflow:auto}
+}
+@media screen and (max-width:520px){
+dialog{width:94vw;padding:16px}
+dialog button:not(.close){width:100%;padding-inline:10px}
+.times,.choices{grid-template-columns:minmax(0,1fr);gap:0}
+.paper{transform:none}
+.badge{position:static;transform:none;width:fit-content;height:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px;border-radius:22px;margin:12px auto 0;padding:7px 14px}
+.badge b{font-size:1.25rem}.badge span{font-size:.875rem}
+}
+@media print{
+#guideChoice,.guideLabel{display:none!important}
+article img{height:40mm}article h2{margin:12pt 0;font-size:24pt}article p{font-size:11pt;line-height:1.4;margin:4pt 0 11pt}
+body.printCard>*:not(.studio),body.printCard .inputs,body.printCard .preview>*:not(canvas){display:none!important}
+body.printCard .studio,body.printCard #karte,body.printCard .preview{display:block!important;background:white;padding:0;width:100%}
+body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;max-width:175mm;height:auto}
+}
 </style>
+</head>
+<body>
 <nav><strong><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d95230" d="M1 12 16 1l15 11v17l-15 2L1 29Z"/><path fill="#faf7ed" d="M5 13q6 0 10 3v11q-5-3-10-3zm22 0q-6 0-10 3v11q5-3 10-3z"/></svg>Gastfibel</strong><div>
 <select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="siteLang"><option value="de">Deutsch</option>
 <option value="en">English</option>
@@ -77,7 +111,7 @@ dialog button,.btn{text-align:center}
 </div>
 <label><span data-de="Persönlicher Hinweis (optional)" data-en="Personal note (optional)" data-ro="Mesaj personal (opțional)">Persönlicher Hinweis (optional)</span><textarea id="cardNote" rows="2" maxlength="140"></textarea></label>
 <p class="hint" data-de="Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen." data-en="Your own text stays in its original language. Leave out passwords and access codes." data-ro="Textul tău nu se traduce automat. Nu include parole sau coduri de acces.">Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen.</p>
-<div class="choices">
+<p class="hint" data-de="Maximal 140 Zeichen in fünf Zeilen." data-en="Up to 140 characters across five lines." data-ro="Cel mult 140 de caractere pe maximum cinci rânduri.">Maximal 140 Zeichen in fünf Zeilen.</p><div class="choices">
 <label><span data-de="Sprache der Karte" data-en="Card language" data-ro="Limba cardului">Sprache der Karte</span><select id="cardLanguage"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select></label>
 <label><span data-de="Farbwelt" data-en="Colour palette" data-ro="Culori">Farbwelt</span><select id="palette"><option value="forest" data-de="Tannenwald" data-en="Pine forest" data-ro="Pădure de brad">Tannenwald</option><option value="blue" data-de="Meeresblau" data-en="Ocean blue" data-ro="Albastru marin">Meeresblau</option><option value="clay" data-de="Terrakotta" data-en="Terracotta" data-ro="Teracotă">Terrakotta</option></select></label>
 </div>
@@ -85,14 +119,13 @@ dialog button,.btn{text-align:center}
 <div class="preview">
 <canvas id="postcard" width="1200" height="1500" role="img"></canvas>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
-<div role="status" id="cardStatus"></div>
+<button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite"></div>
 <button type="button" class="more" onclick="showExample()" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
 </div>
 </section>
 </div>
 
-</head>
-<body>
+
 <div class="band"><section id="ablauf"><h2 data-de="Von der Notiz zur Gästemappe" data-en="From notes to guest guide" data-ro="De la notițe la ghid">Von der Notiz zur Gästemappe</h2>
 <div class="grid">
 <div>
@@ -117,17 +150,17 @@ dialog button,.btn{text-align:center}
 <div class="row" style="margin-top:16px"><select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="lang"><option value="de">Deutsch</option>
 <option value="en">English</option>
 <option value="ro">Română</option></select></div>
-<article><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
+<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><article id="lakeGuide"><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><img src="see.svg" alt=""><h2 data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac" id="demoTitle">Haus am See</h2>
 <b data-de="Ankommen · ab 15 Uhr" data-en="Arrival · from 3 pm" data-ro="Sosire · de la ora 15:00">Ankommen · ab 15 Uhr</b><p data-de="Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder." data-en="Parking space 3 is to the left of the woodshed. A motion sensor lights up the path to the front door." data-ro="Locul de parcare nr. 3 este în stânga magaziei de lemne. Un senzor de mișcare aprinde lumina pe aleea spre intrare.">Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder.</p>
 <b data-de="WLAN &amp; Wärme" data-en="Wi-Fi &amp; heating" data-ro="Wi-Fi și încălzire">WLAN &amp; Wärme</b><p data-de="Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit." data-en="The Wi-Fi card is next to the reading lamp. Use the dial by the kitchen to adjust the underfloor heating. Allow about an hour for it to warm up." data-ro="Cartonașul cu datele Wi-Fi se află lângă lampa de citit. Reglați încălzirea prin pardoseală de la butonul rotativ de lângă bucătărie. Durează cam o oră până se încălzește.">Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit.</p>
 <b data-de="Unser Lieblingsweg" data-en="Our favourite walk" data-ro="Plimbarea noastră preferată">Unser Lieblingsweg</b><p data-de="Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg." data-en="Follow the gravel path behind the house towards the lake. Keep left and you’ll reach the little swimming jetty in ten minutes." data-ro="Urmați poteca de pietriș din spatele casei spre lac. Țineți stânga și în zece minute ajungeți la micul ponton.">Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg.</p>
-<b data-de="Abreise · bis 10 Uhr" data-en="Departure · by 10 am" data-ro="Plecare · până la ora 10:00">Abreise · bis 10 Uhr</b><p data-de="Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!" data-en="Please close the windows, start the dishwasher and return the key to the lockbox. Have a safe trip home!" data-ro="Vă rugăm să închideți ferestrele, să porniți mașina de spălat vase și să puneți cheia înapoi în cutia cu cod. Drum bun!">Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!</p></article><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
+<b data-de="Abreise · bis 10 Uhr" data-en="Departure · by 10 am" data-ro="Plecare · până la ora 10:00">Abreise · bis 10 Uhr</b><p data-de="Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!" data-en="Please close the windows, start the dishwasher and return the key to the lockbox. Have a safe trip home!" data-ro="Vă rugăm să închideți ferestrele, să porniți mașina de spălat vase și să puneți cheia înapoi în cutia cu cod. Drum bun!">Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!</p></article><article id="cityGuide" hidden><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><h2 id="cityTitle" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</h2><b data-de="Anreise · ab 16 Uhr" data-en="Check-in · from 4 pm" data-ro="Sosire · de la ora 16:00">Anreise · ab 16 Uhr</b><p data-de="Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock." data-en="Get off at the Market Square stop. Walk under the arches to the blue door next to the bookshop. The lift on the right in the courtyard takes you to the third floor." data-ro="Coborâți la stația Piața Centrală. Mergeți pe sub arcade până la ușa albastră de lângă librărie. În curte, pe dreapta, luați liftul până la etajul trei.">Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock.</p><b data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</b><p data-de="Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu." data-en="The Wi-Fi card is in the top desk drawer. For video calls, slide the glass door shut between the study nook and the living room." data-ro="Găsiți cartonașul cu datele Wi-Fi în sertarul de sus al biroului. Pentru apeluri video, închideți ușa glisantă de sticlă dintre zona de lucru și sufragerie.">Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu.</p><b data-de="Samstag auf dem Markt" data-en="Saturday at the market" data-ro="Sâmbăta la piață">Samstag auf dem Markt</b><p data-de="Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen." data-en="Stallholders start setting up at 6 am. For a lie-in, close the windows facing the square the night before. Pick up fresh bread rolls by the fountain from 8 am." data-ro="Comercianții încep să monteze tarabele la ora 6. Dacă vreți să dormiți mai mult, închideți de seara ferestrele dinspre piață. De la ora 8 găsiți chifle proaspete lângă fântână.">Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen.</p><b data-de="Abreise · bis 11 Uhr" data-en="Check-out · by 11 am" data-ro="Plecare · până la ora 11:00">Abreise · bis 11 Uhr</b><p data-de="Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel." data-en="Take your luggage down to the courtyard. Then drop the key into the green letterbox marked “Loft”. The courtyard gate opens from inside without a key." data-ro="Duceți bagajele în curte, apoi lăsați cheia în cutia poștală verde pe care scrie „Loft”. Poarta curții se deschide din interior fără cheie.">Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel.</p></article><button type="button" id="largeText" aria-pressed="false" data-de="Große Schrift" data-en="Larger text" data-ro="Text mărit">Große Schrift</button><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
 <dialog id="request" aria-labelledby="requestTitle"><div class="row">
 <small data-de="Pilotpreis · 49 €" data-en="Introductory price · €49" data-ro="Preț de lansare · 49 €">Pilotpreis · 49 €</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
 </div>
 <h2 data-de="Anfrage vorbereiten" data-en="Draft an enquiry" data-ro="Pregătește cererea" id="requestTitle">Anfrage vorbereiten</h2>
 <p data-de="Vorschau. Die Angaben bleiben auf diesem Gerät. Es wird nichts abgeschickt." data-en="Preview only. Your details stay on this device. Nothing is sent." data-ro="Previzualizare. Datele rămân pe acest dispozitiv. Nu se trimite nimic.">Vorschau. Die Angaben bleiben auf diesem Gerät. Es wird nichts abgeschickt.</p>
-<form novalidate="">
+<div id="feedback" role="status"></div><form novalidate autocomplete="off">
 <label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input required maxlength="70" id="house" placeholder="Haus am See"></label><label><span data-de="Zweite Sprache inklusive" data-en="Second language included" data-ro="A doua limbă inclusă">Zweite Sprache inklusive</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second"><option data-de="Englisch" data-en="English" data-ro="Engleză" value="en">Englisch</option>
 <option data-de="Rumänisch" data-en="Romanian" data-ro="Română" value="ro">Rumänisch</option>
 <option data-de="Keine" data-en="None" data-ro="Niciuna" value="none">Keine</option></select></label><label><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span><textarea required id="notes" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea></label><button data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
@@ -188,22 +221,21 @@ function setLanguage(code) {
   for (const field of [house,notes]) field.setCustomValidity('');
   if (!result.hidden) createDraft();
   renderCard();
-  try { localStorage.setItem('gastfibel-language',language); } catch {}
+  $('#feedback').textContent='';
 }
 for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => setLanguage(event.target.value);
-let preferred;
-try { preferred = localStorage.getItem('gastfibel-language'); } catch {}
 
-function showExample() { demo.showModal(); }
+
+function showExample() { demo.showModal(); demo.scrollTop=0; $('#guideChoice').focus(); }
 function check() {
-  if (location.hash === '#anfrage' && !request.open) request.showModal();
+  if(location.hash==='#anfrage'){if(!request.open) request.showModal()}else if(request.open)request.close();
 }
 request.onclose = () => {
   if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
 };
 window.onhashchange = check;
-check();
 form.oninput = () => {
+  draft.value='';$('#feedback').textContent='';
   result.hidden = true;
   for (const field of [house,notes]) field.setCustomValidity('');
 };
@@ -239,23 +271,60 @@ const cardWords = {
   ro:['Bine ați venit','Sosire de la','Plecare până la','Ne bucurăm că sunteți aici!','Parcarea este în stânga casei.','Completează ambele ore.','Imaginea nu a putut fi creată.']
 };
 let customLanguage = false;
-function wrapCardText(ctx, text, width) {
-  const lines = [];
-  let line = '';
-  for (const word of text.trim().split(/\s+/)) {
-    const next = line ? line+' '+word : word;
-    if (ctx.measureText(next).width <= width) { line = next; continue; }
-    if (line) lines.push(line);
-    line = '';
-    for (const char of word) {
-      if (line && ctx.measureText(line+char).width > width) { lines.push(line); line = ''; }
-      line += char;
-    }
+// Gastfibel 17. Coordinates are in the 1200 x 1500 export canvas.
+let cardRenderId=0;
+function cardLines(ctx,source,width,locale){
+ const lines=[];
+ const measure=s=>ctx.measureText(s).width;
+ const parts=word=>{
+  if(typeof Intl.Segmenter==='function')return Array.from(new Intl.Segmenter(locale,{granularity:'grapheme'}).segment(word),p=>p.segment);
+  return Array.from(word.normalize('NFC'));
+ };
+ for(const paragraph of source.normalize('NFC').trim().split(/\r\n?|\n/)){
+  let line='';
+  for(const word of paragraph.trim().split(/\s+/)){
+   const combined=line?line+' '+word:word;
+   if(measure(combined)<=width){line=combined;continue}
+   if(line)lines.push(line);
+   line='';
+   if(measure(word)<=width){line=word;continue}
+   for(const g of parts(word)){
+    if(line&&measure(line+g)>width){lines.push(line);line=''}
+    line+=g;
+   }
   }
-  if (line) lines.push(line);
-  return lines;
+  lines.push(line);
+ }
+ return lines;
+}
+function fitCardBlock(ctx,text,top,bottom,maximum,minimum,rows,style,locale){
+ if(text.trim().split(/\r\n?|\n/).length>rows)return null;
+ for(let size=maximum;size>=minimum;size-=2){
+  const font=style+' '+size+'px Georgia, serif';
+  ctx.font=font;
+  const lines=cardLines(ctx,text,988,locale);
+  if(lines.length>rows)continue;
+  const metrics=lines.map(t=>ctx.measureText(t));
+  const ascent=Math.ceil(Math.max(size*.80,...metrics.map(m=>m.actualBoundingBoxAscent||0)));
+  const descent=Math.ceil(Math.max(size*.23,...metrics.map(m=>m.actualBoundingBoxDescent||0)));
+  const step=Math.ceil(ascent+descent+size*.12);
+  const height=(lines.length-1)*step+ascent+descent;
+  if(height>bottom-top||metrics.some(m=>m.width>988||m.actualBoundingBoxLeft>510||m.actualBoundingBoxRight>510))continue;
+  const base=Math.round((top+bottom-height)/2)+ascent;
+  return {font,size,lines:lines.map((value,i)=>({value,y:base+i*step}))};
+ }
+ return null;
+}
+function cardMessage(i){
+ return ({
+  de:['Bitte kürze den Namen der Unterkunft.','Nutze höchstens fünf Zeilen und kürze bei Bedarf den Hinweis.','PNG wird erstellt …','PNG-Download angefordert.','Bitte den Hinweis kürzen'],
+  en:['Please shorten the property name.','Use up to five lines and shorten the note if needed.','Creating PNG …','PNG download requested.','Please shorten the note'],
+  ro:['Scurtează numele proprietății.','Folosește cel mult cinci rânduri și scurtează mesajul dacă este nevoie.','Se creează fișierul PNG …','Descărcarea fișierului PNG a fost solicitată.','Scurtează mesajul']
+ })[language][i];
 }
 function renderCard() {
+  cardRenderId++;
+  let invalid=null;
   if (!customLanguage) cardLocale.value = language;
   const code = cardLocale.value;
   const words = cardWords[code];
@@ -263,12 +332,13 @@ function renderCard() {
   const note = $('#cardNote').value.trim() || words[3];
   const times = [$('#arrival').value,$('#departure').value];
   $('#cardName').placeholder = strings[code].example;
-  $('#cardNote').placeholder = cardWords[language][4];
+  $('#cardNote').placeholder = cardWords[code][4];
   $('#cardStatus').textContent = times.every(Boolean) ? '' : cardWords[language][5];
   postcard.lang = code;
   postcard.setAttribute('aria-label',[words[0],name,words[1],times[0],words[2],times[1],note].join(' · '));
-  const ctx = postcard.getContext('2d');
-  if (!ctx) { $('#cardStatus').textContent = cardWords[language][6]; return; }
+  let ctx;
+  try { ctx=postcard.getContext('2d'); } catch { ctx=null; }
+  if (!ctx) { $('#cardStatus').textContent = cardWords[language][6]; return $('#saveCard'); }
   const [paper,ink,far,near,sun] = palettes[$('#palette').value];
   ctx.fillStyle = paper;
   ctx.fillRect(0,0,1200,1500);
@@ -282,18 +352,23 @@ function renderCard() {
     ctx.font = font;
     ctx.fillText(text,x,y,width);
   }
-  function block(text,y,size,rows,style) {
-    let lines;
-    do {
-      ctx.font = style+' '+size+'px Georgia, serif';
-      lines = wrapCardText(ctx,text,1010);
-      if (lines.length <= rows) break;
-      size -= 2;
-    } while (size > 14);
-    lines.forEach((value,i)=>line(value,600,y+(i-(lines.length-1)/2)*size*1.14,ctx.font,1010));
+  function block(text,top,bottom,max,min,rows,style,field,error){
+    ctx.textBaseline='alphabetic';
+    const layout=fitCardBlock(ctx,text,top,bottom,max,min,rows,style,code);
+    ctx.fillStyle=ink;
+    if(layout){
+      ctx.font=layout.font;
+      for(const row of layout.lines)ctx.fillText(row.value,600,row.y);
+    }else{
+      ctx.textBaseline='middle';
+      line(cardMessage(error===0?0:4),600,(top+bottom)/2,'bold 34px Arial',990);
+      if(!invalid)invalid=field;
+    }
+    field.setAttribute('aria-invalid',String(!layout));
+    ctx.textBaseline='middle';
   }
   line(words[0].toLocaleUpperCase(code),600,130,'bold 38px Arial',1010);
-  block(name,297,110,2,'normal');
+  block(name,177,427,110,32,2,'normal',$('#cardName'),0);
   ctx.fillStyle = sun;
   ctx.beginPath(); ctx.arc(765,590,115,0,Math.PI*2); ctx.fill();
   function shape(color,points) {
@@ -316,24 +391,81 @@ function renderCard() {
     line(value || '—',x,1055,'74px Georgia',460);
   });
   ctx.fillRect(599,935,2,160);
-  block(note,1255,48,5,'italic');
-  line('Gastfibel',600,1405,'bold 31px Georgia',980);
+  block(note,1120,1364,48,26,5,'italic',$('#cardNote'),1);
+  line('Gastfibel',600,1412,'bold 31px Arial',980);
+  if(invalid){
+    const reason=cardMessage(invalid===$('#cardName')?0:1);
+    $('#cardStatus').textContent=reason;
+    postcard.setAttribute('aria-label',reason);
+    return invalid;
+  }
+  return null;
 }
-for (const id of ['#cardName','#cardNote','#arrival','#departure','#palette']) $(id).oninput = renderCard;
-cardLocale.onchange = () => { customLanguage = true; renderCard(); };
-$('#saveCard').onclick = () => {
-  for (const id of ['#arrival','#departure']) if (!$(id).reportValidity()) return;
-  renderCard();
-  postcard.toBlob(blob => {
-    if (!blob) { $('#cardStatus').textContent = cardWords[language][6]; return; }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'Gastfibel-'+cardLocale.value+'.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+for(const id of ['#cardName','#cardNote','#arrival','#departure','#palette']){
+ const input=$(id);
+ input.oninput=renderCard;
+ if(id==='#cardNote'||id==='#cardName')input.setAttribute('aria-describedby','cardStatus');
+}
+cardLocale.onchange=()=>{customLanguage=true;renderCard()};
+$('#saveCard').onclick=()=>{
+ const status=$('#cardStatus');
+ for(const id of ['#arrival','#departure']){
+  if(!$(id).reportValidity()){status.textContent=cardWords[language][5];return}
+ }
+ const problem=renderCard();
+ if(problem){problem.focus();return}
+ const stamp=cardRenderId,filename='Gastfibel-'+cardLocale.value+'.png';
+ const error=()=>{if(stamp===cardRenderId)status.textContent=cardWords[language][6]};
+ status.textContent=cardMessage(2);
+ try{
+  postcard.toBlob(blob=>{
+   if(!blob||blob.type!=='image/png'||!blob.size){error();return}
+   try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=filename;
+    document.body.appendChild(a);
+    try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    if(stamp===cardRenderId)status.textContent=cardMessage(3);
+   }catch{error()}
   },'image/png');
+ }catch{error()}
 };
-
+$('#guideChoice').onchange=()=>{
+ const city=$('#guideChoice').value==='city';
+ $('#cityGuide').hidden=!city;
+ $('#lakeGuide').hidden=city;
+ demo.setAttribute('aria-labelledby',city?'cityTitle':'demoTitle');
+};
+$('#largeText').onclick=()=>{
+ const on=demo.classList.toggle('large');
+ $('#largeText').setAttribute('aria-pressed',String(on));
+};
+$('#printCard').onclick=()=>{
+ for(const id of ['#arrival','#departure'])if(!$(id).reportValidity())return;
+ const issue=renderCard();
+ if(issue){issue.focus();return}
+ document.body.classList.add('printCard');
+ try{window.print()}finally{document.body.classList.remove('printCard')}
+};
+let picked=false;
+second.onchange=()=>{picked=true;form.oninput()};
+$('#transfer').onclick=()=>{
+ const a=$('#arrival'),d=$('#departure');
+ if(!a.reportValidity()||!d.reportValidity())return;
+ const keepName=!!house.value.trim(),keepNotes=!!notes.value.trim();
+ const name=$('#cardName').value.trim(),note=$('#cardNote').value.trim(),words=cardWords[language];
+ if(!keepName&&name)house.value=name;
+ if(!keepNotes)notes.value=[words[1]+' '+a.value,words[2]+' '+d.value,note].filter(Boolean).join('\n');
+ if(!picked&&!keepName&&!keepNotes&&['en','ro'].includes(cardLocale.value))second.value=cardLocale.value;
+ picked=true;
+ if(!keepNotes||(!keepName&&name))form.oninput();
+ if(!request.open)request.showModal();
+ $('#feedback').textContent={de:'Nur leere Textfelder wurden ergänzt. Bitte prüfen.',en:'Only empty fields were filled. Please review.',ro:'Am completat doar câmpurile goale. Verifică datele.'}[language];
+ (house.value.trim()?notes:house).focus();
+};
+setLanguage(new URLSearchParams(location.search).get('lang') || 'de');
+check();
 </script>
 </body>
 </html>
