@@ -368,6 +368,7 @@ function setLanguage(code) {
   $('.paper img').alt = t.art;
   house.placeholder = t.example;
   notes.placeholder = t.hint;
+  translateImportedTimes();
   updateCounts();
   draft.setAttribute('aria-label',t.draft);
   $('#draftLang').value=language;
@@ -572,6 +573,7 @@ $('#saveCard').onclick=()=>{
  status.textContent=cardMessage(2);
  try{
   postcard.toBlob(blob=>{
+   if(stamp!==cardRenderId)return;
    if(!blob||blob.type!=='image/png'||!blob.size){error();return}
    try{
     const a=document.createElement('a');
@@ -611,21 +613,45 @@ $('#printCard').onclick=()=>{
  document.body.classList.add('printCard');
  try{window.print()}finally{document.body.classList.remove('printCard')}
 };
-let picked=false;
+// Only update values still owned by the last explicit card transfer.
+let picked=false, importedName=null, importedNotes=null, importedTimes=null;
+function timeNotes({arrival,departure,note}){
+ const words=cardWords[language];
+ return [words[1]+' '+arrival,words[2]+' '+departure,note].filter(Boolean).join('\n');
+}
+function translateImportedTimes(){
+ if(importedTimes && notes.value===importedNotes){
+  notes.value=importedNotes=timeNotes(importedTimes);
+ }
+}
+house.addEventListener('input',()=>{importedName=null});
+notes.addEventListener('input',()=>{importedNotes=importedTimes=null});
 second.onchange=()=>{picked=true;form.oninput()};
 $('#transfer').onclick=()=>{
  const a=$('#arrival'),d=$('#departure');
  if(!a.reportValidity()||!d.reportValidity())return;
- const keepName=!!house.value.trim(),keepNotes=!!notes.value.trim();
- const name=$('#cardName').value.trim(),note=$('#cardNote').value.trim(),words=cardWords[language];
- if(!keepName&&name)house.value=name;
- if(!keepNotes)notes.value=[words[1]+' '+a.value,words[2]+' '+d.value,note].filter(Boolean).join('\n');
+ const name=$('#cardName').value.trim();
+ const times={arrival:a.value,departure:d.value,note:$('#cardNote').value.trim()};
+ const text=timeNotes(times);
+ const keepName=!!house.value.trim()&&house.value!==importedName;
+ const keepNotes=!!notes.value.trim()&&notes.value!==importedNotes;
+ const original=[house.value,notes.value,second.value];
+ if(!keepName&&name)house.value=importedName=name;
+ if(!keepNotes){
+  importedTimes=times;
+  notes.value=importedNotes=text;
+ }
  if(!picked&&!keepName&&!keepNotes)second.value=cardLocale.value==='de'?'none':cardLocale.value;
- picked=true;
- if(!keepNotes||(!keepName&&name))form.oninput();
+ if(original[0]!==house.value||original[1]!==notes.value||original[2]!==second.value)invalidate();
  if(!request.open)request.showModal();
- $('#feedback').textContent={de:'Bitte prüfe die Angaben und die Sprachen der Mappe. Vorhandene Texte bleiben erhalten.',en:'Check the details and guide languages. Existing text was kept.',ro:'Verifică datele și limbile ghidului. Textele existente au fost păstrate.'}[language];
- (house.value.trim()?notes:house).focus();
+ const messages=[];
+ if(keepName&&name&&name!==house.value.trim())messages.push(local('Dein eigener Unterkunftsname bleibt erhalten.','Your own property name was kept.','Am păstrat numele introdus de tine.'));
+ if(keepNotes&&text!==notes.value)messages.push(local('Deine Notizen bleiben erhalten. Zeiten und Kartenhinweis wurden nicht übernommen.','Your notes were kept. The times and card note were not imported.','Am păstrat notițele tale. Orele și mesajul de pe card nu au fost preluate.'));
+ if(!keepNotes)messages.push(local('Anreise und Abreise aus der Karte übernommen.','Check-in and check-out times copied from the card.','Am preluat orele de sosire și de plecare de pe card.'));
+ messages.push(local('Bitte prüfe die Sprachen der Mappe.','Check the guide languages.','Verifică limbile ghidului.'));
+ feedback.textContent=messages.join(' ');
+ request.scrollTop=0;
+ $('#requestTitle').focus({preventScroll:true});
 };
 setLanguage(new URLSearchParams(location.search).get('lang') || 'de');
 check();
