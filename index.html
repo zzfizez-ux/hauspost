@@ -314,6 +314,16 @@ html:not(.interactive) .readGuide{display:none}
 #demo #offlineHelp a{display:block;padding:12px 0;text-decoration:underline}
 #demo #offlineHelp a[hidden]{display:none}
 @media print{#offlineHelp,#offlineGuide{display:none!important}}
+@media screen{
+ .workFile{margin:8px 0 16px;padding:0 12px;border:1px solid #96a79e;border-radius:12px;background:#f0f4eb;overflow-wrap:anywhere}
+ .workFile summary{min-height:44px;padding:11px 0;font:bold 16px/1.45 Arial;cursor:pointer}
+ .workFile [hidden]{display:none!important}
+ .workFile button{display:block;width:100%;margin:8px 0;min-height:44px;padding:12px;white-space:normal}
+ .workFile .openWork,.workFile .cancelWork{background:white;color:#123e35;border:1px solid #678479}
+ .workFile .summaryWork{max-height:10rem;overflow:auto;white-space:pre-wrap;background:white;padding:10px}
+ .workFile .workStatus:not(:empty){padding:8px 0;font-size:16px}
+}
+@media print{.workFile{display:none!important}}
 </style>
 </head>
 <body>
@@ -367,6 +377,15 @@ html:not(.interactive) .readGuide{display:none}
 <h2 id="cardTitle" data-de="Deine Willkommenskarte" data-en="Your welcome card" data-ro="Cardul tău de bun venit">Deine Willkommenskarte</h2>
 <p data-de="Speichere deine Karte als PNG oder als druckfertiges A4-PDF mit einer mittig platzierten Karte. Deine Eingaben bleiben im Browser und können beim Neuladen verloren gehen." data-en="Save your card as a PNG or as a print-ready A4 PDF with the card centred on the page. Your entries stay in your browser and may be lost on reload." data-ro="Salvează cardul ca imagine PNG sau ca PDF gata de tipărit, cu un singur card centrat pe o pagină A4. Datele introduse rămân în browser și se pot pierde la reîncărcarea paginii.">Speichere deine Karte als PNG oder als druckfertiges A4-PDF mit einer mittig platzierten Karte. Deine Eingaben bleiben im Browser und können beim Neuladen verloren gehen.</p>
 <a class="dataJump" href="#datenschutz" data-de="Hinweise zum Datenschutz" data-en="Privacy information" data-ro="Informații despre confidențialitate">Hinweise zum Datenschutz</a>
+<details class="workFile" id="cardWork"><summary data-de="Karte sichern oder weiterbearbeiten" data-en="Save or resume your card" data-ro="Salvează sau reia cardul">Karte sichern oder weiterbearbeiten</summary>
+<p data-de="Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload." data-en="Save unfinished work as a JSON file and reopen it here. It contains your entries in plain text. Keep it private. Nothing is uploaded." data-ro="Poți salva datele incomplete într-un fișier JSON și îl poți redeschide aici. Fișierul conține datele introduse în clar. Păstrează-l privat. Nu se încarcă pe server.">Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload.</p>
+<button type="button" class="saveWork" data-de="Arbeitsdatei speichern ↓" data-en="Save work file ↓" data-ro="Salvează fișierul de lucru ↓">Arbeitsdatei speichern ↓</button>
+<button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
+<input type="file" accept=".json,application/json" hidden tabindex="-1">
+<div class="workStatus" role="status"></div>
+<div class="pending" hidden><p data-de="Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt." data-en="Applying this file will replace the current entries in this section." data-ro="Aplicarea fișierului va înlocui datele curente din această secțiune.">Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt.</p><div class="summaryWork" dir="auto"></div>
+<button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
+<button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input spellcheck="false" id="cardName" maxlength="40" autocomplete="off"></label>
 <div class="times">
 <label><span data-de="Anreise ab" data-en="Check-in from" data-ro="Sosire de la">Anreise ab</span><input id="arrival" type="time" value="15:00" required></label>
@@ -451,7 +470,7 @@ html:not(.interactive) .readGuide{display:none}
 <details><summary data-de="Brauche ich ein Abo?" data-en="Do I need a subscription?" data-ro="Am nevoie de abonament?">Brauche ich ein Abo?</summary><p data-de="Nein. Das PDF kannst du selbst weitergeben und drucken. Hosting und Aktualisierungen nach der vereinbarten Korrekturrunde sind nicht enthalten." data-en="No. You can share and print the PDF yourself. Hosting and updates after the included round of revisions are excluded." data-ro="Nu. Poți distribui și tipări fișierul PDF. Găzduirea online și actualizările după runda de modificări inclusă nu sunt incluse.">Nein. Das PDF kannst du selbst weitergeben und drucken. Hosting und Aktualisierungen nach der vereinbarten Korrekturrunde sind nicht enthalten.</p></details>
 <details><summary data-de="Wann wäre die Mappe fertig?" data-en="When would my guide be ready?" data-ro="Când ar fi gata ghidul?">Wann wäre die Mappe fertig?</summary><p data-de="Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin." data-en="The preview does not reserve a delivery date. Once enquiries open, we’ll agree on the content and delivery date before you place an order." data-ro="Previzualizarea nu rezervă o dată de livrare. Când vei putea trimite cereri, vom stabili conținutul și termenul de livrare înainte de comandă.">Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin.</p></details>
 </section>
-<section id="datenschutz" tabindex="-1" aria-labelledby="dataTitle"><h2 id="dataTitle" data-de="Datenschutzhinweise" data-en="Privacy information" data-ro="Informații despre confidențialitate">Datenschutzhinweise</h2><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Speichere vor dem Neuladen die Karte als PNG oder PDF und den Entwurf als TXT." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. Before reloading, save the card as a PNG or PDF and the draft as a TXT file." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Înainte de a reîncărca pagina, salvează cardul ca PNG sau PDF și cererea ca fișier TXT.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Speichere vor dem Neuladen die Karte als PNG oder PDF und den Entwurf als TXT.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></section>
+<section id="datenschutz" tabindex="-1" aria-labelledby="dataTitle"><h2 id="dataTitle" data-de="Datenschutzhinweise" data-en="Privacy information" data-ro="Informații despre confidențialitate">Datenschutzhinweise</h2><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></section>
 <div class="locales"><a href="./" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" lang="en" hreflang="en">English</a><a href="?lang=ro" lang="ro" hreflang="ro">Română</a></div><footer><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a><span data-de="Gastfibel · Vorschau" data-en="Gastfibel · Preview" data-ro="Gastfibel · Previzualizare">Gastfibel · Vorschau</span><a class="btn" href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></footer>
 <dialog id="demo" aria-labelledby="demoTitle"><div class="row">
 <small data-de="Fiktives Beispiel" data-en="Fictional example" data-ro="Exemplu fictiv">Fiktives Beispiel</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
@@ -490,7 +509,16 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" id="continueForm" data-de="Weiter zu den Angaben ↓" data-en="Continue to details ↓" data-ro="Continuă la detalii ↓">Weiter zu den Angaben ↓</button>
 <button type="button" id="resumeDraft" hidden data-de="Zum fertigen Entwurf ↓" data-en="Go to your draft ↓" data-ro="Mergi la cererea pregătită ↓">Zum fertigen Entwurf ↓</button>
 </div>
-<details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Speichere vor dem Neuladen die Karte als PNG oder PDF und den Entwurf als TXT." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. Before reloading, save the card as a PNG or PDF and the draft as a TXT file." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Înainte de a reîncărca pagina, salvează cardul ca PNG sau PDF și cererea ca fișier TXT.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Speichere vor dem Neuladen die Karte als PNG oder PDF und den Entwurf als TXT.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
+<details class="workFile" id="draftWork"><summary data-de="Anfrage sichern oder weiterbearbeiten" data-en="Save or resume your enquiry" data-ro="Salvează sau reia cererea">Anfrage sichern oder weiterbearbeiten</summary>
+<p data-de="Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload." data-en="Save unfinished work as a JSON file and reopen it here. It contains your entries in plain text. Keep it private. Nothing is uploaded." data-ro="Poți salva datele incomplete într-un fișier JSON și îl poți redeschide aici. Fișierul conține datele introduse în clar. Păstrează-l privat. Nu se încarcă pe server.">Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload.</p>
+<button type="button" class="saveWork" data-de="Arbeitsdatei speichern ↓" data-en="Save work file ↓" data-ro="Salvează fișierul de lucru ↓">Arbeitsdatei speichern ↓</button>
+<button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
+<input type="file" accept=".json,application/json" hidden tabindex="-1">
+<div class="workStatus" role="status"></div>
+<div class="pending" hidden><p data-de="Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt." data-en="Applying this file will replace the current entries in this section." data-ro="Aplicarea fișierului va înlocui datele curente din această secțiune.">Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt.</p><div class="summaryWork" dir="auto"></div>
+<button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
+<button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
+<details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
 
 <button id="backToCard" hidden type="button" data-de="Zurück zur Willkommenskarte" data-en="Back to welcome card" data-ro="Înapoi la cardul de bun venit">Zurück zur Willkommenskarte</button><button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website und des Entwurfs" data-en="Website and draft language" data-ro="Limba site-ului și a cererii">Sprache der Website und des Entwurfs</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off" spellcheck="false"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
 <label for="house"><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><input required maxlength="70" id="house" enterkeyhint="next" aria-describedby="houseError houseCount" placeholder="Haus am See"><div class="fieldInfo"><span class="error" id="houseError"></span><span class="count" id="houseCount"></span></div><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
@@ -991,6 +1019,7 @@ function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
   if(writeAddress)syncAddress();
   resetGuideLink();
+  for(const panel of document.querySelectorAll('.workFile'))panel.dispatchEvent(new Event('resetWork'));
   const t = strings[language];
   document.documentElement.lang = language;
   $('#pageDescription').content=local("Entdecke zwei PDF-Gästemappen für Ferienwohnungen auf Deutsch, Englisch und Rumänisch. Lade die Muster herunter oder gestalte eine kostenlose Willkommenskarte.","Explore two sample PDF guest guides for holiday rentals in German, English and Romanian. Download the guides or create a free welcome card.","Descoperă două modele de ghid PDF pentru oaspeți în germană, engleză și română. Descarcă exemplele sau creează gratuit un card de bun venit.");
@@ -1590,6 +1619,103 @@ function restoreAddress(initial=false){
   check();
  }
 }
+
+// Local snapshots contain only the fields belonging to the selected editor.
+function workFile(kind,ids){
+ const card=kind==='card',panel=$('#'+kind+'Work');
+ const get=selector=>panel.querySelector(selector);
+ const file=get('input'),status=get('.workStatus'),preview=get('.pending'),summary=get('.summaryWork');
+ const fields=ids.map(id=>$('#'+id));
+ let pending=null,version=0;
+ function clear(){
+  version++;
+  pending=null;
+  file.value='';
+  summary.textContent='';
+  preview.hidden=true;
+  status.textContent='';
+ }
+ function snapshot(){
+  return {format:'Gastfibel-1',kind,fields:fields.map(el=>el.type==='checkbox'?el.checked:el.value)};
+ }
+ function valid(obj){
+  return obj?.format==='Gastfibel-1'&&obj.kind===kind&&Array.isArray(obj.fields)&&obj.fields.length===fields.length&&fields.every((el,i)=>{
+   const value=obj.fields[i];
+   if(el.type==='checkbox')return typeof value==='boolean';
+   if(typeof value!=='string'||/[\x00-\x08\x0b-\x1f\x7f]/.test(value))return false;
+   if(el.tagName==='SELECT')return Array.from(el.options).some(option=>option.value===value);
+   if(el.type==='time')return value===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+   return value.length<=el.maxLength&&(el.tagName==='TEXTAREA'||!value.includes('\n'));
+  });
+ }
+ get('.saveWork').onclick=()=>{
+  clear();
+  try{
+   const a=document.createElement('a');
+   const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+   a.href=url;
+   a.download='Gastfibel-'+kind+'.json';
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   a.click();
+   status.textContent=local('Download angefordert. Keine Daten gesendet.','Download requested. Nothing sent.','Descărcare solicitată. Nu s-a trimis nimic.');
+  }catch{status.textContent=local('Speichern fehlgeschlagen.','Could not save the file.','Salvarea a eșuat.')}
+ };
+ get('.openWork').onclick=()=>{clear();file.click()};
+ file.onchange=async()=>{
+  const selected=file.files[0];
+  if(!selected)return;
+  clear();
+  const token=version;
+  try{
+   if(selected.size>16384)throw Error();
+   const data=JSON.parse(await selected.text());
+   if(token!==version)return;
+   if(!valid(data))throw Error();
+   pending=data.fields;
+   const lines=[];
+   fields.forEach((el,i)=>{
+    const value=pending[i];
+    if(!value)return;
+    const label=el.labels?.[0]?.querySelector('span')?.textContent||el.labels?.[0]?.textContent.trim()||el.id;
+    const text=el.tagName==='SELECT'?Array.from(el.options).find(o=>o.value===value).textContent:value;
+    lines.push(value===true?'✓ '+label:label+' · '+text);
+   });
+   summary.textContent=lines.join('\n')||local('Leere Angaben','Empty entries','Date goale');
+   summary.tabIndex=0;
+   preview.hidden=false;
+   status.textContent=local('Datei geprüft. Noch nichts übernommen.','File checked. No changes yet.','Fișier verificat. Nu s-a modificat nimic.');
+   summary.focus();
+  }catch{
+   if(token===version)status.textContent=local('Diese Datei passt nicht zu diesem Bereich. Alle Angaben bleiben erhalten.','This file does not match this section. Your entries are unchanged.','Fișierul nu corespunde acestei secțiuni. Datele tale rămân neschimbate.');
+  }
+ };
+ get('.cancelWork').onclick=()=>{clear();get('.openWork').focus()};
+ get('.applyWork').onclick=()=>{
+  if(!pending)return;
+  fields.forEach((el,i)=>{
+   if(el.type==='checkbox'){
+    el.checked=pending[i];
+    $('#guidePick'+el.dataset.pick).checked=el.checked;
+   }else el.value=pending[i];
+  });
+  clear();
+  if(card){
+   $('#noteVariants').open=cardCodes.some(code=>$('#note-'+code).value);
+   renderCard();
+  }else{
+   picked=true;
+   importedName=importedNotes=importedTimes=null;
+   invalidate();
+  }
+  status.textContent=local('Angaben übernommen. Bitte vor dem Export prüfen.','Entries restored. Check them before exporting.','Date preluate. Verifică-le înainte de export.');
+  get('.saveWork').focus();
+ };
+ panel.addEventListener('toggle',()=>{if(!panel.open)clear()});
+ panel.addEventListener('resetWork',clear);
+ if(!card)request.addEventListener('close',clear);
+}
+workFile('card',['cardName','arrival','departure','cardNote','note-de','note-en','note-ro','cardLanguage','palette']);
+workFile('draft',['house','second','reference','notes',...topicInputs.map(el=>el.id)]);
 window.addEventListener('popstate',restoreAddress);
 restoreAddress(true);
 if(!cardRenderId&&'IntersectionObserver' in window){
