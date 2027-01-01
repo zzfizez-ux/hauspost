@@ -265,6 +265,18 @@ html:not(.interactive) .readGuide{display:none}
 #noteVariants .variantTools span{font-size:14px;color:#425e55}
 #noteVariants label{margin-bottom:4px}
 #postcard:focus-visible{outline:3px solid #883319;outline-offset:3px}
+@media screen{
+ .pick{min-width:0;margin:20px 0;padding:12px;border:1px solid #96a79e;border-radius:12px;background:#f2f5ee;font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+ .pick legend{font-weight:bold;max-width:100%;padding:0 4px}
+ .pickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:6px;margin:12px 0}
+ .pickGrid label{display:flex;align-items:center;gap:8px;cursor:pointer;background:white;border:1px solid #96a79e;border-radius:8px;min-height:44px;padding:8px;margin:0;font:inherit}
+ .pickGrid label:has(:checked){background:#dceada;border-color:#123e35}
+ .pickGrid label:focus-within{outline:3px solid #963713;outline-offset:1px}
+ .pickGrid input[type=checkbox]{width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:#123e35}
+ .pickCount{font-weight:bold}
+ #demo.large .pick{font-size:1.2rem}
+}
+@media print{.pick{display:none!important}}
 </style>
 </head>
 <body>
@@ -414,6 +426,7 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" id="toContents" data-de="↑ Zum Inhalt" data-en="↑ Back to contents" data-ro="↑ Înapoi la cuprins">↑ Zum Inhalt</button>
 <button type="button" id="endGuide" data-de="Mappe schließen" data-en="Close guide" data-ro="Închide ghidul">Mappe schließen</button>
 </div>
+<fieldset class="pick" id="guidePick" aria-describedby="guideHelp"><legend data-de="Themen für deine Anfrage" data-en="Topics for your enquiry" data-ro="Subiecte pentru cererea ta">Themen für deine Anfrage</legend><div id="guideHelp" data-de="Wähle passende Themen aus. Die Angaben aus dem Beispiel werden nicht kopiert." data-en="Choose the topics you need. Details from the example will not be copied." data-ro="Alege subiectele dorite. Detaliile din exemplu nu se copiază.">Wähle passende Themen aus. Die Angaben aus dem Beispiel werden nicht kopiert.</div><div class="pickGrid"><label><input id="guidePick0" type="checkbox" autocomplete="off" data-pick="0"><span data-de="Anreise und Schlüssel" data-en="Arrival and keys" data-ro="Sosire și chei">Anreise und Schlüssel</span></label><label><input id="guidePick1" type="checkbox" autocomplete="off" data-pick="1"><span data-de="Parken" data-en="Parking" data-ro="Parcare">Parken</span></label><label><input id="guidePick2" type="checkbox" autocomplete="off" data-pick="2"><span data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</span></label><label><input id="guidePick3" type="checkbox" autocomplete="off" data-pick="3"><span data-de="Heizung und Geräte" data-en="Heating and appliances" data-ro="Încălzire și aparate">Heizung und Geräte</span></label><label><input id="guidePick4" type="checkbox" autocomplete="off" data-pick="4"><span data-de="Ausflüge und Umgebung" data-en="Local sights and walks" data-ro="Excursii și împrejurimi">Ausflüge und Umgebung</span></label><label><input id="guidePick5" type="checkbox" autocomplete="off" data-pick="5"><span data-de="Einkaufen und Essen" data-en="Shops and dining" data-ro="Magazine și restaurante">Einkaufen und Essen</span></label><label><input id="guidePick6" type="checkbox" autocomplete="off" data-pick="6"><span data-de="Hausregeln" data-en="House rules" data-ro="Regulile casei">Hausregeln</span></label><label><input id="guidePick7" type="checkbox" autocomplete="off" data-pick="7"><span data-de="Abreise" data-en="Departure" data-ro="Plecare">Abreise</span></label></div><span class="pickCount" role="status"></span></fieldset>
 <button type="button" aria-haspopup="dialog" id="sampleEnquiry" data-de="Anfrage in diesem Stil vorbereiten" data-en="Draft an enquiry in this style" data-ro="Pregătește o cerere în acest stil">Anfrage in diesem Stil vorbereiten</button><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
 <dialog id="request" aria-labelledby="requestTitle"><div class="row">
 <small id="pilotPrice" data-de="Pilotpreis · einmalig 49 €" data-en="One-off introductory price · €49" data-ro="Preț de lansare · 49 € o singură dată">Pilotpreis · einmalig 49 €</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
@@ -432,6 +445,7 @@ html:not(.interactive) .readGuide{display:none}
 </select></label>
 <div class="scope"><strong id="selection" role="status" aria-atomic="true"></strong>
 <p id="scope" data-de="Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra." data-en="One property · up to four PDF pages per language · one round of revisions. A second language is optional at no extra cost." data-ro="O proprietate · până la patru pagini PDF în fiecare limbă · o rundă de modificări. A doua limbă este opțională și inclusă în preț.">Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra.</p></div>
+<fieldset class="pick" id="formPick" aria-describedby="formHelp"><legend data-de="Themen für deine Anfrage" data-en="Topics for your enquiry" data-ro="Subiecte pentru cererea ta">Themen für deine Anfrage</legend><div id="formHelp" data-de="Wähle mindestens ein Thema oder schreibe unten eigene Hinweise." data-en="Choose at least one topic or write your own notes below." data-ro="Alege cel puțin un subiect sau scrie propriile notițe mai jos.">Wähle mindestens ein Thema oder schreibe unten eigene Hinweise.</div><div class="pickGrid"><label><input id="formPick0" type="checkbox" autocomplete="off" data-pick="0"><span data-de="Anreise und Schlüssel" data-en="Arrival and keys" data-ro="Sosire și chei">Anreise und Schlüssel</span></label><label><input id="formPick1" type="checkbox" autocomplete="off" data-pick="1"><span data-de="Parken" data-en="Parking" data-ro="Parcare">Parken</span></label><label><input id="formPick2" type="checkbox" autocomplete="off" data-pick="2"><span data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</span></label><label><input id="formPick3" type="checkbox" autocomplete="off" data-pick="3"><span data-de="Heizung und Geräte" data-en="Heating and appliances" data-ro="Încălzire și aparate">Heizung und Geräte</span></label><label><input id="formPick4" type="checkbox" autocomplete="off" data-pick="4"><span data-de="Ausflüge und Umgebung" data-en="Local sights and walks" data-ro="Excursii și împrejurimi">Ausflüge und Umgebung</span></label><label><input id="formPick5" type="checkbox" autocomplete="off" data-pick="5"><span data-de="Einkaufen und Essen" data-en="Shops and dining" data-ro="Magazine și restaurante">Einkaufen und Essen</span></label><label><input id="formPick6" type="checkbox" autocomplete="off" data-pick="6"><span data-de="Hausregeln" data-en="House rules" data-ro="Regulile casei">Hausregeln</span></label><label><input id="formPick7" type="checkbox" autocomplete="off" data-pick="7"><span data-de="Abreise" data-en="Departure" data-ro="Plecare">Abreise</span></label></div><span class="pickCount" role="status"></span></fieldset>
 <label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><div id="fixFields" hidden>
 <strong data-de="Bitte ergänzen" data-en="Please complete" data-ro="Te rugăm să completezi">Bitte ergänzen</strong>
 <button type="button" id="fixHouse" aria-controls="house" data-de="Name der Unterkunft ↑" data-en="Property name ↑" data-ro="Numele proprietății ↑">Name der Unterkunft ↑</button>
@@ -446,7 +460,7 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" aria-controls="reference" data-de="Stilvorlage" data-en="Style reference" data-ro="Model de stil">Stilvorlage</button>
 <button type="button" aria-controls="house" data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</button>
 <button type="button" aria-controls="second" data-de="Sprachen der Gästemappe" data-en="Guest guide languages" data-ro="Limbile ghidului">Sprachen der Gästemappe</button>
-<button type="button" aria-controls="notes" data-de="Hinweise für Gäste" data-en="Guest information" data-ro="Informații pentru oaspeți">Hinweise für Gäste</button>
+<button type="button" aria-controls="formPick0" data-de="Themen" data-en="Topics" data-ro="Subiecte">Themen</button><button type="button" aria-controls="notes" data-de="Hinweise für Gäste" data-en="Guest information" data-ro="Informații pentru oaspeți">Hinweise für Gäste</button>
 </div></details><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
 <button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button>
 <div hidden id="txtHelp">
@@ -502,7 +516,28 @@ let language = 'de';
 const local=(de,en,ro)=>({de,en,ro})[language];
 const feedback=$('#feedback'), styleChoice=$('#reference'),saveText=$('#saveText');
 let revision=0,attempted=false,fromSample=false;
+const topicInputs=[...document.querySelectorAll('#formPick input')];
+function chosenTopics(){
+ return topicInputs.filter(input=>input.checked).map(input=>input.nextElementSibling.textContent);
+}
+function refreshTopics(){
+ const n=chosenTopics().length;
+ notes.required=n===0;
+ const label=$('label[for="notes"] .mandatory');
+ label.textContent=n?local('(optional)','(optional)','(opțional)'):label.dataset[language];
+ for(const count of document.querySelectorAll('.pickCount')){
+  count.textContent=local('Ausgewählt: ','Selected: ','Selectate: ')+n+' / '+topicInputs.length;
+ }
+}
+for(const input of document.querySelectorAll('input[data-pick]')){
+ input.addEventListener('input',()=>{
+  const i=input.dataset.pick;
+  $('#guidePick'+i).checked=$('#formPick'+i).checked=input.checked;
+  if(!input.form)invalidate();
+ });
+}
 function updateCounts(){
+ refreshTopics();
  updateOffer();
  for(const f of [house,notes]){
   const n=f.value.length,limit=f.maxLength;
@@ -512,9 +547,9 @@ function updateCounts(){
 function validate(){
  let first=null;
  for(const f of [house,notes]){
-  const msg=!f.value.trim()?(f===house
+  const msg=f.required&&!f.value.trim()?(f===house
    ?local('Gib den Namen der Unterkunft ein.','Enter the property name.','Introdu numele proprietății.')
-   :local('Nenne mindestens ein Thema, z. B. Parken.','Add at least one topic, such as parking.','Adaugă cel puțin un subiect, de exemplu parcarea.')):f.value.length>f.maxLength?local('Text zu lang.','Text too long.','Text prea lung.'):'';
+   :local('Wähle oben ein Thema oder ergänze einen Hinweis.','Choose a topic above or add a note.','Alege un subiect de mai sus sau scrie o notiță.')):f.value.length>f.maxLength?local('Text zu lang.','Text too long.','Text prea lung.'):'';
   f.setCustomValidity(msg);
   f.setAttribute('aria-invalid',String(!!msg));
   $('#'+f.id+'Error').textContent=msg;
@@ -552,7 +587,7 @@ request.addEventListener('close',()=>request.style.removeProperty('--keyboard-sp
 $('#fixHouse').onclick=()=>focusRequestField(house);
 $('#fixNotes').onclick=()=>focusRequestField(notes);
 $('#continueForm').onclick=()=>{
- const missing=[house,notes].find(f=>!f.value.trim()||f.value.length>f.maxLength);
+ const missing=[house,notes].find(f=>(f.required&&!f.value.trim())||f.value.length>f.maxLength);
  focusRequestField(missing||styleChoice);
 };
 $('#resumeDraft').onclick=()=>{
@@ -571,6 +606,7 @@ function updateOffer(){
  return summary+'\n'+$('#scope').textContent;
 }
 function formatDraft(topics){
+ topics=[...chosenTopics().map(label=>'• '+label),topics].filter(Boolean).join('\n');
  const style=styleChoice.value==='none'?'':'\n'+local('Stilvorlage','Style reference','Model de stil')+' – '+styleChoice.selectedOptions[0].textContent;
  return strings[language].message(house.value.trim(),updateOffer(),topics,style);
 }
@@ -660,7 +696,7 @@ $('#sampleEnquiry').onclick=()=>{
  styleChoice.value=$('#guideChoice').value;
  if(!result.hidden)createDraft();
  demo.close();request.showModal();request.scrollTop=0;
- showFeedback(['Nur die Stilvorlage wurde übernommen. Deine Angaben bleiben erhalten.','Only the style was selected. Your entries are unchanged.','Ai ales doar stilul. Datele tale au rămas neschimbate.']);
+ showFeedback(['Stilvorlage ausgewählt. Deine Themen und eigenen Angaben bleiben erhalten.','Style selected. Your topics and entries are unchanged.','Ai ales stilul. Subiectele și datele tale rămân neschimbate.']);
  updateGuideReturn();
  $('#requestTitle').focus();
 };
