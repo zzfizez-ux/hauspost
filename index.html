@@ -224,6 +224,13 @@ html:not(.interactive) .readGuide{display:none}
  body.printingDraft #draftSheet{display:block!important;color:#143f36}
 }
 @media screen and (max-height:420px){#request :is(#notes,#house,#second,#draft,#reference){scroll-margin-block:6px}}
+@media screen{
+ #topicActions{display:flex;flex-wrap:wrap;gap:8px 16px;margin:-6px 0 18px;border-bottom:1px solid #b2c5b7;padding-bottom:8px}
+ #demo #topicActions button{background:transparent;color:#123e35;font:bold 1rem/1.4 Arial;text-decoration:underline;text-underline-offset:3px;min-height:44px;width:auto;padding:8px 3px;text-align:left;border-radius:4px}
+ #demo #topicActions button:hover{color:#883319}
+ #demo.large #topicActions button{font-size:1.2rem}
+}
+@media print{#topicActions{display:none!important}}
 </style>
 </head>
 <body>
@@ -357,7 +364,11 @@ html:not(.interactive) .readGuide{display:none}
 <h3 tabindex="-1" id="lakeTopic1" data-de="Ankommen · ab 15 Uhr" data-en="Arrival · from 3 pm" data-ro="Sosire · de la ora 15:00">Ankommen · ab 15 Uhr</h3><p data-de="Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder." data-en="Parking space 3 is to the left of the woodshed. A motion sensor lights up the path to the front door." data-ro="Locul de parcare nr. 3 este în stânga magaziei de lemne. Un senzor de mișcare aprinde lumina pe aleea spre intrare.">Der Stellplatz mit der Nummer 3 liegt links vom Holzschuppen. Den Weg vom Parkplatz zur Haustür beleuchtet ein Bewegungsmelder.</p>
 <h3 tabindex="-1" id="lakeTopic2" data-de="WLAN &amp; Wärme" data-en="Wi-Fi &amp; heating" data-ro="Wi-Fi și încălzire">WLAN &amp; Wärme</h3><p data-de="Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit." data-en="The Wi-Fi card is next to the reading lamp. Use the dial by the kitchen to adjust the underfloor heating. Allow about an hour for it to warm up." data-ro="Cartonașul cu datele Wi-Fi se află lângă lampa de citit. Reglați încălzirea prin pardoseală de la butonul rotativ de lângă bucătărie. Durează cam o oră până se încălzește.">Die WLAN-Karte steht neben der Leselampe. Die Fußbodenheizung regelt ihr am Drehknopf neben der Küche. Gebt ihr etwa eine Stunde Zeit.</p>
 <h3 tabindex="-1" id="lakeTopic3" data-de="Unser Lieblingsweg" data-en="Our favourite walk" data-ro="Plimbarea noastră preferată">Unser Lieblingsweg</h3><p data-de="Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg." data-en="Follow the gravel path behind the house towards the lake. Keep left and you’ll reach the little swimming jetty in ten minutes." data-ro="Urmați poteca de pietriș din spatele casei spre lac. Țineți stânga și în zece minute ajungeți la micul ponton.">Hinterm Haus führt ein Kiesweg ans Wasser. Haltet euch links, dann seid ihr in zehn Minuten am kleinen Badesteg.</p>
-<h3 tabindex="-1" id="lakeTopic4" data-de="Abreise · bis 10 Uhr" data-en="Departure · by 10 am" data-ro="Plecare · până la ora 10:00">Abreise · bis 10 Uhr</h3><p data-de="Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!" data-en="Please close the windows, start the dishwasher and return the key to the lockbox. Have a safe trip home!" data-ro="Vă rugăm să închideți ferestrele, să porniți mașina de spălat vase și să puneți cheia înapoi în cutia cu cod. Drum bun!">Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!</p></article><article id="cityGuide" hidden><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><h2 id="cityTitle" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</h2><details class="topics"><summary data-de="Inhalt der Mappe" data-en="Guide contents" data-ro="Cuprinsul ghidului">Inhalt der Mappe</summary><button type="button" class="jumpTopic" aria-controls="cityTopic1" data-de="Anreise · ab 16 Uhr" data-en="Check-in · from 4 pm" data-ro="Sosire · de la ora 16:00">Anreise · ab 16 Uhr</button><button type="button" class="jumpTopic" aria-controls="cityTopic2" data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</button><button type="button" class="jumpTopic" aria-controls="cityTopic3" data-de="Samstag auf dem Markt" data-en="Saturday at the market" data-ro="Sâmbăta la piață">Samstag auf dem Markt</button><button type="button" class="jumpTopic" aria-controls="cityTopic4" data-de="Abreise · bis 11 Uhr" data-en="Check-out · by 11 am" data-ro="Plecare · până la ora 11:00">Abreise · bis 11 Uhr</button></details><h3 tabindex="-1" id="cityTopic1" data-de="Anreise · ab 16 Uhr" data-en="Check-in · from 4 pm" data-ro="Sosire · de la ora 16:00">Anreise · ab 16 Uhr</h3><p data-de="Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock." data-en="Get off at the Market Square stop. Walk under the arches to the blue door next to the bookshop. The lift on the right in the courtyard takes you to the third floor." data-ro="Coborâți la stația Piața Centrală. Mergeți pe sub arcade până la ușa albastră de lângă librărie. În curte, pe dreapta, luați liftul până la etajul trei.">Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock.</p><h3 tabindex="-1" id="cityTopic2" data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</h3><p data-de="Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu." data-en="The Wi-Fi card is in the top desk drawer. For video calls, slide the glass door shut between the study nook and the living room." data-ro="Găsiți cartonașul cu datele Wi-Fi în sertarul de sus al biroului. Pentru apeluri video, închideți ușa glisantă de sticlă dintre zona de lucru și sufragerie.">Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu.</p><h3 tabindex="-1" id="cityTopic3" data-de="Samstag auf dem Markt" data-en="Saturday at the market" data-ro="Sâmbăta la piață">Samstag auf dem Markt</h3><p data-de="Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen." data-en="Stallholders start setting up at 6 am. For a lie-in, close the windows facing the square the night before. Pick up fresh bread rolls by the fountain from 8 am." data-ro="Comercianții încep să monteze tarabele la ora 6. Dacă vreți să dormiți mai mult, închideți de seara ferestrele dinspre piață. De la ora 8 găsiți chifle proaspete lângă fântână.">Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen.</p><h3 tabindex="-1" id="cityTopic4" data-de="Abreise · bis 11 Uhr" data-en="Check-out · by 11 am" data-ro="Plecare · până la ora 11:00">Abreise · bis 11 Uhr</h3><p data-de="Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel." data-en="Take your luggage down to the courtyard. Then drop the key into the green letterbox marked “Loft”. The courtyard gate opens from inside without a key." data-ro="Duceți bagajele în curte, apoi lăsați cheia în cutia poștală verde pe care scrie „Loft”. Poarta curții se deschide din interior fără cheie.">Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel.</p></article><button type="button" aria-haspopup="dialog" id="sampleEnquiry" data-de="Anfrage in diesem Stil vorbereiten" data-en="Draft an enquiry in this style" data-ro="Pregătește o cerere în acest stil">Anfrage in diesem Stil vorbereiten</button><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
+<h3 tabindex="-1" id="lakeTopic4" data-de="Abreise · bis 10 Uhr" data-en="Departure · by 10 am" data-ro="Plecare · până la ora 10:00">Abreise · bis 10 Uhr</h3><p data-de="Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!" data-en="Please close the windows, start the dishwasher and return the key to the lockbox. Have a safe trip home!" data-ro="Vă rugăm să închideți ferestrele, să porniți mașina de spălat vase și să puneți cheia înapoi în cutia cu cod. Drum bun!">Bitte schließt die Fenster, startet die Spülmaschine und legt den Schlüssel zurück in den Tresor. Gute Heimreise!</p></article><article id="cityGuide" hidden><small class="imprint" data-de="Gastfibel · Muster" data-en="Gastfibel · Sample" data-ro="Gastfibel · Exemplu">Gastfibel · Muster</small><h2 id="cityTitle" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</h2><details class="topics"><summary data-de="Inhalt der Mappe" data-en="Guide contents" data-ro="Cuprinsul ghidului">Inhalt der Mappe</summary><button type="button" class="jumpTopic" aria-controls="cityTopic1" data-de="Anreise · ab 16 Uhr" data-en="Check-in · from 4 pm" data-ro="Sosire · de la ora 16:00">Anreise · ab 16 Uhr</button><button type="button" class="jumpTopic" aria-controls="cityTopic2" data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</button><button type="button" class="jumpTopic" aria-controls="cityTopic3" data-de="Samstag auf dem Markt" data-en="Saturday at the market" data-ro="Sâmbăta la piață">Samstag auf dem Markt</button><button type="button" class="jumpTopic" aria-controls="cityTopic4" data-de="Abreise · bis 11 Uhr" data-en="Check-out · by 11 am" data-ro="Plecare · până la ora 11:00">Abreise · bis 11 Uhr</button></details><h3 tabindex="-1" id="cityTopic1" data-de="Anreise · ab 16 Uhr" data-en="Check-in · from 4 pm" data-ro="Sosire · de la ora 16:00">Anreise · ab 16 Uhr</h3><p data-de="Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock." data-en="Get off at the Market Square stop. Walk under the arches to the blue door next to the bookshop. The lift on the right in the courtyard takes you to the third floor." data-ro="Coborâți la stația Piața Centrală. Mergeți pe sub arcade până la ușa albastră de lângă librărie. În curte, pe dreapta, luați liftul până la etajul trei.">Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock.</p><h3 tabindex="-1" id="cityTopic2" data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</h3><p data-de="Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu." data-en="The Wi-Fi card is in the top desk drawer. For video calls, slide the glass door shut between the study nook and the living room." data-ro="Găsiți cartonașul cu datele Wi-Fi în sertarul de sus al biroului. Pentru apeluri video, închideți ușa glisantă de sticlă dintre zona de lucru și sufragerie.">Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu.</p><h3 tabindex="-1" id="cityTopic3" data-de="Samstag auf dem Markt" data-en="Saturday at the market" data-ro="Sâmbăta la piață">Samstag auf dem Markt</h3><p data-de="Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen." data-en="Stallholders start setting up at 6 am. For a lie-in, close the windows facing the square the night before. Pick up fresh bread rolls by the fountain from 8 am." data-ro="Comercianții încep să monteze tarabele la ora 6. Dacă vreți să dormiți mai mult, închideți de seara ferestrele dinspre piață. De la ora 8 găsiți chifle proaspete lângă fântână.">Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen.</p><h3 tabindex="-1" id="cityTopic4" data-de="Abreise · bis 11 Uhr" data-en="Check-out · by 11 am" data-ro="Plecare · până la ora 11:00">Abreise · bis 11 Uhr</h3><p data-de="Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel." data-en="Take your luggage down to the courtyard. Then drop the key into the green letterbox marked “Loft”. The courtyard gate opens from inside without a key." data-ro="Duceți bagajele în curte, apoi lăsați cheia în cutia poștală verde pe care scrie „Loft”. Poarta curții se deschide din interior fără cheie.">Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel.</p></article><div id="topicActions">
+<button type="button" id="toContents" data-de="↑ Zum Inhalt" data-en="↑ Back to contents" data-ro="↑ Înapoi la cuprins">↑ Zum Inhalt</button>
+<button type="button" id="endGuide" data-de="Mappe schließen" data-en="Close guide" data-ro="Închide ghidul">Mappe schließen</button>
+</div>
+<button type="button" aria-haspopup="dialog" id="sampleEnquiry" data-de="Anfrage in diesem Stil vorbereiten" data-en="Draft an enquiry in this style" data-ro="Pregătește o cerere în acest stil">Anfrage in diesem Stil vorbereiten</button><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
 <dialog id="request" aria-labelledby="requestTitle"><div class="row">
 <small id="pilotPrice" data-de="Pilotpreis · einmalig 49 €" data-en="One-off introductory price · €49" data-ro="Preț de lansare · 49 € o singură dată">Pilotpreis · einmalig 49 €</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
 </div>
@@ -678,6 +689,7 @@ function focusGuideOrigin(){
 }
 demo.onclose=()=>{
  if(demo.open)return;
+ activeTopic=null;
  resetGuideLink();
  if(request.open)return;
  // Only go back for an entry we created when opening a guide on this page.
@@ -729,6 +741,7 @@ function showExample(trigger){
    try{history.pushState({gastfibelOpener:index},'',url.href)}catch{}
   }
  }
+ renderGuideChoice();
  demo.showModal();
  syncAddress();
  demo.scrollTop=0;
@@ -1067,18 +1080,40 @@ $('#guideChoice').onchange=()=>{
  resetGuideLink();
  syncAddress();
  updateGuidePdf();
- const city=$('#guideChoice').value==='city';
+ renderGuideChoice();
+};
+let activeTopic=null;
+function renderGuideChoice(){
+ const city=selectedGuide()==='city';
+ const article=$(city?'#cityGuide':'#lakeGuide');
+ if(activeTopic&&!article.contains(activeTopic))activeTopic=null;
  $('#cityGuide').hidden=!city;
  $('#lakeGuide').hidden=city;
  demo.setAttribute('aria-labelledby',city?'cityTitle':'demoTitle');
-};
+ if(!activeTopic)article.appendChild($('#topicActions'));
+}
+function focusTopic(element){
+ element.focus({preventScroll:true});
+ element.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+}
 for(const button of document.querySelectorAll('.jumpTopic')){
  button.onclick=()=>{
   const heading=document.getElementById(button.getAttribute('aria-controls'));
-  heading.focus({preventScroll:true});
-  heading.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  activeTopic=button;
+  heading.nextElementSibling.after($('#topicActions'));
+  focusTopic(heading);
  };
 }
+$('#toContents').onclick=()=>{
+ const article=$(selectedGuide()==='city'?'#cityGuide':'#lakeGuide');
+ const contents=article.querySelector('.topics');
+ contents.open=true;
+ const target=activeTopic||contents.querySelector('summary');
+ activeTopic=null;
+ article.appendChild($('#topicActions'));
+ focusTopic(target);
+};
+$('#endGuide').onclick=()=>demo.close();
 $('#largeText').onclick=()=>{
  const on=demo.classList.toggle('large');
  $('#largeText').setAttribute('aria-pressed',String(on));
