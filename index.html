@@ -81,6 +81,9 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
 .error{display:block;color:#9b3012;font-size:16px}
 .error:not(:empty){margin:-9px 0 12px}
 #draft{height:clamp(170px,35vh,360px)}
+#txtHelp:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 16px}
+#txtHelp :is(a,button){font:inherit;min-height:44px;background:transparent;color:#123e35;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;overflow-wrap:anywhere;max-width:100%}
+#txtHelp p{width:100%;margin:4px 0}
 #draftStatus{margin-block:12px;font-weight:bold}
 #draftSheet{display:none}
 #printDraft,#copy{width:100%;margin:4px 0}
@@ -101,7 +104,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
  #request #draft{height:clamp(140px,30dvh,260px)}
 }
 @media print{
- #sampleEnquiry,#saveText,#backToCard,#backToGuide,#draftStatus,#feedback,#draftLang,label[for=draftLang],#draft,#request:has(#result:not([hidden])) form{display:none!important}
+ #txtHelp,#sampleEnquiry,#saveText,#backToCard,#backToGuide,#draftStatus,#feedback,#draftLang,label[for=draftLang],#draft,#request:has(#result:not([hidden])) form{display:none!important}
  @page{margin:15mm}
  body{background:white}
  body:has(#request[open] #result:not([hidden])) #request{display:none!important}
@@ -369,7 +372,13 @@ html:not(.interactive) .readGuide{display:none}
 </form>
 <div hidden id="result">
 <div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><button type="button" id="editDraft" data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</button><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
-<button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button><div role="status" id="compactStatus"></div><details id="printReview">
+<button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button>
+<div hidden id="txtHelp">
+<p data-de="Keine Datei erhalten? Versuche es erneut oder markiere den Text zum Kopieren." data-en="No file? Try again or select the text to copy it." data-ro="Nu ai primit fișierul? Încearcă din nou sau selectează textul pentru a-l copia.">Keine Datei erhalten? Versuche es erneut oder markiere den Text zum Kopieren.</p>
+<a id="txtAgain" download data-de="TXT erneut speichern" data-en="Save TXT again" data-ro="Salvează din nou fișierul TXT">TXT erneut speichern</a>
+<button id="txtSelect" type="button" data-de="Text markieren" data-en="Select text" data-ro="Selectează textul">Text markieren</button>
+</div>
+<div role="status" id="compactStatus"></div><details id="printReview">
 <summary data-de="Drucktext prüfen" data-en="Review print text" data-ro="Verifică textul pentru tipărire">Drucktext prüfen</summary>
 <p data-de="Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert." data-en="The print dialog shows page breaks. The clipboard copy and TXT file stay unchanged." data-ro="Poți verifica paginarea în fereastra de tipărire. Textul copiat și fișierul TXT rămân neschimbate.">Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert.</p>
 <label id="compactChoice" hidden><input type="checkbox" id="compactPrint" aria-controls="reviewText"><span data-de="Leerzeilen in meinen Notizen nur beim Drucken entfernen" data-en="Remove blank lines from my notes for printing only" data-ro="Elimină rândurile goale din notițe doar la tipărire">Leerzeilen in meinen Notizen nur beim Drucken entfernen</span></label>
@@ -474,7 +483,16 @@ function refreshPrintText(){
  const text=toggle.checked?formatDraft(compact):draft.value;
  $('#reviewText').textContent=$('#paperDraft').textContent=text;
 }
+let txtUrl;
+function resetTxt(){
+ if(!txtUrl)return;
+ $('#txtHelp').hidden=true;
+ $('#txtAgain').removeAttribute('href');
+ URL.revokeObjectURL(txtUrl);
+ txtUrl=null;
+}
 function createDraft(){
+ resetTxt();
  revision++;
  draft.value=formatDraft(notes.value.trim());
  refreshPrintText();
@@ -483,6 +501,7 @@ function createDraft(){
  $('#draftStatus').textContent=local('Entwurf bereit. Nichts gesendet.','Draft ready. Nothing sent.','Cererea este pregătită. Nu s-a trimis nimic.');
 }
 function invalidate(){
+ resetTxt();
  updateCounts();
  revision++;
  result.hidden=true;
@@ -545,7 +564,7 @@ $('#printDraft').onclick=()=>{
 };
 copy.onclick=async()=>{
  if(result.hidden)return;
- const token=revision;
+ const token=++revision;
  try{
   await navigator.clipboard.writeText(draft.value);
   if(token===revision)$('#draftStatus').textContent=strings[language].copied;
@@ -555,20 +574,29 @@ copy.onclick=async()=>{
  }
 };
 saveText.onclick=()=>{
- if(result.hidden)return;
+ if(result.hidden||!draft.value)return;
+ revision++;
  try{
-  const a=document.createElement('a');
-  const file=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
-  a.href=file;
-  setTimeout(()=>URL.revokeObjectURL(file),30000);
-  a.download='Gastfibel-'+language+'.txt';
-  document.body.appendChild(a);
-  try{a.click()}finally{a.remove()}
+  const link=$('#txtAgain');
+  if(!txtUrl){
+   txtUrl=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
+   link.href=txtUrl;
+   link.download='Gastfibel-'+language+'.txt';
+  }
+  $('#txtHelp').hidden=false;
+  link.click();
   $('#draftStatus').textContent=local('Download angefordert. Nichts gesendet.','Download requested. Nothing sent.','Descărcare solicitată. Nu s-a trimis nimic.');
  }catch{
-  draft.focus();draft.select();$('#draftStatus').textContent=strings[language].manual;
+  resetTxt();
+  selectDraftText();
  }
 };
+function selectDraftText(){
+ if(result.hidden||!draft.value)return;
+ revision++;
+ draft.focus();draft.select();$('#draftStatus').textContent=strings[language].manual;
+}
+$('#txtSelect').onclick=selectDraftText;
 let shareRevision=0;
 function resetGuideLink(){
  shareRevision++;
