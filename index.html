@@ -199,6 +199,20 @@ html:not(.interactive) .readGuide{display:none}
 #fragen details p{margin:0 0 14px}
 #fragen details a{display:inline-block;color:inherit;padding:12px 0;font-weight:bold}
 #fragen :is(summary,a):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#printReview{padding:0;margin:6px 0 12px;border-block:1px solid #bec7b9}
+#printReview summary{padding:12px 0;min-height:44px;overflow-wrap:anywhere}
+#printReview p{margin:0 0 10px;font-size:1rem}
+#compactChoice:not([hidden]){display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;margin:0 0 12px}
+#compactPrint{flex:0 0 22px;width:22px;height:22px;min-height:22px;margin:0;accent-color:#123e35}
+#reviewText,#paperDraft{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4;max-width:100%;min-width:0}
+#reviewText{font:1rem/1.5 Arial,sans-serif;background:white;color:#111;padding:14px;border:1px solid #bec7b9;border-radius:10px;margin-bottom:12px}
+@media print{
+ #printReview,#compactStatus{display:none!important}
+ #draftSheet,#paperDraft{height:auto;max-height:none;overflow:visible;break-inside:auto}
+ #draftSheet :is(.sheetBrand,h2,p){break-after:avoid}
+ body.printingDraft>*:not(#draftSheet){display:none!important}
+ body.printingDraft #draftSheet{display:block!important;color:#143f36}
+}
 </style>
 </head>
 <body>
@@ -354,7 +368,12 @@ html:not(.interactive) .readGuide{display:none}
 </form>
 <div hidden id="result">
 <div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><button type="button" id="editDraft" data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</button><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
-<button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button></div>
+<button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button><div role="status" id="compactStatus"></div><details id="printReview">
+<summary data-de="Drucktext prüfen" data-en="Review print text" data-ro="Verifică textul pentru tipărire">Drucktext prüfen</summary>
+<p data-de="Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert." data-en="The print dialog shows page breaks. The clipboard copy and TXT file stay unchanged." data-ro="Poți verifica paginarea în fereastra de tipărire. Textul copiat și fișierul TXT rămân neschimbate.">Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert.</p>
+<label id="compactChoice" hidden><input type="checkbox" id="compactPrint" aria-controls="reviewText"><span data-de="Leerzeilen in meinen Notizen nur beim Drucken entfernen" data-en="Remove blank lines from my notes for printing only" data-ro="Elimină rândurile goale din notițe doar la tipărire">Leerzeilen in meinen Notizen nur beim Drucken entfernen</span></label>
+<div id="reviewText" dir="auto"></div>
+</details><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button></div>
 <button type="button" id="exitRequest" data-de="Vorschau schließen" data-en="Close preview" data-ro="Închide previzualizarea">Vorschau schließen</button></dialog>
 <div id="draftSheet" aria-hidden="true">
  <div class="sheetBrand">Gastfibel</div>
@@ -440,11 +459,24 @@ function updateOffer(){
  if($('#selection').textContent!==summary)$('#selection').textContent=summary;
  return summary+'\n'+$('#scope').textContent;
 }
+function formatDraft(topics){
+ const style=styleChoice.value==='none'?'':'\n'+local('Stilvorlage','Style reference','Model de stil')+' – '+styleChoice.selectedOptions[0].textContent;
+ return strings[language].message(house.value.trim(),updateOffer(),topics,style);
+}
+function refreshPrintText(){
+ const original=notes.value.trim();
+ const compact=original.split('\n').filter(line=>line.trim()).join('\n');
+ const toggle=$('#compactPrint');
+ $('#compactChoice').hidden=original===compact;
+ if(original===compact)toggle.checked=false;
+ $('#compactStatus').textContent=toggle.checked?local('Druck ohne Leerzeilen in den Notizen.','Printing notes without blank lines.','Notițele se tipăresc fără rânduri goale.'):'';
+ const text=toggle.checked?formatDraft(compact):draft.value;
+ $('#reviewText').textContent=$('#paperDraft').textContent=text;
+}
 function createDraft(){
  revision++;
- const style=styleChoice.value==='none'?'':'\n'+local('Stilvorlage','Style reference','Model de stil')+' – '+styleChoice.selectedOptions[0].textContent;
- draft.value=strings[language].message(house.value.trim(),updateOffer(),notes.value.trim(),style);
- $('#paperDraft').textContent=draft.value;
+ draft.value=formatDraft(notes.value.trim());
+ refreshPrintText();
  result.hidden=false;
  $('#resumeDraft').hidden=false;
  $('#draftStatus').textContent=local('Entwurf bereit. Nichts gesendet.','Draft ready. Nothing sent.','Cererea este pregătită. Nu s-a trimis nimic.');
@@ -455,7 +487,10 @@ function invalidate(){
  result.hidden=true;
  $('#resumeDraft').hidden=true;
  draft.value='';
- $('#paperDraft').textContent='';
+ $('#reviewText').textContent=$('#paperDraft').textContent='';
+ $('#compactStatus').textContent='';
+ $('#printReview').open=false;
+ $('#compactPrint').checked=false;
  $('#draftStatus').textContent='';
  feedback.textContent='';
  if(attempted)validate();
@@ -492,6 +527,14 @@ $('#backToCard').onclick=$('#backToGuide').onclick=()=>request.close();
 $('#editDraft').onclick=()=>{
  if(!result.hidden)focusRequestField(house);
 };
+$('#compactPrint').onchange=()=>{
+ if(!result.hidden&&draft.value)refreshPrintText();
+};
+function prepareDraftPrint(){
+ document.body.classList.toggle('printingDraft',request.open&&!result.hidden&&!!draft.value);
+}
+window.addEventListener('beforeprint',prepareDraftPrint);
+window.addEventListener('afterprint',()=>document.body.classList.remove('printingDraft'));
 $('#printDraft').onclick=()=>{
  if(!request.open||result.hidden||!draft.value)return;
  if(typeof window.print==='function'){
