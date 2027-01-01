@@ -320,7 +320,14 @@ html:not(.interactive) .readGuide{display:none}
  .workFile [hidden]{display:none!important}
  .workFile button{display:block;width:100%;margin:8px 0;min-height:44px;padding:12px;white-space:normal}
  .workFile .openWork,.workFile .cancelWork{background:white;color:#123e35;border:1px solid #678479}
- .workFile .summaryWork{max-height:10rem;overflow:auto;white-space:pre-wrap;background:white;padding:10px}
+ .workFile .summaryWork{background:white;border-radius:8px;overflow-wrap:anywhere}
+ .workFile .summaryWork label,#karte .summaryWork label{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:8px;min-height:44px;padding:12px 8px;cursor:pointer;border-bottom:1px solid #bec7b9;font-size:16px;line-height:1.45}
+ .workFile .summaryWork input[type=checkbox]{width:20px;height:20px;margin:2px 0;min-height:0;accent-color:#123e35}
+ .workFile .summaryWork label:has(:checked){background:#e0ede0}
+ .workFile .summaryWork label:focus-within{outline:3px solid #943417;outline-offset:1px}
+ .workFile .summaryWork span span{display:block;font-weight:400;white-space:pre-wrap}
+ .workFile .applyWork:disabled{background:#e4e6df;color:#425e55;cursor:default}
+ .workFile button.undoWork{background:white;color:#123e35;border:1px solid #678479}
  .workFile .workStatus:not(:empty){padding:8px 0;font-size:16px}
 }
 @media print{.workFile{display:none!important}}
@@ -383,7 +390,8 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
 <input type="file" accept=".json,application/json" hidden tabindex="-1">
 <div class="workStatus" role="status"></div>
-<div class="pending" hidden><p data-de="Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt." data-en="Applying this file will replace the current entries in this section." data-ro="Aplicarea fișierului va înlocui datele curente din această secțiune.">Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt.</p><div class="summaryWork" dir="auto"></div>
+<button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
+<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
 <button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
 <button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input spellcheck="false" id="cardName" maxlength="40" autocomplete="off"></label>
@@ -515,7 +523,8 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
 <input type="file" accept=".json,application/json" hidden tabindex="-1">
 <div class="workStatus" role="status"></div>
-<div class="pending" hidden><p data-de="Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt." data-en="Applying this file will replace the current entries in this section." data-ro="Aplicarea fișierului va înlocui datele curente din această secțiune.">Beim Übernehmen werden die aktuellen Angaben in diesem Bereich ersetzt.</p><div class="summaryWork" dir="auto"></div>
+<button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
+<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
 <button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
 <button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
@@ -1626,9 +1635,25 @@ function workFile(kind,ids){
  const get=selector=>panel.querySelector(selector);
  const file=get('input'),status=get('.workStatus'),preview=get('.pending'),summary=get('.summaryWork');
  const fields=ids.map(id=>$('#'+id));
- let pending=null,version=0;
+ let pending=null,version=0,previous=null;
+ const undo=get('.undoWork'),apply=get('.applyWork');
+ const equal=(a,b)=>a.every((v,i)=>v===b[i]);
+ function forgetUndo(){
+  previous=null;
+  undo.hidden=true;
+ }
+ function changed(){
+  const expected=pending?.before||previous?.values;
+  if(expected&&!equal(expected,snapshot().fields))clear();
+ }
+ for(const field of fields){
+  field.addEventListener('input',changed);
+  field.addEventListener('change',changed);
+ }
+ if(!card)for(const item of document.querySelectorAll('#guidePick input'))item.addEventListener('input',changed);
  function clear(){
   version++;
+  forgetUndo();
   pending=null;
   file.value='';
   summary.textContent='';
@@ -1671,17 +1696,41 @@ function workFile(kind,ids){
    const data=JSON.parse(await selected.text());
    if(token!==version)return;
    if(!valid(data))throw Error();
-   pending=data.fields;
-   const lines=[];
+   const before=snapshot().fields;
+   const choices=[];
+   const readable=(el,value)=>{
+    if(typeof value==='boolean')return value?local('Ja','Yes','Da'):local('Nein','No','Nu');
+    if(!value.trim())return local('(leer)','(empty)','(gol)');
+    if(el.tagName==='SELECT')return Array.from(el.options).find(o=>o.value===value).textContent;
+    return value;
+   };
    fields.forEach((el,i)=>{
-    const value=pending[i];
-    if(!value)return;
-    const label=el.labels?.[0]?.querySelector('span')?.textContent||el.labels?.[0]?.textContent.trim()||el.id;
-    const text=el.tagName==='SELECT'?Array.from(el.options).find(o=>o.value===value).textContent:value;
-    lines.push(value===true?'✓ '+label:label+' · '+text);
+    const value=data.fields[i];
+    if(value===before[i])return;
+    const label=document.createElement('label');
+    const box=document.createElement('input');
+    box.type='checkbox';
+    box.checked=typeof value==='boolean'?value:!!value.trim()&&value!=='none';
+    const group=document.createElement('span');
+    const title=document.createElement('strong');
+    const caption=el.labels?.[0];
+    title.textContent=caption?.querySelector('span')?.textContent||caption?.textContent.trim()||el.id;
+    const current=document.createElement('span'),next=document.createElement('span');
+    current.textContent=local('Bisher: ','Current: ','Acum: ')+readable(el,before[i]);
+    next.textContent=local('Datei: ','File: ','Fișier: ')+readable(el,value);
+    group.append(title,current,next);
+    label.append(box,group);
+    summary.append(label);
+    choices.push({box,i,value});
+    box.onchange=()=>{apply.disabled=!choices.some(item=>item.box.checked)};
    });
-   summary.textContent=lines.join('\n')||local('Leere Angaben','Empty entries','Date goale');
-   summary.tabIndex=0;
+   if(!choices.length){
+    status.textContent=local('Die Angaben stimmen bereits überein.','All entries already match.','Toate datele coincid deja.');
+    return;
+   }
+   pending={before,choices};
+   choices[0].box.onchange();
+   summary.tabIndex=-1;
    preview.hidden=false;
    status.textContent=local('Datei geprüft. Noch nichts übernommen.','File checked. No changes yet.','Fișier verificat. Nu s-a modificat nimic.');
    summary.focus();
@@ -1690,25 +1739,49 @@ function workFile(kind,ids){
   }
  };
  get('.cancelWork').onclick=()=>{clear();get('.openWork').focus()};
- get('.applyWork').onclick=()=>{
-  if(!pending)return;
+ function write(values){
   fields.forEach((el,i)=>{
    if(el.type==='checkbox'){
-    el.checked=pending[i];
+    el.checked=values[i];
     $('#guidePick'+el.dataset.pick).checked=el.checked;
-   }else el.value=pending[i];
+   }else el.value=values[i];
   });
-  clear();
   if(card){
    $('#noteVariants').open=cardCodes.some(code=>$('#note-'+code).value);
    renderCard();
-  }else{
-   picked=true;
-   importedName=importedNotes=importedTimes=null;
-   invalidate();
+  }else invalidate();
+ }
+ function stale(){
+  clear();
+  status.textContent=local('Angaben geändert. Bitte wähle die Datei erneut.','Entries changed. Choose the file again.','Date modificate. Alege din nou fișierul.');
+ }
+ apply.onclick=()=>{
+  if(!pending||apply.disabled)return;
+  const {before,choices}=pending;
+  if(!equal(before,snapshot().fields))return stale();
+  const values=before.slice();
+  for(const item of choices)if(item.box.checked)values[item.i]=item.value;
+  clear();
+  previous={before,values,picked,importedName,importedNotes,importedTimes};
+  if(!card){
+   if(before[0]!==values[0])importedName=null;
+   if(before[1]!==values[1])picked=true;
+   if(before[3]!==values[3])importedNotes=importedTimes=null;
   }
-  status.textContent=local('Angaben übernommen. Bitte vor dem Export prüfen.','Entries restored. Check them before exporting.','Date preluate. Verifică-le înainte de export.');
-  get('.saveWork').focus();
+  write(values);
+  status.textContent=local('Auswahl übernommen.','Selection applied.','Selecția a fost aplicată.');
+  undo.hidden=false;
+  undo.focus();
+ };
+ undo.onclick=()=>{
+  if(!previous)return;
+  if(!equal(previous.values,snapshot().fields))return stale();
+  const state=previous;
+  clear();
+  if(!card)({picked,importedName,importedNotes,importedTimes}=state);
+  write(state.before);
+  status.textContent=local('Frühere Angaben wiederhergestellt.','Previous entries restored.','Datele anterioare au fost restaurate.');
+  get('.openWork').focus();
  };
  panel.addEventListener('toggle',()=>{if(!panel.open)clear()});
  panel.addEventListener('resetWork',clear);
