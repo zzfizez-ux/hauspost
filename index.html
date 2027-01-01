@@ -69,9 +69,9 @@ dialog button:not(.close){width:100%;padding-inline:10px}
 @media print{
 #guideChoice,.guideLabel{display:none!important}
 article img{height:40mm}article h2{margin:12pt 0;font-size:24pt}article p{font-size:11pt;line-height:1.4;margin:4pt 0 11pt}
-body.printCard>*:not(.studio),body.printCard .inputs,body.printCard .preview>*:not(canvas){display:none!important}
+body.printCard>*:not(.studio),body.printCard .inputs{display:none!important}
 body.printCard .studio,body.printCard #karte,body.printCard .preview{display:block!important;background:white;padding:0;width:100%}
-body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;max-width:175mm;height:auto}
+body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;max-width:158.04mm;height:auto}
 }
 #sampleEnquiry,#saveText,#backToCard,#backToGuide{margin:8px 0;width:100%}
 #backToCard,#backToGuide,#saveText{background:#e4ecdf;color:#123e35}
@@ -110,7 +110,8 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
  #draftSheet h2{font:24pt/1.2 Georgia;margin:14pt 0 4pt;letter-spacing:normal}
  #draftSheet p{font:11pt/1.4 Arial;margin:0 0 16pt}
  #paperDraft{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:12pt/1.5 Arial;color:#111;orphans:2;widows:2}
- body.printCard #postcard{max-width:158mm}
+ body.printCard #karte .preview{padding-top:min(34.72mm,max(0mm,calc(50vh - 98.78mm)));break-inside:avoid}
+ body.printCard #karte .preview>:not(canvas){display:none!important}
 }
 #guidePdf{display:block;width:100%;margin:12px 0;white-space:normal;line-height:1.35}
 @media print{#guidePdf,#pdf,.basicIntro,.skipPdf{display:none!important}}
@@ -253,7 +254,7 @@ html:not(.interactive) .readGuide{display:none}
 <div class="inputs">
 <small data-de="Gratis · Ohne Anmeldung" data-en="Free · No sign-up" data-ro="Gratuit · Fără cont">Gratis · Ohne Anmeldung</small>
 <h2 id="cardTitle" data-de="Deine Willkommenskarte" data-en="Your welcome card" data-ro="Cardul tău de bun venit">Deine Willkommenskarte</h2>
-<p data-de="Gestalte deine Karte direkt im Browser und speichere sie als Bild. Gastfibel lädt deine Eingaben nicht hoch." data-en="Create your card in your browser and save it as an image. Gastfibel does not upload your entries." data-ro="Creează cardul în browser și salvează-l ca imagine. Gastfibel nu încarcă pe server datele introduse.">Gestalte deine Karte direkt im Browser und speichere sie als Bild. Gastfibel lädt deine Eingaben nicht hoch.</p>
+<p data-de="Speichere deine Karte als PNG oder als druckfertiges A4-PDF mit einer mittig platzierten Karte. Deine Eingaben bleiben im Browser." data-en="Save your card as a PNG or as a print-ready A4 PDF with the card centred on the page. Your entries stay in your browser." data-ro="Salvează cardul ca imagine PNG sau ca PDF gata de tipărit, cu un singur card centrat pe o pagină A4. Datele introduse rămân în browser.">Speichere deine Karte als PNG oder als druckfertiges A4-PDF mit einer mittig platzierten Karte. Deine Eingaben bleiben im Browser.</p>
 <a class="dataJump" href="#datenschutz" data-de="Hinweise zum Datenschutz" data-en="Privacy information" data-ro="Informații despre confidențialitate">Hinweise zum Datenschutz</a>
 <label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input spellcheck="false" id="cardName" maxlength="40" autocomplete="off"></label>
 <div class="times">
@@ -940,7 +941,7 @@ function makeCardPdf(jpeg){
   add('\nendobj\n');
  }
  add('%PDF-1.4\n%âãÏÓ\n');
- object('/Type /Catalog /Pages 2 0 R');
+ object('/Type /Catalog /Pages 2 0 R /Lang ('+cardLanguageCode()+')');
  object('/Type /Pages /Count 1 /Kids [3 0 R]');
  object('/Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Card 4 0 R >> >> /Contents 5 0 R');
  object('/Type /XObject /Subtype /Image /Width 1200 /Height 1500 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpeg);
@@ -1025,6 +1026,16 @@ $('#largeText').onclick=()=>{
  const on=demo.classList.toggle('large');
  $('#largeText').setAttribute('aria-pressed',String(on));
 };
+// Some browsers return from print() before the print layout is captured.
+function finishCardPrint(){
+ document.body.classList.remove('printCard');
+}
+window.addEventListener('afterprint',finishCardPrint);
+window.addEventListener('pagehide',finishCardPrint);
+// A cancelled or unavailable dialog may never dispatch afterprint.
+for(const event of ['pointerdown','keydown','input','popstate']){
+ window.addEventListener(event,finishCardPrint,true);
+}
 $('#printCard').onclick=()=>{
  for(const id of ['#arrival','#departure'])if(!$(id).reportValidity())return;
  const issue=renderCard();
@@ -1032,7 +1043,8 @@ $('#printCard').onclick=()=>{
  document.body.classList.add('printCard');
  try{window.print()}catch{
   $('#cardStatus').textContent=local('Drucken nicht verfügbar. Speichere die Karte als A4-PDF.','Printing unavailable. Save the card as an A4 PDF.','Tipărirea nu este disponibilă. Salvează cardul ca PDF A4.');
- }finally{document.body.classList.remove('printCard')}
+  finishCardPrint();
+ }
 };
 // Only update values still owned by the last explicit card transfer.
 let picked=false, importedName=null, importedNotes=null, importedTimes=null;
