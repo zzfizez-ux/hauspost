@@ -132,7 +132,10 @@ html:not(.interactive) .readGuide{display:none}
 .sampleRow .readGuide{color:white;background:#123e35;border-radius:24px}
 .sampleRow .readGuide:hover{background:#255a50}
 .sampleRow a{gap:6px;text-decoration:underline;text-underline-offset:4px}
-.pdfGrid a::after{content:"↓";font-size:20px;text-decoration:none}
+.sampleRow a{padding-inline:4px;overflow-wrap:anywhere;justify-content:flex-start}
+.sampleRow a[download]{flex-basis:100%}
+.pdfGrid a[target]::after{content:"↗";text-decoration:none}
+.pdfGrid a[download]::after{content:"↓";font-size:20px;text-decoration:none}
 .pdfGrid a:hover{color:#883319}
 .scope{background:#edf1e8;padding:12px 16px;border-radius:12px;font-size:1rem;line-height:1.45}#request #second{width:100%;min-width:0}
 
@@ -280,23 +283,29 @@ html:not(.interactive) .readGuide{display:none}
 </div></section></div>
 <section id="pdf" tabindex="-1" aria-labelledby="sampleDownloads">
 <h2 id="sampleDownloads" data-de="Gästemappen als PDF" data-en="PDF guest guides" data-ro="Ghiduri pentru oaspeți în format PDF">Gästemappen als PDF</h2>
-<p data-de="Zwei fiktive Unterkünfte, je eine Seite pro Sprache. Beim Lesen wechselt die Website in die gewählte Sprache. PDF lädt die Datei direkt herunter." data-en="Two fictional properties, one page per language. Reading a sample switches the site to that language. PDF downloads the file directly." data-ro="Două proprietăți fictive, câte o pagină în fiecare limbă. Când citești un exemplu, site-ul trece la limba aleasă. Butonul PDF descarcă fișierul direct.">Zwei fiktive Unterkünfte, je eine Seite pro Sprache. PDF lädt die Datei direkt herunter.</p>
+<p data-de="Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „Lesen“ wechselt die Sprache der Website. „PDF öffnen“ zeigt das Muster in einem neuen Tab, sofern dein Browser PDFs anzeigt." data-en="Two fictional properties, one A4 page per language. “Read” changes the site language. “Open PDF” opens the sample in a new tab if your browser supports PDF viewing." data-ro="Două proprietăți fictive, câte o pagină A4 în fiecare limbă. „Citește” schimbă limba site-ului. „Deschide PDF” afișează exemplul într-o filă nouă dacă browserul permite vizualizarea fișierelor PDF.">Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „PDF öffnen“ öffnet einen neuen Tab.</p>
 <div class="pdfGrid">
 <div lang="de"><h3>Deutsch</h3><div class="sampleRow"><h4>Haus am See</h4>
 <button type="button" class="readGuide" data-guide="lake" lang="de" aria-label="Lesen · Haus am See" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
-<a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="Herunterladen · Haus am See · PDF">PDF</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF öffnen · Haus am See · neuer Tab">PDF öffnen</a>
+<a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF speichern · Haus am See · 127 kB">PDF speichern · 127 kB</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
 <button type="button" class="readGuide" data-guide="city" lang="de" aria-label="Lesen · Loft am Markt" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
-<a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="Herunterladen · Loft am Markt · PDF">PDF</a></div></div>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF öffnen · Loft am Markt · neuer Tab">PDF öffnen</a>
+<a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF speichern · Loft am Markt · 129 kB">PDF speichern · 129 kB</a></div></div>
 <div lang="en"><h3>English</h3><div class="sampleRow"><h4>Lake House</h4>
 <button type="button" class="readGuide" data-guide="lake" lang="en" aria-label="Read · Lake House" aria-haspopup="dialog" aria-controls="demo">Read</button>
-<a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Download · Lake House · PDF">PDF</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Open PDF · Lake House · new tab">Open PDF</a>
+<a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Save PDF · Lake House · 126 kB">Save PDF · 126 kB</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
 <button type="button" class="readGuide" data-guide="city" lang="en" aria-label="Read · Market Square Loft" aria-haspopup="dialog" aria-controls="demo">Read</button>
-<a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Download · Market Square Loft · PDF">PDF</a></div></div>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Open PDF · Market Square Loft · new tab">Open PDF</a>
+<a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Save PDF · Market Square Loft · 128 kB">Save PDF · 128 kB</a></div></div>
 <div lang="ro"><h3>Română</h3><div class="sampleRow"><h4>Casa de la lac</h4>
 <button type="button" class="readGuide" data-guide="lake" lang="ro" aria-label="Citește · Casa de la lac" aria-haspopup="dialog" aria-controls="demo">Citește</button>
-<a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Descarcă · Casa de la lac · PDF">PDF</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Deschide PDF · Casa de la lac · filă nouă">Deschide PDF</a>
+<a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Salvează PDF · Casa de la lac · 128 kB">Salvează PDF · 128 kB</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
 <button type="button" class="readGuide" data-guide="city" lang="ro" aria-label="Citește · Loft în Piața Centrală" aria-haspopup="dialog" aria-controls="demo">Citește</button>
-<a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Descarcă · Loft în Piața Centrală · PDF">PDF</a></div></div>
+<a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Deschide PDF · Loft în Piața Centrală · filă nouă">Deschide PDF</a>
+<a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Salvează PDF · Loft în Piața Centrală · 130 kB">Salvează PDF · 130 kB</a></div></div>
 </div></section>
 <section id="fragen"><h2 data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</h2>
 <details><summary data-de="Kann ich schon eine Anfrage senden?" data-en="Can I send an enquiry yet?" data-ro="Pot trimite deja o cerere?">Kann ich schon eine Anfrage senden?</summary><p data-de="Noch nicht. In der Vorschau kannst du einen unverbindlichen Text vorbereiten und vor dem Neuladen als TXT-Datei sichern. Gastfibel erhält keine Anfrage. Es entsteht keine Bestellung." data-en="Not yet. You can draft a non-binding enquiry in this preview and save it as a TXT file before reloading. Gastfibel receives no message and no order is placed." data-ro="Încă nu. În această previzualizare poți pregăti o cerere fără obligații și o poți salva ca fișier TXT înainte de a reîncărca pagina. Gastfibel nu primește niciun mesaj și nu se plasează nicio comandă.">Noch nicht. In der Vorschau kannst du einen unverbindlichen Text vorbereiten und vor dem Neuladen als TXT-Datei sichern. Gastfibel erhält keine Anfrage. Es entsteht keine Bestellung.</p><a href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></details>
