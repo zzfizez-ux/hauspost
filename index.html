@@ -246,6 +246,12 @@ html:not(.interactive) .readGuide{display:none}
  #demo.large #otherPdfs{font-size:1.25rem}
 }
 @media print{#otherPdfs{display:none!important}}
+@media screen{
+ #request::after{content:"";display:block;height:var(--keyboard-space,0px)}
+ #fixFields{background:#fff0df;border-left:4px solid #9b3012;padding:8px 12px;margin:12px 0}
+ #fixFields button{display:block;width:100%;text-align:left;min-height:44px;background:transparent;color:#783015;text-decoration:underline;border-radius:4px;padding:8px 0;line-height:1.45;overflow-wrap:anywhere}
+}
+@media print{#fixFields{display:none}}
 </style>
 </head>
 <body>
@@ -404,7 +410,11 @@ html:not(.interactive) .readGuide{display:none}
 </select></label>
 <div class="scope"><strong id="selection" role="status" aria-atomic="true"></strong>
 <p id="scope" data-de="Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra." data-en="One property · up to four PDF pages per language · one round of revisions. A second language is optional at no extra cost." data-ro="O proprietate · până la patru pagini PDF în fiecare limbă · o rundă de modificări. A doua limbă este opțională și inclusă în preț.">Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra.</p></div>
-<label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><button data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
+<label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><div id="fixFields" hidden>
+<strong data-de="Bitte ergänzen" data-en="Please complete" data-ro="Te rugăm să completezi">Bitte ergänzen</strong>
+<button type="button" id="fixHouse" aria-controls="house" data-de="Name der Unterkunft ↑" data-en="Property name ↑" data-ro="Numele proprietății ↑">Name der Unterkunft ↑</button>
+<button type="button" id="fixNotes" aria-controls="notes" data-de="Hinweise für Gäste ↑" data-en="Guest information ↑" data-ro="Informații pentru oaspeți ↑">Hinweise für Gäste ↑</button>
+</div><button type="submit" data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
 </form>
 <div hidden id="result">
 <div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><details id="editDraft">
@@ -486,22 +496,39 @@ function validate(){
   f.setCustomValidity(msg);
   f.setAttribute('aria-invalid',String(!!msg));
   $('#'+f.id+'Error').textContent=msg;
+  $(f===house?'#fixHouse':'#fixNotes').hidden=!msg;
   if(msg&&!first) first=f;
  }
+ $('#fixFields').hidden=!first;
  return first;
 }
 function focusRequestField(field){
  field.focus({preventScroll:true});
  field.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
- // Keep the validation message in view when the keyboard reduces the available height.
- if(field.getAttribute('aria-invalid')==='true'){
-  const box=request.getBoundingClientRect();
-  const bottom=Math.min(box.bottom,window.visualViewport?.height+window.visualViewport?.offsetTop||box.bottom);
-  const error=$('#'+field.id+'Error').getBoundingClientRect();
-  const spare=field.getBoundingClientRect().top-Math.max(box.top,window.visualViewport?.offsetTop||0)-10;
-  request.scrollTop+=Math.max(0,Math.min(spare,error.bottom+10-bottom));
- }
+ revealError(field);
 }
+function revealError(field){
+ if(!request.open||field.getAttribute('aria-invalid')!=='true')return;
+ const view=window.visualViewport;
+ const box=request.getBoundingClientRect();
+ const top=Math.max(box.top,view?.offsetTop||0);
+ const bottom=Math.min(box.bottom,view?view.offsetTop+view.height:box.bottom);
+ const extra=Math.max(0,box.bottom-bottom);
+ request.style.setProperty('--keyboard-space',extra+'px');
+ const error=$('#'+field.id+'Error').getBoundingClientRect();
+ const spare=field.getBoundingClientRect().top-top-10;
+ request.scrollTop+=Math.min(spare,Math.max(0,error.bottom+10-bottom));
+}
+function adjustRequest(){
+ const field=document.activeElement;
+ if(request.open&&(field===house||field===notes)&&field.getAttribute('aria-invalid')==='true'){
+  revealError(field);
+ }else request.style.removeProperty('--keyboard-space');
+}
+window.visualViewport?.addEventListener('resize',adjustRequest);
+request.addEventListener('close',()=>request.style.removeProperty('--keyboard-space'));
+$('#fixHouse').onclick=()=>focusRequestField(house);
+$('#fixNotes').onclick=()=>focusRequestField(notes);
 $('#continueForm').onclick=()=>{
  const missing=[house,notes].find(f=>!f.value.trim()||f.value.length>f.maxLength);
  focusRequestField(missing||styleChoice);
