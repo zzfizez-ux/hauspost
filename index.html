@@ -221,7 +221,7 @@ html:not(.interactive) .readGuide{display:none}
 <p data-de="Wo darf ich parken? Wie geht die Heizung? Ich mache aus deinen Notizen eine persönliche Gästemappe fürs Handy und zum Ausdrucken. Auf Deutsch und auf Wunsch auch auf Englisch oder Rumänisch." data-en="Where can I park? How does the heating work? I turn your notes into a personalised guest guide for phones and print. In German, with an optional English or Romanian version included." data-ro="Unde pot parca? Cum pornesc încălzirea? Îți transform notițele într-un ghid personalizat pentru telefon și tipar. Primești ghidul în germană și, la cerere, în engleză sau română.">Wo darf ich parken? Wie geht die Heizung? Ich mache aus deinen Notizen eine persönliche Gästemappe fürs Handy und zum Ausdrucken. Auf Deutsch und auf Wunsch auch auf Englisch oder Rumänisch.</p>
 <p class="previewNote" data-de="Vorschau · Du kannst die Beispiele ausprobieren und einen Entwurf erstellen. Bestellungen sind noch nicht möglich." data-en="Preview · Try the samples and prepare a draft. Orders are not available yet." data-ro="Previzualizare · Poți explora exemplele și pregăti o cerere. Încă nu poți plasa comenzi.">Vorschau · Du kannst die Beispiele ausprobieren und einen Entwurf erstellen. Bestellungen sind noch nicht möglich.</p>
 <div class="actions">
-<button onclick="showExample()" data-de="Beispiel ansehen   →" data-en="View sample →" data-ro="Vezi exemplul →">Beispiel ansehen   →</button><a class="link" href="#anfrage" data-de="Anfrage vorbereiten · 49 €" data-en="Draft an enquiry · €49" data-ro="Pregătește cererea · 49 €">Anfrage vorbereiten · 49 €</a>
+<button class="openGuide" aria-haspopup="dialog" aria-controls="demo" onclick="showExample(this)" data-de="Beispiel ansehen   →" data-en="View sample →" data-ro="Vezi exemplul →">Beispiel ansehen   →</button><a class="link" href="#anfrage" data-de="Anfrage vorbereiten · 49 €" data-en="Draft an enquiry · €49" data-ro="Pregătește cererea · 49 €">Anfrage vorbereiten · 49 €</a>
 </div>
 <a class="try" href="#karte" data-de="Kostenlose Willkommenskarte gestalten ↓" data-en="Create a free welcome card ↓" data-ro="Creează gratuit un mesaj de bun venit ↓">Kostenlose Willkommenskarte gestalten ↓</a>
 </div>
@@ -261,7 +261,7 @@ html:not(.interactive) .readGuide{display:none}
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
 <div id="pngFallback" hidden><a id="retryPNG" download data-de="PNG erneut speichern" data-en="Save PNG again" data-ro="Salvează din nou fișierul PNG">PNG erneut speichern</a><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
 <button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite" aria-atomic="true"></div>
-<button type="button" class="more" onclick="showExample()" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
+<button type="button" class="more openGuide" aria-haspopup="dialog" aria-controls="demo" onclick="showExample(this)" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
 </div>
 </section>
 </div>
@@ -567,16 +567,25 @@ $('#copyGuide').onclick=async()=>{
   field.select();
  }
 };
+const guideOpeners=Array.from(document.querySelectorAll('.openGuide,.readGuide'));
+let closingGuide=false;
+function focusGuideOrigin(){
+ const target=sampleTrigger||guideOpeners[0];
+ sampleTrigger=null;
+ target.focus();
+}
 demo.onclose=()=>{
  if(demo.open)return;
  resetGuideLink();
- if(!request.open){
-  syncAddress();
-  if(sampleTrigger){
-   sampleTrigger.focus();
-   sampleTrigger=null;
-  }
+ if(request.open)return;
+ // Only go back for an entry we created when opening a guide on this page.
+ if(Number.isInteger(history.state?.gastfibelOpener)&&new URLSearchParams(location.search).has('guide')){
+  closingGuide=true;
+  history.back();
+  return;
  }
+ syncAddress();
+ focusGuideOrigin();
 };
 function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
@@ -606,15 +615,30 @@ function setLanguage(code,writeAddress=true) {
 for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => setLanguage(event.target.value);
 
 
-function showExample() { demo.showModal(); syncAddress(); demo.scrollTop=0; $('#guideChoice').focus(); }
+function showExample(trigger){
+ if(trigger){
+  sampleTrigger=trigger;
+  const index=guideOpeners.indexOf(trigger);
+  if(index>=0&&['https:','http:'].includes(location.protocol)){
+   const url=new URL(location.href);
+   url.searchParams.set('guide',selectedGuide());
+   if(language==='de')url.searchParams.delete('lang');
+   else url.searchParams.set('lang',language);
+   try{history.pushState({gastfibelOpener:index},'',url.href)}catch{}
+  }
+ }
+ demo.showModal();
+ syncAddress();
+ demo.scrollTop=0;
+ $('#guideChoice').focus();
+}
 let requestTrigger=null;
 let sampleTrigger=null;
 for(const button of document.querySelectorAll('.readGuide')){
  button.onclick=()=>{
-  sampleTrigger=button;
   $('#guideChoice').value=button.dataset.guide;
   setLanguage(button.lang,false);
-  showExample();
+  showExample(button);
   $('#guideChoice').onchange();
  };
 }
@@ -990,12 +1014,21 @@ function restoreAddress(initial=false){
  const enquiry=location.hash==='#anfrage';
  const returning=sample&&!enquiry&&(returningToSample||fromSample);
  returningToSample=false;
+ const closedHere=closingGuide&&!sample&&!enquiry;
+ closingGuide=false;
+ if(closedHere){
+  syncAddress();
+  focusGuideOrigin();
+  return;
+ }
  const lang=query.get('lang')||'de';
  if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
  if(sample)$('#guideChoice').value=guide;
  // Update the destination before exposing the dialog after history traversal.
  if(returning)syncAddress(true);
  if(sample&&!enquiry){
+  const opener=history.state?.gastfibelOpener;
+  if(Number.isInteger(opener))sampleTrigger=guideOpeners[opener]||null;
   fromSample=false;
   $('#backToGuide').hidden=true;
   if(request.open)request.close();
