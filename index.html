@@ -180,8 +180,8 @@ html:not(.interactive) .readGuide{display:none}
 @media print{.dataInfo,.dataJump{display:none!important}}
 #karte :is(#saveCardPdf,#saveCard){display:block;width:min(100%,414px);margin:10px auto}
 #karte #saveCard{background:#e4ecdf;color:#123e35}
-#karte :is(#pngFallback,#pdfCardFallback):not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
-#karte :is(#pngFallback,#pdfCardFallback) a{display:block;min-height:44px;padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
+#karte :is(#pngFallback,#pdfCardFallback,#setFallback):not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+#karte :is(#pngFallback,#pdfCardFallback,#setFallback) a{display:block;min-height:44px;padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
 @media screen{
  #request .draftJump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
  #request .draftJump button,#request #exitRequest{min-height:44px;background:#e4ecdf;color:#123e35;padding:10px 14px;line-height:1.35}
@@ -252,6 +252,19 @@ html:not(.interactive) .readGuide{display:none}
  #fixFields button{display:block;width:100%;text-align:left;min-height:44px;background:transparent;color:#783015;text-decoration:underline;border-radius:4px;padding:8px 0;line-height:1.45;overflow-wrap:anywhere}
 }
 @media print{#fixFields{display:none}}
+#noteVariants{padding:0 12px;border:1px solid #96a79e;border-radius:12px;margin:12px 0}
+#noteVariants summary{padding:12px 0;font-weight:bold;cursor:pointer}
+#noteVariants label{margin-bottom:14px}
+#karte #saveSet{display:block;width:min(100%,414px);margin:10px auto;background:#e4ecdf;color:#123e35}
+#karte [aria-invalid=true]{border:2px solid #9b3012}
+#karte .cardIssue{display:block;color:#9b3012;font-size:16px}
+#karte .cardIssue:empty{display:none}
+#noteVariants .variantTools{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+#noteVariants .variantTools button{min-height:44px;background:#e4ecdf;color:#123e35;padding:9px 14px;font-size:15px}
+#noteVariants .variantTools button[aria-pressed=true]{background:#123e35;color:white}
+#noteVariants .variantTools span{font-size:14px;color:#425e55}
+#noteVariants label{margin-bottom:4px}
+#postcard:focus-visible{outline:3px solid #883319;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -301,16 +314,25 @@ html:not(.interactive) .readGuide{display:none}
 </div>
 <label><span data-de="Persönlicher Hinweis (optional)" data-en="Personal note (optional)" data-ro="Mesaj personal (opțional)">Persönlicher Hinweis (optional)</span><textarea autocomplete="off" spellcheck="false" id="cardNote" rows="2" maxlength="140"></textarea></label>
 <p class="hint" data-de="Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen." data-en="Your own text stays in its original language. Leave out passwords and access codes." data-ro="Textul tău nu se traduce automat. Nu include parole sau coduri de acces.">Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen.</p>
-<p class="hint" data-de="Maximal 140 Zeichen in fünf Zeilen." data-en="Up to 140 characters across five lines." data-ro="Cel mult 140 de caractere pe maximum cinci rânduri.">Maximal 140 Zeichen in fünf Zeilen.</p><div class="choices">
+<p class="hint" data-de="Maximal 140 Zeichen in fünf Zeilen." data-en="Up to 140 characters across five lines." data-ro="Cel mult 140 de caractere pe maximum cinci rânduri.">Maximal 140 Zeichen in fünf Zeilen.</p><details id="noteVariants">
+<summary data-de="Eigene Hinweise je Sprache" data-en="Different notes by language" data-ro="Mesaje diferite pentru fiecare limbă">Eigene Hinweise je Sprache</summary>
+<p class="hint" data-de="Pro Sprache gelten 140 Zeichen und fünf Zeilen. Leere Felder verwenden den Hinweis oben oder die Standardbegrüßung. Wähle unten eine Kartensprache für die Vorschau." data-en="Use up to 140 characters and five lines per language. Blank fields use the note above or the default greeting. Choose a card language below to preview it." data-ro="Maximum 140 de caractere și cinci rânduri pentru fiecare limbă. Câmpurile goale folosesc mesajul de mai sus sau salutul implicit. Alege mai jos limba cardului pentru previzualizare.">Pro Sprache gelten 140 Zeichen und fünf Zeilen. Leere Felder verwenden den Hinweis oben oder die Standardbegrüßung. Wähle unten eine Kartensprache für die Vorschau.</p>
+<label><span lang="de">Deutsch</span><textarea lang="de" id="note-de" maxlength="140" autocomplete="off" spellcheck="false" aria-describedby="issue-de"></textarea></label><span class="cardIssue" id="issue-de"></span><div class="variantTools"><span id="count-de"></span><button type="button" data-preview="de" aria-controls="postcard" data-de="Vorschau DE" data-en="Preview DE" data-ro="Previzualizare DE">Vorschau DE</button></div>
+<label><span lang="en">English</span><textarea lang="en" id="note-en" maxlength="140" autocomplete="off" spellcheck="false" aria-describedby="issue-en"></textarea></label><span class="cardIssue" id="issue-en"></span><div class="variantTools"><span id="count-en"></span><button type="button" data-preview="en" aria-controls="postcard" data-de="Vorschau EN" data-en="Preview EN" data-ro="Previzualizare EN">Vorschau EN</button></div>
+<label><span lang="ro">Română</span><textarea lang="ro" id="note-ro" maxlength="140" autocomplete="off" spellcheck="false" aria-describedby="issue-ro"></textarea></label><span class="cardIssue" id="issue-ro"></span><div class="variantTools"><span id="count-ro"></span><button type="button" data-preview="ro" aria-controls="postcard" data-de="Vorschau RO" data-en="Preview RO" data-ro="Previzualizare RO">Vorschau RO</button></div>
+</details>
+<div class="choices">
 <label><span data-de="Sprache der Karte" data-en="Card language" data-ro="Limba cardului">Sprache der Karte</span><select id="cardLanguage" aria-describedby="cardLocaleHint"><option value="auto" data-de="Auto · Deutsch" data-en="Auto · English" data-ro="Auto · Română">Auto · Deutsch</option><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select></label>
 <label><span data-de="Farbwelt" data-en="Colour palette" data-ro="Culori">Farbwelt</span><select id="palette"><option value="forest" data-de="Tannenwald" data-en="Pine forest" data-ro="Pădure de brad">Tannenwald</option><option value="blue" data-de="Meeresblau" data-en="Ocean blue" data-ro="Albastru marin">Meeresblau</option><option value="clay" data-de="Terrakotta" data-en="Terracotta" data-ro="Teracotă">Terrakotta</option></select></label>
 </div>
 <p class="hint" id="cardLocaleHint" data-de="Mit „Auto“ folgt die Karte der Website-Sprache. Wähle eine feste Sprache, damit die Karte beim Lesen anderer Muster unverändert bleibt." data-en="Auto follows the website language. Pick a specific language to keep the card unchanged when reading other samples." data-ro="Cu „Auto”, cardul urmează limba site-ului. Alege o limbă fixă pentru a păstra cardul neschimbat când citești alte exemple.">Mit „Auto“ folgt die Karte der Website-Sprache. Wähle eine feste Sprache, damit die Karte beim Lesen anderer Muster unverändert bleibt.</p>
 </div>
 <div class="preview">
-<canvas id="postcard" width="1200" height="1500" role="img"></canvas>
+<canvas tabindex="-1" id="postcard" width="1200" height="1500" role="img"></canvas>
 <button id="saveCardPdf" type="button" data-de="Karte als A4-PDF speichern ↓" data-en="Save card as A4 PDF ↓" data-ro="Salvează cardul ca PDF A4 ↓">Karte als A4-PDF speichern ↓</button>
 <div id="pdfCardFallback" hidden><a id="retryPDF" download data-de="PDF erneut speichern" data-en="Save PDF again" data-ro="Salvează din nou fișierul PDF">PDF erneut speichern</a><a id="openCardPdf" target="_blank" rel="noopener noreferrer" data-de="PDF öffnen (neuer Tab)" data-en="Open PDF (new tab)" data-ro="Deschide PDF-ul (filă nouă)">PDF öffnen (neuer Tab)</a></div>
+<button type="button" id="saveSet" data-de="DE, EN und RO als PDF · 3 Seiten ↓" data-en="DE, EN and RO as PDF · 3 pages ↓" data-ro="DE, EN și RO în PDF · 3 pagini ↓">DE, EN und RO als PDF · 3 Seiten ↓</button>
+<div id="setFallback" hidden><a id="retrySet" download data-de="Dreisprachiges PDF erneut speichern" data-en="Save trilingual PDF again" data-ro="Salvează din nou PDF-ul trilingv">Dreisprachiges PDF erneut speichern</a><a id="openSet" target="_blank" rel="noopener noreferrer" data-de="3 Seiten öffnen (neuer Tab)" data-en="Open 3 pages (new tab)" data-ro="Deschide cele 3 pagini (filă nouă)">3 Seiten öffnen (neuer Tab)</a></div>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
 <div id="pngFallback" hidden><a id="retryPNG" download data-de="PNG erneut speichern" data-en="Save PNG again" data-ro="Salvează din nou fișierul PNG">PNG erneut speichern</a><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
 <button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-controls="request" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite" aria-atomic="true"></div>
@@ -980,22 +1002,38 @@ function cardMessage(i){
   ro:['Scurtează numele proprietății.','Folosește cel mult cinci rânduri și scurtează mesajul dacă este nevoie.','Se creează fișierul PNG …','Descărcarea fișierului PNG a fost solicitată.','Scurtează mesajul']
  })[language][i];
 }
+const cardCodes=['de','en','ro'];
+function noteField(code){
+ const custom=$('#note-'+code);
+ return custom.value.trim()?custom:$('#cardNote');
+}
 function renderCard() {
   cardRenderId++;
-  let invalid=null;
   const code = cardLanguageCode();
+  const signature=JSON.stringify([code,...['cardName','cardNote','arrival','departure','palette','note-de','note-en','note-ro'].map(id=>$('#'+id).value)]);
+  if(signature!==cardSignature){clearCardFiles();cardSignature=signature}
+  for(const key of cardCodes){
+   $('#issue-'+key).textContent='';
+   const note=$('#note-'+key);
+   $('#count-'+key).textContent=note.value.length+' / 140';
+   note.placeholder=$('#cardNote').value.trim()||cardWords[key][3];
+   document.querySelector('[data-preview="'+key+'"]').setAttribute('aria-pressed',String(key===code));
+   $('#note-'+key).removeAttribute('aria-invalid');
+  }
+  $('#cardNote').removeAttribute('aria-invalid');
+  return drawCard(postcard,code,true);
+}
+function drawCard(postcard,code,preview){
+  let invalid=null;
   const words = cardWords[code];
   const name = $('#cardName').value.trim() || strings[code].example;
-  const note = $('#cardNote').value.trim() || words[3];
+  const note = noteField(code).value.trim() || words[3];
   const times = [$('#arrival').value,$('#departure').value];
-  const signature=JSON.stringify([code,name,note,times,$('#palette').value]);
-  if(signature!==cardSignature){
-   clearCardFiles();
-   cardSignature=signature;
-  }
+  if(preview){
   $('#cardName').placeholder = strings[code].example;
   $('#cardNote').placeholder = cardWords[code][4];
   $('#cardStatus').textContent = times.every(Boolean) ? '' : cardWords[language][5];
+  }
   postcard.lang = code;
   postcard.setAttribute('aria-label',[words[0],name,words[1],times[0],words[2],times[1],note].join(' · '));
   let ctx;
@@ -1026,7 +1064,8 @@ function renderCard() {
       line(cardMessage(error===0?0:4),600,(top+bottom)/2,'bold 34px Arial',990);
       if(!invalid)invalid=field;
     }
-    field.setAttribute('aria-invalid',String(!layout));
+    if(preview||!layout)field.setAttribute('aria-invalid',String(!layout));
+    if(!layout&&field.id.startsWith('note-'))$('#issue-'+code).textContent=cardMessage(1);
     ctx.textBaseline='middle';
   }
   line(words[0].toLocaleUpperCase(code),600,130,'bold 38px Arial',1010);
@@ -1053,24 +1092,34 @@ function renderCard() {
     line(value || '—',x,1055,'74px Georgia',460);
   });
   ctx.fillRect(599,935,2,160);
-  block(note,1120,1364,48,26,5,'italic',$('#cardNote'),1);
+  block(note,1120,1364,48,26,5,'italic',noteField(code),1);
   line('Gastfibel',600,1412,'bold 31px Arial',980);
   if(invalid){
     const reason=cardMessage(invalid===$('#cardName')?0:1);
-    $('#cardStatus').textContent=reason;
+    if(invalid.id.startsWith('note-'))$('#noteVariants').open=true;
+    $('#cardStatus').textContent=code.toUpperCase()+' · '+reason;
     postcard.setAttribute('aria-label',reason);
     return invalid;
   }
   return null;
 }
-for(const id of ['#cardName','#cardNote','#arrival','#departure','#palette']){
+for(const id of ['#note-de','#note-en','#note-ro','#cardName','#cardNote','#arrival','#departure','#palette']){
  const input=$(id);
  input.oninput=renderCard;
  if(id==='#cardNote'||id==='#cardName')input.setAttribute('aria-describedby','cardStatus');
 }
 cardLocale.onchange=renderCard;
-// One A4 sheet. Embed only the rendered pixels, never interpolate user text into PDF syntax.
-function makeCardPdf(jpeg){
+for(const button of document.querySelectorAll('[data-preview]')){
+ button.onclick=()=>{
+  cardLocale.value=button.dataset.preview;
+  const problem=renderCard();
+  if(problem){problem.focus();return}
+  postcard.focus({preventScroll:true});
+  postcard.scrollIntoView({block:'center',behavior:'instant'});
+ };
+}
+// One centred card per A4 sheet. Embed only the rendered pixels, never interpolate user text into PDF syntax.
+function makeCardPdf(images,codes){
  const parts=[],offsets=[0],encoder=new TextEncoder();
  let length=0;
  function add(value){
@@ -1090,30 +1139,35 @@ function makeCardPdf(jpeg){
   add('\nendobj\n');
  }
  add('%PDF-1.4\n%âãÏÓ\n');
- object('/Type /Catalog /Pages 2 0 R /Lang ('+cardLanguageCode()+')');
- object('/Type /Pages /Count 1 /Kids [3 0 R]');
- object('/Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Card 4 0 R >> >> /Contents 5 0 R');
- object('/Type /XObject /Subtype /Image /Width 1200 /Height 1500 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpeg);
- object('',encoder.encode('q 448 0 0 560 73.64 140.945 cm /Card Do Q'));
+ const size=3+images.length*3;
+ object('/Type /Catalog /Pages 2 0 R /Lang ('+codes[0]+')');
+ object('/Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']');
+ images.forEach((jpeg,i)=>{
+  const imageId=4+i*3;
+  object('/Type /Page /Parent 2 0 R /Lang ('+codes[i]+') /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Card '+imageId+' 0 R >> >> /Contents '+(imageId+1)+' 0 R');
+  object('/Type /XObject /Subtype /Image /Width 1200 /Height 1500 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpeg);
+  object('',encoder.encode('q 448 0 0 560 73.64 140.945 cm /Card Do Q'));
+ });
  const start=length;
- add('xref\n0 6\n0000000000 65535 f \n');
+ add('xref\n0 '+size+'\n0000000000 65535 f \n');
  for(const n of offsets.slice(1))add(String(n).padStart(10,'0')+' 00000 n \n');
- add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ add('trailer\n<< /Size '+size+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
  return new Blob(parts,{type:'application/pdf'});
 }
-function exportCard(pdf){
+async function exportCard(pdf,all=false){
  const status=$('#cardStatus');
  for(const id of ['#arrival','#departure']){
   if(!$(id).reportValidity()){status.textContent=cardWords[language][5];return}
  }
  const problem=renderCard();
  if(problem){problem.focus();return}
- const stamp=cardRenderId,filename='Gastfibel-'+cardLanguageCode()+(pdf?'-A4.pdf':'.png');
+ const stamp=cardRenderId,filename='Gastfibel-'+(all?'de-en-ro':cardLanguageCode())+(pdf?'-A4.pdf':'.png');
  const mime=pdf?'image/jpeg':'image/png';
  const message=i=>pdf?cardMessage(i).replace('PNG','PDF'):cardMessage(i);
- const retry=$(pdf?'#retryPDF':'#retryPNG');
- const open=$(pdf?'#openCardPdf':'#openPng');
- const panel=$(pdf?'#pdfCardFallback':'#pngFallback');
+ const key=all?'set':mime;
+ const retry=$(all?'#retrySet':pdf?'#retryPDF':'#retryPNG');
+ const open=$(all?'#openSet':pdf?'#openCardPdf':'#openPng');
+ const panel=$(all?'#setFallback':pdf?'#pdfCardFallback':'#pngFallback');
  const error=()=>{if(stamp===cardRenderId)status.textContent=local(
   'Datei konnte nicht erstellt werden. Bitte versuche das andere Format.',
   'Could not create the file. Try the other format.',
@@ -1125,25 +1179,35 @@ function exportCard(pdf){
    'Nu găsești fișierul? Folosește linkul pentru a-l salva din nou sau deschide-l într-o filă nouă.');
   retry.click();
  }
- if(cardFiles.has(mime)){download();return}
+ if(cardFiles.has(key)){download();return}
  status.textContent=message(2);
  try{
-  postcard.toBlob(async blob=>{
+  const codes=all?cardCodes:[cardLanguageCode()];
+  const images=[];
+  let blob;
+  const canvas=all?document.createElement('canvas'):postcard;
+  if(all){canvas.width=1200;canvas.height=1500}
+  for(const code of codes){
+   if(all){
+    const bad=drawCard(canvas,code,false);
+    if(bad){bad.focus();return}
+   }
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,0.96));
    if(stamp!==cardRenderId)return;
    if(!blob||blob.type!==mime||!blob.size){error();return}
-   try{
-    if(pdf)blob=makeCardPdf(new Uint8Array(await blob.arrayBuffer()));
-    if(stamp!==cardRenderId)return;
-    const url=URL.createObjectURL(blob);
-    cardFiles.set(mime,{url,panel,retry,open});
-    retry.download=filename;
-    retry.href=open.href=url;
-    panel.hidden=false;
-    download();
-   }catch{error()}
-  },mime,0.96);
+   if(pdf)images.push(new Uint8Array(await blob.arrayBuffer()));
+   if(stamp!==cardRenderId)return;
+  }
+  if(pdf)blob=makeCardPdf(images,codes);
+  const url=URL.createObjectURL(blob);
+  cardFiles.set(key,{url,panel,retry,open});
+  retry.download=filename;
+  retry.href=open.href=url;
+  panel.hidden=false;
+  download();
  }catch{error()}
 };
+$('#saveSet').onclick=()=>exportCard(true,true);
 $('#saveCard').onclick=()=>exportCard(false);
 $('#saveCardPdf').onclick=()=>exportCard(true);
 function updateGuidePdf(){
@@ -1251,7 +1315,7 @@ $('#transfer').onclick=()=>{
  const a=$('#arrival'),d=$('#departure');
  if(!a.reportValidity()||!d.reportValidity())return;
  const name=$('#cardName').value.trim();
- const times={arrival:a.value,departure:d.value,note:$('#cardNote').value.trim()};
+ const times={arrival:a.value,departure:d.value,note:noteField(cardLanguageCode()).value.trim()};
  const text=timeNotes(times);
  const keepName=!!house.value.trim()&&house.value!==importedName;
  const keepNotes=!!notes.value.trim()&&notes.value!==importedNotes;
