@@ -577,7 +577,18 @@ form.onsubmit=e=>{
  createDraft();focusRequestField(draft);
 };
 $('#draftLang').onchange=e=>setLanguage(e.target.value);
-// Only the selected public sample is part of navigation history.
+// Never put draft fields into the address or history state.
+function updateGuideReturn(){
+ const button=$('#backToGuide');
+ button.hidden=!fromSample;
+ if(fromSample){
+  const title=$(selectedGuide()==='city'?'#cityTitle':'#demoTitle').textContent;
+  button.textContent=button.dataset[language]+' · '+title;
+ }
+}
+function sameRequestPage(){
+ return history.state?.requestPage===performance.timeOrigin;
+}
 let returningToSample=false;
 $('#sampleEnquiry').onclick=()=>{
  if(!demo.open)return;
@@ -585,7 +596,7 @@ $('#sampleEnquiry').onclick=()=>{
  if(['https:','http:'].includes(location.protocol)){
   const url=new URL(location.href);
   url.hash='anfrage';
-  try{history.pushState({gastfibelSample:selectedGuide()},'',url.href)}catch{}
+  try{history.pushState({gastfibelSample:selectedGuide(),requestPage:performance.timeOrigin},'',url.href)}catch{}
  }
  $('#backToCard').hidden=true;
  fromSample=true;
@@ -593,7 +604,7 @@ $('#sampleEnquiry').onclick=()=>{
  if(!result.hidden)createDraft();
  demo.close();request.showModal();request.scrollTop=0;
  feedback.textContent=local('Nur die Stilvorlage wurde übernommen. Deine Angaben bleiben erhalten.','Only the style was selected. Your entries are unchanged.','Ai ales doar stilul. Datele tale au rămas neschimbate.');
- $('#backToGuide').hidden=false;
+ updateGuideReturn();
  $('#requestTitle').focus();
 };
 $('#backToCard').onclick=$('#backToGuide').onclick=()=>request.close();
@@ -751,6 +762,7 @@ function setLanguage(code,writeAddress=true) {
   if(attempted)validate();
   if (!result.hidden) createDraft();
   renderCard();
+  updateGuideReturn();
   $('#feedback').textContent='';
 }
 for (const select of [$('#siteLang'),$('#lang')]) select.onchange = event => setLanguage(event.target.value);
@@ -798,7 +810,7 @@ function openLocalRequest(trigger){
  if(index>=0&&['https:','http:'].includes(location.protocol)&&location.hash!=='#anfrage'){
   const url=new URL(location.href);
   url.hash='anfrage';
-  try{history.pushState({gastfibelRequest:index},'',url.href)}catch{}
+  try{history.pushState({gastfibelRequest:index,requestPage:performance.timeOrigin},'',url.href)}catch{}
  }
  $('#backToCard').hidden=trigger!==$('#transfer');
  request.showModal();
@@ -828,7 +840,7 @@ function check() {
 request.onclose = () => {
   if(request.open)return;
   $('#backToCard').hidden=true;
-  if(location.hash==='#anfrage'&&Number.isInteger(history.state?.gastfibelRequest)){
+  if(location.hash==='#anfrage'&&sameRequestPage()&&Number.isInteger(history.state?.gastfibelRequest)){
     closingRequest=true;
     history.back();
     return;
@@ -836,16 +848,21 @@ request.onclose = () => {
   if(fromSample){
     fromSample=false;
     $('#backToGuide').hidden=true;
-    if(history.state?.gastfibelSample===selectedGuide()&&location.hash==='#anfrage'){
+    if(sameRequestPage()&&history.state?.gastfibelSample===selectedGuide()&&location.hash==='#anfrage'){
       returningToSample=true;
       history.back();
       return;
     }
+    renderGuideChoice();
     demo.showModal();
     syncAddress();
     $('#sampleEnquiry').focus();
   }
-  if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
+  if(location.hash==='#anfrage'){
+    const url=new URL(location.href);
+    url.hash=requestTrigger===$('#transfer')?'karte':'';
+    try{history.replaceState(null,'',url.href)}catch{}
+  }
   if(demo.open)$('#guideChoice').onchange();
   focusRequestOrigin();
 };
@@ -1263,8 +1280,12 @@ function restoreAddress(initial=false){
   if(returning)$('#sampleEnquiry').focus();
  }else{
   fromSample=sample&&enquiry;
-  $('#backToGuide').hidden=!fromSample;
-  if(fromSample&&initial===true)styleChoice.value=guide;
+  updateGuideReturn();
+  if(fromSample&&initial===true){
+   styleChoice.value=guide;
+   updateCounts();
+   feedback.textContent=local('Die Stilvorlage ist ausgewählt. Frühere Eingaben werden nicht gespeichert.','The style is selected. Previous entries are not saved.','Modelul este selectat. Datele anterioare nu sunt păstrate.');
+  }
   if(demo.open)demo.close();
   check();
  }
