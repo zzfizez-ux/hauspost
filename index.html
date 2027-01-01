@@ -309,6 +309,11 @@ html:not(.interactive) .readGuide{display:none}
  @media(max-width:520px){.covers button{flex:1 1 112px;padding:10px 6px}.quick{gap:0 12px}.actions button{padding:14px}.stage{width:100%}}
 }
 @media print{.showcase,.locales,.quick{display:none!important}}
+#offlineGuide{display:block;margin:10px 0 0;width:100%;min-height:44px;background:#e4ecdf;color:#123e35}
+#demo #offlineHelp{margin:6px 0 16px;font-size:15px;line-height:1.45}
+#demo #offlineHelp a{display:block;padding:12px 0;text-decoration:underline}
+#demo #offlineHelp a[hidden]{display:none}
+@media print{#offlineHelp,#offlineGuide{display:none!important}}
 </style>
 </head>
 <body>
@@ -457,7 +462,12 @@ html:not(.interactive) .readGuide{display:none}
 <label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><details id="otherPdfs">
 <summary data-de="Diese Mappe in weiteren Sprachen" data-en="This guide in other languages" data-ro="Acest ghid în alte limbi">Diese Mappe in weiteren Sprachen</summary>
 <div id="otherFiles"></div>
-</details><div class="guideShare">
+</details>
+<button type="button" id="offlineGuide" aria-describedby="offlineHelp" data-de="Alle 3 Sprachen offline lesen ↓" data-en="Read all 3 languages offline ↓" data-ro="Citește offline în toate cele 3 limbi ↓">Alle 3 Sprachen offline lesen ↓</button>
+<div id="offlineHelp"><span data-de="Eine HTML-Datei fürs Handy oder den Computer. Im Browser öffnen und bei Bedarf drucken. Nur Mustertexte, keine eigenen Angaben." data-en="One HTML file for mobile or desktop. Open it in your browser to read or print. Only sample text is included, without your entries." data-ro="Un fișier HTML pentru telefon sau computer. Deschide-l în browser pentru citire sau tipărire. Conține doar exemplul, fără datele introduse de tine.">Eine HTML-Datei fürs Handy oder den Computer. Im Browser öffnen und bei Bedarf drucken. Nur Mustertexte, keine eigenen Angaben.</span>
+<span role="status" id="readerStatus"></span>
+<a id="readerRetry" download hidden data-de="Datei erneut speichern" data-en="Save file again" data-ro="Salvează din nou fișierul">Datei erneut speichern</a></div>
+<div class="guideShare">
 <button type="button" id="copyGuide" data-de="Link zum Muster kopieren" data-en="Copy sample link" data-ro="Copiază linkul exemplului">Link zum Muster kopieren</button>
 <span id="guideNotice" role="status"></span>
 <div hidden id="manualLink"><label for="guideUrl" data-de="Musterlink zum Kopieren" data-en="Sample link to copy" data-ro="Linkul exemplului pentru copiere">Musterlink zum Kopieren</label><input id="guideUrl" readonly type="text"></div>
@@ -802,8 +812,81 @@ function selectDraftText(){
  draft.focus();draft.select();$('#draftStatus').textContent=strings[language].manual;
 }
 $('#txtSelect').onclick=selectDraftText;
+if(!['http:','https:'].includes(location.protocol))$('.guideShare').hidden=true;
 let shareRevision=0;
+let readerUrl;
+function resetReader(){
+ const link=$('#readerRetry');
+ link.hidden=true;
+ link.removeAttribute('href');
+ $('#readerStatus').textContent='';
+ if(readerUrl){
+  const old=readerUrl;
+  setTimeout(()=>URL.revokeObjectURL(old),30000);
+  readerUrl=null;
+ }
+}
+function offlineText(){
+ const source=$('#'+selectedGuide()+'Guide');
+ const codes=[language,...['de','en','ro'].filter(c=>c!==language)];
+ const names={de:'Deutsch',en:'English',ro:'Română'};
+ const labels={de:'Fiktives Beispiel',en:'Fictional example',ro:'Exemplu fictiv'};
+ const doc=document.implementation.createHTMLDocument('Gastfibel · '+source.querySelector('h2').dataset[language]);
+ doc.documentElement.lang=language;
+ function add(parent,tag,text,attrs={}){
+  const node=doc.createElement(tag);
+  if(text)node.textContent=text;
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  parent.append(node);
+  return node;
+ }
+ add(doc.head,'meta',null,{charset:'utf-8'});
+ add(doc.head,'meta',null,{'http-equiv':'Content-Security-Policy',content:"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"});
+ add(doc.head,'meta',null,{name:'viewport',content:'width=device-width, initial-scale=1'});
+ add(doc.head,'style',`
+ *{box-sizing:border-box}body{margin:0 auto;background:#faf7ed;color:#123e35;font:1.08rem/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+ nav,article{max-width:42rem;margin:auto;padding:1.25rem}
+ nav{display:flex;flex-wrap:wrap;gap:.45rem;padding-bottom:0}
+ a{display:inline-block;padding:.65rem .85rem;color:#123e35;background:#dceada;border-radius:20px;font-weight:bold}
+ a:focus-visible,article:focus-visible{outline:3px solid #993712}
+ article{border-bottom:1px solid #92a899}
+ header{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-weight:bold;font-size:.95rem}
+ h1,h2:not(.topic){font:normal clamp(2rem,7vw,3rem)/1.12 Georgia,serif;margin:1.1rem 0;border-bottom:4px solid #bb4c29;padding-bottom:.8rem}
+ h3,h2.topic{margin:1rem 0 .25rem;font-size:1.15rem}p{margin:0 0 1.15rem}
+ @page{size:A4;margin:20mm}
+ @media print{nav,article>a{display:none}body{background:white;font-size:12pt}article{max-width:none;padding:0;border:0}article+article{break-before:page}h1,h2:not(.topic){font-size:28pt}h3,h2.topic{font-size:14pt;break-after:avoid}}
+ `);
+ const nav=add(doc.body,'nav',null,{id:'languages',tabindex:'-1'});
+ for(const code of codes)add(nav,'a',names[code],{lang:code,href:'#'+code});
+ const main=add(doc.body,'main');
+ for(const code of codes){
+  const page=add(main,'article',null,{lang:code,id:code,tabindex:'-1','aria-labelledby':'title-'+code});
+  const header=add(page,'header');
+  add(header,'span','Gastfibel · '+labels[code]);
+  add(header,'span',names[code]);
+  add(page,code===language?'h1':'h2',source.querySelector('h2').dataset[code],{id:'title-'+code});
+  for(const el of source.querySelectorAll(':scope > h3,:scope > p')){
+   add(page,el.tagName==='P'?'p':code===language?'h2':'h3',el.dataset[code],{class:'topic'});
+  }
+  add(page,'a',{de:'↑ Sprachen',en:'↑ Languages',ro:'↑ Limbi'}[code],{href:'#languages'});
+ }
+ return '<!doctype html>'+doc.documentElement.outerHTML;
+}
+$('#offlineGuide').onclick=()=>{
+ const link=$('#readerRetry');
+ try{
+  if(!readerUrl)readerUrl=URL.createObjectURL(new Blob([offlineText()],{type:'text/html;charset=utf-8'}));
+  link.href=readerUrl;
+  link.download='Gastfibel-'+selectedGuide()+'-'+language+'-offline.html';
+  link.hidden=false;
+  link.click();
+  $('#readerStatus').textContent=local(' Download angefordert.',' Download requested.',' Descărcare solicitată.');
+ }catch{
+  $('#readerStatus').textContent=local(' Bitte nutze die PDF-Dateien.',' Please use the PDF files.',' Folosește fișierele PDF.');
+ }
+};
 function resetGuideLink(){
+ resetReader();
  shareRevision++;
  $('#guideNotice').textContent='';
  $('#manualLink').hidden=true;
@@ -824,7 +907,7 @@ function syncAddress(restoringGuide=false){
  }
 }
 function sampleAddress(){
- const url=new URL('https://zzfizez-ux.github.io/hauspost/');
+ const url=new URL('./',location.href);
  url.searchParams.set('lang',language);
  url.searchParams.set('guide',selectedGuide());
  return url.href;
