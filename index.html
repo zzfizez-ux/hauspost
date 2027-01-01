@@ -149,7 +149,13 @@ html:not(.interactive) .readGuide{display:none}
 #request .count{margin-left:auto;font-size:14px;color:#425e55;font-variant-numeric:tabular-nums}
 #request .mandatory,#request .noteHelp{color:#425e55;font-size:15px;font-weight:400}
 #request .noteHelp{display:block;line-height:1.4;margin:4px 0 8px}
-#request #editDraft{display:block;width:100%;margin-top:12px;background:#e4ecdf;color:#123e35}
+#request #editDraft{width:100%;margin:12px 0;background:#e4ecdf;color:#123e35;border-radius:14px;padding:0 12px;overflow-wrap:anywhere}
+#editDraft summary{padding:12px 2px;min-height:44px}
+#editDraft p{margin:0 0 12px;font-size:1rem}
+#editDraft div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px;padding-bottom:14px}
+#request #editDraft button{margin:0;padding:10px;min-height:44px;line-height:1.35;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+#request :is(input,textarea,select):focus{outline:3px solid #943417;outline-offset:3px}
+
 @media print{#request #editDraft,.fieldInfo{display:none!important}}
 #openPng{display:inline-block;padding:12px 4px;text-decoration:underline;text-underline-offset:4px;font-weight:bold;font-size:16px}
 #copyGuide{display:block;width:100%;min-height:44px;background:#e4ecdf;color:#123e35;padding:12px}
@@ -217,6 +223,7 @@ html:not(.interactive) .readGuide{display:none}
  body.printingDraft>*:not(#draftSheet){display:none!important}
  body.printingDraft #draftSheet{display:block!important;color:#143f36}
 }
+@media screen and (max-height:420px){#request :is(#notes,#house,#second,#draft,#reference){scroll-margin-block:6px}}
 </style>
 </head>
 <body>
@@ -371,7 +378,15 @@ html:not(.interactive) .readGuide{display:none}
 <label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><button data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
 </form>
 <div hidden id="result">
-<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><button type="button" id="editDraft" data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</button><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
+<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><details id="editDraft">
+<summary data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</summary>
+<p data-de="Wähle ein Feld. Erstelle den Entwurf nach einer Änderung erneut." data-en="Choose a field. Create the draft again after making changes." data-ro="Alege un câmp. După modificări, generează din nou cererea.">Wähle ein Feld. Erstelle den Entwurf nach einer Änderung erneut.</p>
+<div>
+<button type="button" aria-controls="reference" data-de="Stilvorlage" data-en="Style reference" data-ro="Model de stil">Stilvorlage</button>
+<button type="button" aria-controls="house" data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</button>
+<button type="button" aria-controls="second" data-de="Sprachen der Gästemappe" data-en="Guest guide languages" data-ro="Limbile ghidului">Sprachen der Gästemappe</button>
+<button type="button" aria-controls="notes" data-de="Hinweise für Gäste" data-en="Guest information" data-ro="Informații pentru oaspeți">Hinweise für Gäste</button>
+</div></details><button id="copy" data-de="Text kopieren" data-en="Copy text" data-ro="Copiază textul" aria-live="polite">Text kopieren</button>
 <button type="button" id="saveText" data-de="Entwurf als TXT speichern" data-en="Save draft as TXT" data-ro="Salvează cererea în format TXT">Entwurf als TXT speichern</button>
 <div hidden id="txtHelp">
 <p data-de="Keine Datei erhalten? Versuche es erneut oder markiere den Text zum Kopieren." data-en="No file? Try again or select the text to copy it." data-ro="Nu ai primit fișierul? Încearcă din nou sau selectează textul pentru a-l copia.">Keine Datei erhalten? Versuche es erneut oder markiere den Text zum Kopieren.</p>
@@ -449,6 +464,14 @@ function validate(){
 function focusRequestField(field){
  field.focus({preventScroll:true});
  field.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ // Keep the validation message in view when the keyboard reduces the available height.
+ if(field.getAttribute('aria-invalid')==='true'){
+  const box=request.getBoundingClientRect();
+  const bottom=Math.min(box.bottom,window.visualViewport?.height+window.visualViewport?.offsetTop||box.bottom);
+  const error=$('#'+field.id+'Error').getBoundingClientRect();
+  const spare=field.getBoundingClientRect().top-Math.max(box.top,window.visualViewport?.offsetTop||0)-10;
+  request.scrollTop+=Math.max(0,Math.min(spare,error.bottom+10-bottom));
+ }
 }
 $('#continueForm').onclick=()=>{
  const missing=[house,notes].find(f=>!f.value.trim()||f.value.length>f.maxLength);
@@ -510,6 +533,7 @@ function invalidate(){
  $('#reviewText').textContent=$('#paperDraft').textContent='';
  $('#compactStatus').textContent='';
  $('#printReview').open=false;
+ $('#editDraft').open=false;
  $('#compactPrint').checked=false;
  $('#draftStatus').textContent='';
  feedback.textContent='';
@@ -544,9 +568,14 @@ $('#sampleEnquiry').onclick=()=>{
  $('#requestTitle').focus();
 };
 $('#backToCard').onclick=$('#backToGuide').onclick=()=>request.close();
-$('#editDraft').onclick=()=>{
- if(!result.hidden)focusRequestField(house);
-};
+for(const jump of document.querySelectorAll('#editDraft button')){
+ jump.onclick=()=>{
+  if(result.hidden)return;
+  const target=document.getElementById(jump.getAttribute('aria-controls'));
+  $('#editDraft').open=false;
+  focusRequestField(target);
+ };
+}
 $('#compactPrint').onchange=()=>{
  if(!result.hidden&&draft.value)refreshPrintText();
 };
