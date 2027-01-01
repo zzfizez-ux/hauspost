@@ -249,9 +249,10 @@ html:not(.interactive) .readGuide{display:none}
 <label><span data-de="Persönlicher Hinweis (optional)" data-en="Personal note (optional)" data-ro="Mesaj personal (opțional)">Persönlicher Hinweis (optional)</span><textarea autocomplete="off" spellcheck="false" id="cardNote" rows="2" maxlength="140"></textarea></label>
 <p class="hint" data-de="Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen." data-en="Your own text stays in its original language. Leave out passwords and access codes." data-ro="Textul tău nu se traduce automat. Nu include parole sau coduri de acces.">Eigene Texte werden nicht übersetzt. Bitte keine Passwörter oder Zugangscodes eintragen.</p>
 <p class="hint" data-de="Maximal 140 Zeichen in fünf Zeilen." data-en="Up to 140 characters across five lines." data-ro="Cel mult 140 de caractere pe maximum cinci rânduri.">Maximal 140 Zeichen in fünf Zeilen.</p><div class="choices">
-<label><span data-de="Sprache der Karte" data-en="Card language" data-ro="Limba cardului">Sprache der Karte</span><select id="cardLanguage"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select></label>
+<label><span data-de="Sprache der Karte" data-en="Card language" data-ro="Limba cardului">Sprache der Karte</span><select id="cardLanguage" aria-describedby="cardLocaleHint"><option value="auto" data-de="Auto · Deutsch" data-en="Auto · English" data-ro="Auto · Română">Auto · Deutsch</option><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select></label>
 <label><span data-de="Farbwelt" data-en="Colour palette" data-ro="Culori">Farbwelt</span><select id="palette"><option value="forest" data-de="Tannenwald" data-en="Pine forest" data-ro="Pădure de brad">Tannenwald</option><option value="blue" data-de="Meeresblau" data-en="Ocean blue" data-ro="Albastru marin">Meeresblau</option><option value="clay" data-de="Terrakotta" data-en="Terracotta" data-ro="Teracotă">Terrakotta</option></select></label>
 </div>
+<p class="hint" id="cardLocaleHint" data-de="Mit „Auto“ folgt die Karte der Website-Sprache. Wähle eine feste Sprache, damit die Karte beim Lesen anderer Muster unverändert bleibt." data-en="Auto follows the website language. Pick a specific language to keep the card unchanged when reading other samples." data-ro="Cu „Auto”, cardul urmează limba site-ului. Alege o limbă fixă pentru a păstra cardul neschimbat când citești alte exemple.">Mit „Auto“ folgt die Karte der Website-Sprache. Wähle eine feste Sprache, damit die Karte beim Lesen anderer Muster unverändert bleibt.</p>
 </div>
 <div class="preview">
 <canvas id="postcard" width="1200" height="1500" role="img"></canvas>
@@ -666,7 +667,10 @@ const cardWords = {
   en:['Welcome','Check-in from','Check-out by','We’re glad you’re here!','Parking is to the left of the house.','Please enter both times.','Could not create the image.'],
   ro:['Bine ați venit','Sosire de la','Plecare până la','Ne bucurăm că sunteți aici!','Parcarea este în stânga casei.','Completează ambele ore.','Imaginea nu a putut fi creată.']
 };
-let customLanguage = false;
+function cardLanguageCode(){
+ const selected=cardLocale.value;
+ return Object.hasOwn(cardWords,selected)?selected:language;
+}
 // Gastfibel 17. Coordinates are in the 1200 x 1500 export canvas.
 let cardRenderId=0,cardSignature='';
 const cardFiles=new Map();
@@ -731,8 +735,7 @@ function cardMessage(i){
 function renderCard() {
   cardRenderId++;
   let invalid=null;
-  if (!customLanguage) cardLocale.value = language;
-  const code = cardLocale.value;
+  const code = cardLanguageCode();
   const words = cardWords[code];
   const name = $('#cardName').value.trim() || strings[code].example;
   const note = $('#cardNote').value.trim() || words[3];
@@ -817,7 +820,7 @@ for(const id of ['#cardName','#cardNote','#arrival','#departure','#palette']){
  input.oninput=renderCard;
  if(id==='#cardNote'||id==='#cardName')input.setAttribute('aria-describedby','cardStatus');
 }
-cardLocale.onchange=()=>{customLanguage=true;renderCard()};
+cardLocale.onchange=renderCard;
 // One A4 sheet. Embed only the rendered pixels, never interpolate user text into PDF syntax.
 function makeCardPdf(jpeg){
  const parts=[],offsets=[0],encoder=new TextEncoder();
@@ -857,7 +860,7 @@ function exportCard(pdf){
  }
  const problem=renderCard();
  if(problem){problem.focus();return}
- const stamp=cardRenderId,filename='Gastfibel-'+cardLocale.value+(pdf?'-A4.pdf':'.png');
+ const stamp=cardRenderId,filename='Gastfibel-'+cardLanguageCode()+(pdf?'-A4.pdf':'.png');
  const mime=pdf?'image/jpeg':'image/png';
  const message=i=>pdf?cardMessage(i).replace('PNG','PDF'):cardMessage(i);
  const retry=$(pdf?'#retryPDF':'#retryPNG');
@@ -956,16 +959,22 @@ $('#transfer').onclick=()=>{
  const keepName=!!house.value.trim()&&house.value!==importedName;
  const keepNotes=!!notes.value.trim()&&notes.value!==importedNotes;
  const original=[house.value,notes.value,second.value];
- if(!keepName&&name)house.value=importedName=name;
+ const clearOldName=!name&&!!importedName&&house.value===importedName;
+ if(!keepName&&(name||clearOldName)){
+  house.value=name;
+  importedName=name||null;
+ }
  if(!keepNotes){
   importedTimes=times;
   notes.value=importedNotes=text;
  }
- if(!picked&&!keepName&&!keepNotes)second.value=cardLocale.value==='de'?'none':cardLocale.value;
+ const code=cardLanguageCode();
+ if(!picked&&!keepName&&!keepNotes)second.value=code==='de'?'none':code;
  if(original[0]!==house.value||original[1]!==notes.value||original[2]!==second.value)invalidate();
  requestTrigger=$('#transfer');
  if(!request.open)request.showModal();
  const messages=[];
+ if(clearOldName)messages.push(local('Der frühere Kartenname wurde entfernt. Bitte gib den Unterkunftsnamen ein.','The previous card name was cleared. Please enter the property name.','Numele anterior de pe card a fost eliminat. Introdu numele proprietății.'));
  if(keepName&&name&&name!==house.value.trim())messages.push(local('Dein eigener Unterkunftsname bleibt erhalten.','Your own property name was kept.','Am păstrat numele introdus de tine.'));
  if(keepNotes&&text!==notes.value)messages.push(local('Deine Notizen bleiben erhalten. Zeiten und Kartenhinweis wurden nicht übernommen.','Your notes were kept. The times and card note were not imported.','Am păstrat notițele tale. Orele și mesajul de pe card nu au fost preluate.'));
  if(!keepNotes)messages.push(local('Anreise und Abreise aus der Karte übernommen.','Check-in and check-out times copied from the card.','Am preluat orele de sosire și de plecare de pe card.'));
