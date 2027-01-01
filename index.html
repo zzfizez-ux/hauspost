@@ -331,15 +331,40 @@ html:not(.interactive) .readGuide{display:none}
  .workFile .workStatus:not(:empty){padding:8px 0;font-size:16px}
 }
 @media print{.workFile{display:none!important}}
+@media screen{
+ #start{position:relative;gap:14px;height:auto;min-height:84px;flex-wrap:wrap;padding-block:12px}
+ #start>div{margin-left:auto}
+ #shortcuts summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #58776d;border-radius:26px;font:bold 16px/1.3 Arial;list-style:none}
+ #shortcuts summary::-webkit-details-marker{display:none}
+ #shortcuts summary:before{content:'';display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px,0 5px}
+ #shortcuts[open] summary{background:#123e35;color:white}
+ #shortcuts[open] summary:before{box-shadow:none}
+ #destinations{position:absolute;z-index:6;top:calc(100% - 6px);right:0;width:min(100%,340px);box-sizing:border-box;list-style:none;margin:0;padding:8px 14px;background:#fffdf5;border-radius:14px;border:1px solid #789685;box-shadow:0 12px 30px #123e3526;max-height:70vh;max-height:70dvh;overflow:auto;overscroll-behavior:contain}
+ #destinations li+li{border-top:1px solid #c6d4ca}
+ #destinations a{display:flex;align-items:center;min-height:46px;font-size:16px;line-height:1.35;padding:9px 5px;overflow-wrap:anywhere}
+ #destinations a:focus-visible{outline-offset:-2px}
+ #destinations a:hover{background:#edf1e8}
+ #destinations a[href="#anfrage"]{font-weight:bold}
+ .locales .toStart{margin-right:auto}
+ #start:focus-visible,section[tabindex]:focus-visible{outline-offset:0}
+ html:not(.interactive) #destinations :is(a[href="#anfrage"],a[href="#karte"]){display:none}
+ @media(max-width:980px){#start{gap:8px;min-height:74px}#start>div{gap:8px}}
+ @media(max-width:740px){#start>div a.btn{display:none}}
+ @media(max-width:460px){#start{gap:7px}#start strong{font-size:22px}#start strong svg{width:24px}#shortcuts summary{padding:9px 10px;gap:6px}#start #siteLang{padding:8px 4px!important;min-height:44px}}
+ @media(max-width:390px){#start strong{width:100%}#start>div{margin-left:0}#start #siteLang{padding-inline:10px!important}}
+}
+@media print{#shortcuts,.toStart{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skipPdf" href="#pdf" data-de="Direkt zu den PDF-Mustern" data-en="Skip to sample PDFs" data-ro="Direct la exemplele PDF">Direkt zu den PDF-Mustern</a>
-<nav><strong><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d95230" d="M1 12 16 1l15 11v17l-15 2L1 29Z"/><path fill="#faf7ed" d="M5 13q6 0 10 3v11q-5-3-10-3zm22 0q-6 0-10 3v11q5-3 10-3z"/></svg>Gastfibel</strong><div>
+<nav id="start" tabindex="-1"><strong><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d95230" d="M1 12 16 1l15 11v17l-15 2L1 29Z"/><path fill="#faf7ed" d="M5 13q6 0 10 3v11q-5-3-10-3zm22 0q-6 0-10 3v11q5-3 10-3z"/></svg>Gastfibel</strong><div>
 <select aria-label="Sprache der Website" style="padding:10px;font-size:16px" id="siteLang"><option value="de">Deutsch</option>
 <option value="en">English</option>
 <option value="ro">Română</option></select><a href="#ablauf" data-de="So geht’s" data-en="How it works" data-ro="Cum funcționează">So geht’s</a><a href="#fragen" data-de="Fragen" data-en="FAQ" data-ro="Întrebări">Fragen</a><a class="btn" href="#anfrage" data-de="Anfrage planen ↗" data-en="Plan enquiry ↗" data-ro="Planifică cererea ↗">Anfrage planen ↗</a>
-</div></nav>
+</div><details id="shortcuts">
+<summary aria-controls="destinations" data-de="Menü" data-en="Menu" data-ro="Meniu">Menü</summary>
+<ul id="destinations"><li><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a></li><li><a href="#karte" data-de="Willkommenskarte" data-en="Welcome card" data-ro="Card de bun venit">Willkommenskarte</a></li><li><a href="#ablauf" data-de="So geht’s" data-en="How it works" data-ro="Cum funcționează">So geht’s</a></li><li><a href="#fragen" data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</a></li><li><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a></li><li><a href="#anfrage" data-de="Anfrage vorbereiten" data-en="Draft an enquiry" data-ro="Pregătește cererea">Anfrage vorbereiten</a></li></ul></details></nav>
 <div class="basicIntro">
 <p>Die PDF-Muster kannst du direkt öffnen. Karteneditor und Anfrageentwurf benötigen JavaScript.</p>
 <p lang="en">Download the sample PDFs below. The card editor and enquiry draft require JavaScript.</p>
@@ -429,7 +454,7 @@ html:not(.interactive) .readGuide{display:none}
 </div>
 
 
-<div class="band"><section id="ablauf"><h2 data-de="Von der Notiz zur Gästemappe" data-en="From notes to guest guide" data-ro="De la notițe la ghid">Von der Notiz zur Gästemappe</h2>
+<div class="band"><section id="ablauf" tabindex="-1" aria-labelledby="ablaufTitle"><h2 id="ablaufTitle" data-de="Von der Notiz zur Gästemappe" data-en="From notes to guest guide" data-ro="De la notițe la ghid">Von der Notiz zur Gästemappe</h2>
 <div class="grid">
 <div>
 <small data-de="01 / Sammeln" data-en="01 / Gather" data-ro="01 / Informații">01 / Sammeln</small><h3 data-de="Deine Stichpunkte" data-en="Your notes" data-ro="Notițele tale">Deine Stichpunkte</h3>
@@ -470,7 +495,7 @@ html:not(.interactive) .readGuide{display:none}
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Deschide PDF · Loft în Piața Centrală · filă nouă">Deschide PDF</a>
 <a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Salvează PDF · Loft în Piața Centrală · 130 kB">Salvează PDF · 130 kB</a></div></div>
 </div></section>
-<section id="fragen"><h2 data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</h2>
+<section id="fragen" tabindex="-1" aria-labelledby="fragenTitle"><h2 id="fragenTitle" data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</h2>
 <details><summary data-de="Kann ich schon eine Anfrage senden?" data-en="Can I send an enquiry yet?" data-ro="Pot trimite deja o cerere?">Kann ich schon eine Anfrage senden?</summary><p data-de="Noch nicht. In der Vorschau kannst du einen unverbindlichen Text vorbereiten und vor dem Neuladen als TXT-Datei sichern. Gastfibel erhält keine Anfrage. Es entsteht keine Bestellung." data-en="Not yet. You can draft a non-binding enquiry in this preview and save it as a TXT file before reloading. Gastfibel receives no message and no order is placed." data-ro="Încă nu. În această previzualizare poți pregăti o cerere fără obligații și o poți salva ca fișier TXT înainte de a reîncărca pagina. Gastfibel nu primește niciun mesaj și nu se plasează nicio comandă.">Noch nicht. In der Vorschau kannst du einen unverbindlichen Text vorbereiten und vor dem Neuladen als TXT-Datei sichern. Gastfibel erhält keine Anfrage. Es entsteht keine Bestellung.</p><a href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></details>
 <details><summary data-de="Was ist im Pilotpreis enthalten?" data-en="What does the introductory price cover?" data-ro="Ce include prețul de lansare?">Was ist im Pilotpreis enthalten?</summary><p data-de="Pilotpreis · einmalig 49 €. Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra." data-en="One-off introductory price · €49. One property · up to four PDF pages per language · one round of revisions. A second language is optional at no extra cost." data-ro="Preț de lansare · 49 € o singură dată. O proprietate · până la patru pagini PDF în fiecare limbă · o rundă de modificări. A doua limbă este opțională și inclusă în preț.">Pilotpreis · einmalig 49 €. Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra.</p></details>
 <details><summary data-de="Welche Sprachen kann ich kombinieren?" data-en="Which languages can I combine?" data-ro="Ce combinații de limbi pot alege?">Welche Sprachen kann ich kombinieren?</summary><p data-de="Die Mappe ist auf Deutsch geplant. Du kannst kostenlos Englisch oder Rumänisch dazuwählen. Die Sprache der Website bestimmt die Sprache des Entwurfs. Deine eigenen Notizen bleiben im Original." data-en="The guide is in German. You can add either English or Romanian at no extra cost. The website language sets the language of the draft. Your own notes stay as written." data-ro="Ghidul este în germană. Poți adăuga gratuit engleza sau româna. Limba site-ului determină limba cererii. Notițele tale rămân în forma originală.">Die Mappe ist auf Deutsch geplant. Du kannst kostenlos Englisch oder Rumänisch dazuwählen. Die Sprache der Website bestimmt die Sprache des Entwurfs. Deine eigenen Notizen bleiben im Original.</p></details>
@@ -479,7 +504,7 @@ html:not(.interactive) .readGuide{display:none}
 <details><summary data-de="Wann wäre die Mappe fertig?" data-en="When would my guide be ready?" data-ro="Când ar fi gata ghidul?">Wann wäre die Mappe fertig?</summary><p data-de="Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin." data-en="The preview does not reserve a delivery date. Once enquiries open, we’ll agree on the content and delivery date before you place an order." data-ro="Previzualizarea nu rezervă o dată de livrare. Când vei putea trimite cereri, vom stabili conținutul și termenul de livrare înainte de comandă.">Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin.</p></details>
 </section>
 <section id="datenschutz" tabindex="-1" aria-labelledby="dataTitle"><h2 id="dataTitle" data-de="Datenschutzhinweise" data-en="Privacy information" data-ro="Informații despre confidențialitate">Datenschutzhinweise</h2><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></section>
-<div class="locales"><a href="./" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" lang="en" hreflang="en">English</a><a href="?lang=ro" lang="ro" hreflang="ro">Română</a></div><footer><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a><span data-de="Gastfibel · Vorschau" data-en="Gastfibel · Preview" data-ro="Gastfibel · Previzualizare">Gastfibel · Vorschau</span><a class="btn" href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></footer>
+<div class="locales"><a class="toStart" href="#start" data-de="↑ Zum Seitenanfang" data-en="↑ Back to top" data-ro="↑ Înapoi sus">↑ Zum Seitenanfang</a><a href="./" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" lang="en" hreflang="en">English</a><a href="?lang=ro" lang="ro" hreflang="ro">Română</a></div><footer><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a><span data-de="Gastfibel · Vorschau" data-en="Gastfibel · Preview" data-ro="Gastfibel · Previzualizare">Gastfibel · Vorschau</span><a class="btn" href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></footer>
 <dialog id="demo" aria-labelledby="demoTitle"><div class="row">
 <small data-de="Fiktives Beispiel" data-en="Fictional example" data-ro="Exemplu fictiv">Fiktives Beispiel</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
 </div>
@@ -1016,7 +1041,7 @@ for(const btn of document.querySelectorAll('[data-cover]')){
   updateGuidePdf();
  };
 }
-for(const link of document.querySelectorAll('.locales a')){
+for(const link of document.querySelectorAll('.locales a[lang]')){
  link.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
   e.preventDefault();
@@ -1036,7 +1061,7 @@ function setLanguage(code,writeAddress=true) {
   $('#lang').value = $('#siteLang').value = language;
   updateGuidePdf();
   updateCover();
-  for(const link of document.querySelectorAll('.locales a')){
+  for(const link of document.querySelectorAll('.locales a[lang]')){
    if(link.lang===language)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
@@ -1088,12 +1113,46 @@ for(const button of document.querySelectorAll('.readGuide')){
   $('#guideChoice').onchange();
  };
 }
-const requestOpeners=[$('#transfer'),...document.querySelectorAll('a[href="#anfrage"]')];
+const shortcuts=$('#shortcuts'),menuToggle=shortcuts.querySelector('summary');
+const menuRequest=$('#destinations a[href="#anfrage"]');
+// Keep the previous opener indexes for existing browser history entries.
+const requestOpeners=[$('#transfer'),...Array.from(document.querySelectorAll('a[href="#anfrage"]')).filter(link=>link!==menuRequest),menuRequest];
+shortcuts.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&shortcuts.open){
+  e.preventDefault();
+  shortcuts.open=false;
+  menuToggle.focus();
+ }
+});
+document.addEventListener('pointerdown',e=>{
+ if(shortcuts.open&&!shortcuts.contains(e.target))shortcuts.open=false;
+});
+document.addEventListener('focusin',e=>{
+ if(shortcuts.open&&!shortcuts.contains(e.target))shortcuts.open=false;
+});
+for(const link of document.querySelectorAll('#destinations a:not([href="#anfrage"]),.toStart')){
+ link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
+  const target=document.getElementById(link.hash.slice(1));
+  shortcuts.open=false;
+  const focus=target.id==='start'?menuToggle:target;
+  if(target.id==='start')setTimeout(()=>menuToggle.focus({preventScroll:true}),0);
+  else focus.focus({preventScroll:true});
+  if(location.hash===link.hash)target.scrollIntoView({block:'start'});
+ });
+}
 let closingRequest=false;
 function focusRequestOrigin(){
  const trigger=requestTrigger;
  requestTrigger=null;
- if(trigger)trigger.focus();
+ if(demo.open)return;
+ const target=trigger===menuRequest?menuToggle:
+  trigger&&trigger.getClientRects().length?trigger:$('.quick a[href="#anfrage"]');
+ setTimeout(()=>{
+ if(request.open||demo.open)return;
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+ },0);
 }
 function openLocalRequest(trigger){
  if(request.open)return;
@@ -1116,6 +1175,7 @@ for(const link of requestOpeners.slice(1)){
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();
   showFeedback();
+  if(link===menuRequest)shortcuts.open=false;
   openLocalRequest(link);
  });
 }
