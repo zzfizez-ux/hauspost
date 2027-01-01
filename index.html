@@ -354,6 +354,10 @@ html:not(.interactive) .readGuide{display:none}
  @media(max-width:390px){#start strong{width:100%}#start>div{margin-left:0}#start #siteLang{padding-inline:10px!important}}
 }
 @media print{#shortcuts,.toStart{display:none!important}}
+#request .outputChoice{background:#edf1e8;padding:14px;border-radius:12px;margin:12px 0}
+#request #outputLang{display:block;width:100%;margin:6px 0;min-height:44px;font:inherit;font-size:1rem;padding:8px;background:#fffdf5;color:#123e35;border:1px solid #58776d;border-radius:10px}
+#request #outputHelp,.pasteNotice{margin:0;font:1rem/1.45 Arial,sans-serif;overflow-wrap:anywhere}
+.pasteNotice:not(:empty){padding:10px 0;color:#912d11}
 </style>
 </head>
 <body>
@@ -554,21 +558,28 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
 
-<button id="backToCard" hidden type="button" data-de="Zurück zur Willkommenskarte" data-en="Back to welcome card" data-ro="Înapoi la cardul de bun venit">Zurück zur Willkommenskarte</button><button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website und des Entwurfs" data-en="Website and draft language" data-ro="Limba site-ului și a cererii">Sprache der Website und des Entwurfs</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off" spellcheck="false"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
-<label for="house"><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><input required maxlength="70" id="house" enterkeyhint="next" aria-describedby="houseError houseCount" placeholder="Haus am See"><div class="fieldInfo"><span class="error" id="houseError"></span><span class="count" id="houseCount"></span></div><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
+<button id="backToCard" hidden type="button" data-de="Zurück zur Willkommenskarte" data-en="Back to welcome card" data-ro="Înapoi la cardul de bun venit">Zurück zur Willkommenskarte</button><button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website" data-en="Website language" data-ro="Limba site-ului">Sprache der Website</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off" spellcheck="false"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
+<label for="house"><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><input required maxlength="70" id="house" enterkeyhint="next" aria-describedby="housePaste houseError houseCount" placeholder="Haus am See"><div class="fieldInfo"><span class="error" id="houseError"></span><span class="count" id="houseCount"></span></div><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
 <option value="ro" data-de="Deutsch und Rumänisch" data-en="German and Romanian" data-ro="Germană și română">Deutsch und Rumänisch</option>
 </select></label>
 <div class="scope"><strong id="selection" role="status" aria-atomic="true"></strong>
 <p id="scope" data-de="Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra." data-en="One property · up to four PDF pages per language · one round of revisions. A second language is optional at no extra cost." data-ro="O proprietate · până la patru pagini PDF în fiecare limbă · o rundă de modificări. A doua limbă este opțională și inclusă în preț.">Eine Unterkunft · bis zu vier PDF-Seiten pro Sprache · eine Korrekturrunde. Die zweite Sprache ist optional und kostet nichts extra.</p></div>
 <fieldset class="pick" id="formPick" aria-describedby="formHelp"><legend data-de="Themen für deine Anfrage" data-en="Topics for your enquiry" data-ro="Subiecte pentru cererea ta">Themen für deine Anfrage</legend><div id="formHelp" data-de="Wähle mindestens ein Thema oder schreibe unten eigene Hinweise." data-en="Choose at least one topic or write your own notes below." data-ro="Alege cel puțin un subiect sau scrie propriile notițe mai jos.">Wähle mindestens ein Thema oder schreibe unten eigene Hinweise.</div><div class="pickGrid"><label><input id="formPick0" type="checkbox" autocomplete="off" data-pick="0"><span data-de="Anreise und Schlüssel" data-en="Arrival and keys" data-ro="Sosire și chei">Anreise und Schlüssel</span></label><label><input id="formPick1" type="checkbox" autocomplete="off" data-pick="1"><span data-de="Parken" data-en="Parking" data-ro="Parcare">Parken</span></label><label><input id="formPick2" type="checkbox" autocomplete="off" data-pick="2"><span data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</span></label><label><input id="formPick3" type="checkbox" autocomplete="off" data-pick="3"><span data-de="Heizung und Geräte" data-en="Heating and appliances" data-ro="Încălzire și aparate">Heizung und Geräte</span></label><label><input id="formPick4" type="checkbox" autocomplete="off" data-pick="4"><span data-de="Ausflüge und Umgebung" data-en="Local sights and walks" data-ro="Excursii și împrejurimi">Ausflüge und Umgebung</span></label><label><input id="formPick5" type="checkbox" autocomplete="off" data-pick="5"><span data-de="Einkaufen und Essen" data-en="Shops and dining" data-ro="Magazine și restaurante">Einkaufen und Essen</span></label><label><input id="formPick6" type="checkbox" autocomplete="off" data-pick="6"><span data-de="Hausregeln" data-en="House rules" data-ro="Regulile casei">Hausregeln</span></label><label><input id="formPick7" type="checkbox" autocomplete="off" data-pick="7"><span data-de="Abreise" data-en="Departure" data-ro="Plecare">Abreise</span></label></div><span class="pickCount" role="status"></span></fieldset>
-<label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><div id="fixFields" hidden>
+<label for="notes"><span data-de="Was sollen Gäste wissen?" data-en="What should guests know?" data-ro="Ce ar trebui să știe oaspeții?">Was sollen Gäste wissen?</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><span class="noteHelp" id="notesHelp" data-de="Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen." data-en="Bullet points are enough. Leave out passwords, door codes and guest details." data-ro="Sunt suficiente câteva idei. Nu include parole, coduri de acces sau datele oaspeților.">Stichpunkte reichen. Bitte keine Passwörter, Türcodes oder Gästedaten eintragen.</span><textarea required id="notes" aria-describedby="notesPaste notesError notesHelp notesCount" maxlength="800" placeholder="Zum Beispiel Parken, Heizung, Ausflugstipps. Bitte keine Zugangsdaten."></textarea><div class="fieldInfo"><span class="error" id="notesError"></span><span class="count" id="notesCount"></span></div><div id="fixFields" hidden>
 <strong data-de="Bitte ergänzen" data-en="Please complete" data-ro="Te rugăm să completezi">Bitte ergänzen</strong>
 <button type="button" id="fixHouse" aria-controls="house" data-de="Name der Unterkunft ↑" data-en="Property name ↑" data-ro="Numele proprietății ↑">Name der Unterkunft ↑</button>
 <button type="button" id="fixNotes" aria-controls="notes" data-de="Hinweise für Gäste ↑" data-en="Guest information ↑" data-ro="Informații pentru oaspeți ↑">Hinweise für Gäste ↑</button>
 </div><button type="submit" data-de="Anfragetext erstellen →" data-en="Create enquiry text →" data-ro="Generează cererea →">Anfragetext erstellen →</button>
 </form>
 <div hidden id="result">
-<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea><details id="editDraft">
+<div id="draftStatus" role="status"></div><textarea aria-label="Anfragetext" id="draft" aria-describedby="draftStatus" readonly></textarea>
+<div class="outputChoice">
+<label for="outputLang" data-de="Sprache des Anfrageentwurfs" data-en="Enquiry draft language" data-ro="Limba cererii">Sprache des Anfrageentwurfs</label>
+<select id="outputLang" aria-describedby="outputHelp">
+<option value="auto" data-de="Wie die Website" data-en="Same as website" data-ro="La fel ca site-ul">Wie die Website</option>
+<option lang="de" value="de">Deutsch</option><option lang="en" value="en">English</option><option lang="ro" value="ro">Română</option></select>
+<p id="outputHelp" data-de="Ändert den vorformulierten Text für Kopie, TXT und Druck. Deine Notizen und die gewählten Sprachen der Gästemappe bleiben gleich." data-en="Changes the template text for copying, TXT and printing. Your notes and the selected guide languages stay the same." data-ro="Schimbă textul standard pentru copiere, TXT și tipărire. Notițele tale și limbile alese pentru ghid rămân neschimbate.">Ändert den vorformulierten Text für Kopie, TXT und Druck. Deine Notizen und die gewählten Sprachen der Gästemappe bleiben gleich.</p>
+</div><details id="editDraft">
 <summary data-de="Angaben bearbeiten" data-en="Edit details" data-ro="Modifică datele">Angaben bearbeiten</summary>
 <p data-de="Wähle ein Feld. Erstelle den Entwurf nach einer Änderung erneut." data-en="Choose a field. Create the draft again after making changes." data-ro="Alege un câmp. După modificări, generează din nou cererea.">Wähle ein Feld. Erstelle den Entwurf nach einer Änderung erneut.</p>
 <div>
@@ -632,8 +643,8 @@ const local=(de,en,ro)=>({de,en,ro})[language];
 const feedback=$('#feedback'), styleChoice=$('#reference'),saveText=$('#saveText');
 let revision=0,attempted=false,fromSample=false;
 const topicInputs=[...document.querySelectorAll('#formPick input')];
-function chosenTopics(){
- return topicInputs.filter(input=>input.checked).map(input=>input.nextElementSibling.textContent);
+function chosenTopics(code=language){
+ return topicInputs.filter(input=>input.checked).map(input=>input.nextElementSibling.dataset[code]);
 }
 function refreshTopics(){
  const n=chosenTopics().length;
@@ -714,19 +725,50 @@ house.addEventListener('keydown',event=>{
  event.preventDefault();
  focusRequestField(second);
 });
-function updateOffer(){
+const outputLang=$('#outputLang');
+const outputCode=()=>outputLang.value==='auto'?language:outputLang.value;
+outputLang.onchange=()=>{
+ if(!result.hidden){
+  createDraft();
+  draft.scrollTop=0;
+ }
+};
+for(const field of [house,notes]){
+ const alert=document.createElement('div');
+ alert.id=field.id+'Paste';
+ alert.className='pasteNotice';
+ alert.setAttribute('role','alert');
+ field.after(alert);
+ const clear=()=>{alert.textContent=''};
+ field.addEventListener('input',clear);
+ field.addEventListener('paste',event=>{
+  clear();
+  if(!event.clipboardData)return;
+  let text=event.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n');
+  if(field===house)text=text.replace(/\n/g,'');
+  const room=field.maxLength-field.value.length+field.selectionEnd-field.selectionStart;
+  if(text.length<=room)return;
+  event.preventDefault();
+  alert.textContent=local(
+   'Nicht eingefügt. Kürze den Text auf höchstens '+room+' Zeichen oder markiere mehr Text zum Ersetzen.',
+   'Nothing pasted. Shorten the text to '+room+' characters or fewer, or select more text to replace.',
+   'Textul nu a fost inserat. Redu-l la cel mult '+room+' caractere sau selectează mai mult text de înlocuit.');
+ });
+}
+function updateOffer(code=language){
  const languages=second.selectedOptions[0].textContent;
  const summary=languages+' · '+$('#pilotPrice').textContent;
  if($('#selection').textContent!==summary)$('#selection').textContent=summary;
- return summary+'\n'+$('#scope').textContent;
+ return second.selectedOptions[0].dataset[code]+' · '+$('#pilotPrice').dataset[code]+'\n'+$('#scope').dataset[code];
 }
 function formatDraft(topics){
- topics=[...chosenTopics().map(label=>'• '+label),topics].filter(Boolean).join('\n');
- const style=styleChoice.value==='none'?'':'\n'+local('Stilvorlage','Style reference','Model de stil')+' – '+styleChoice.selectedOptions[0].textContent;
- return strings[language].message(house.value.trim(),updateOffer(),topics,style);
+ const code=outputCode();
+ topics=[...chosenTopics(code).map(label=>'• '+label),topics].filter(Boolean).join('\n');
+ const style=styleChoice.value==='none'?'':'\n'+({de:'Stilvorlage',en:'Style reference',ro:'Model de stil'})[code]+' – '+styleChoice.selectedOptions[0].dataset[code];
+ return strings[code].message(house.value.trim(),updateOffer(code),topics,style);
 }
 function refreshPrintText(){
- const original=notes.value.trim();
+ const original=outputNotes();
  const compact=original.split('\n').filter(line=>line.trim()).join('\n');
  const toggle=$('#compactPrint');
  $('#compactChoice').hidden=original===compact;
@@ -746,7 +788,10 @@ function resetTxt(){
 function createDraft(){
  resetTxt();
  revision++;
- draft.value=formatDraft(notes.value.trim());
+ const code=outputCode();
+ for(const node of [draft,$('#reviewText'),$('#draftSheet')])node.lang=code;
+ for(const node of document.querySelectorAll('#draftSheet [data-de]'))node.textContent=node.dataset[code];
+ draft.value=formatDraft(outputNotes());
  refreshPrintText();
  result.hidden=false;
  $('#resumeDraft').hidden=false;
@@ -858,7 +903,7 @@ saveText.onclick=()=>{
   if(!txtUrl){
    txtUrl=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
    link.href=txtUrl;
-   link.download='Gastfibel-'+language+'.txt';
+   link.download='Gastfibel-'+outputCode()+'.txt';
   }
   $('#txtHelp').hidden=false;
   link.click();
@@ -1104,6 +1149,7 @@ for(const link of document.querySelectorAll('.locales a[lang]')){
 }
 function setLanguage(code,writeAddress=true) {
   language = Object.hasOwn(strings,code) ? code : 'de';
+  for(const node of document.querySelectorAll('.pasteNotice'))node.textContent='';
   if(writeAddress)syncAddress();
   resetGuideLink();
   for(const panel of document.querySelectorAll('.workFile'))panel.dispatchEvent(new Event('resetWork'));
@@ -1649,8 +1695,11 @@ $('#printCard').onclick=()=>{
 };
 // Only update values still owned by the last explicit card transfer.
 let picked=false, importedName=null, importedNotes=null, importedTimes=null;
-function timeNotes({arrival,departure,note}){
- const words=cardWords[language];
+function outputNotes(){
+ return importedTimes&&notes.value===importedNotes?timeNotes(importedTimes,outputCode()).trim():notes.value.trim();
+}
+function timeNotes({arrival,departure,note},code=language){
+ const words=cardWords[code];
  return [words[1]+' '+arrival,words[2]+' '+departure,note].filter(Boolean).join('\n');
 }
 function translateImportedTimes(){
