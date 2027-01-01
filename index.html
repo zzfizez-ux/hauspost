@@ -516,7 +516,7 @@ html:not(.interactive) .readGuide{display:none}
 <div id="otherFiles"></div>
 </details>
 <button type="button" id="offlineGuide" aria-describedby="offlineHelp" data-de="Alle 3 Sprachen offline lesen ↓" data-en="Read all 3 languages offline ↓" data-ro="Citește offline în toate cele 3 limbi ↓">Alle 3 Sprachen offline lesen ↓</button>
-<div id="offlineHelp"><span data-de="Eine HTML-Datei fürs Handy oder den Computer. Im Browser öffnen und bei Bedarf drucken. Nur Mustertexte, keine eigenen Angaben." data-en="One HTML file for mobile or desktop. Open it in your browser to read or print. Only sample text is included, without your entries." data-ro="Un fișier HTML pentru telefon sau computer. Deschide-l în browser pentru citire sau tipărire. Conține doar exemplul, fără datele introduse de tine.">Eine HTML-Datei fürs Handy oder den Computer. Im Browser öffnen und bei Bedarf drucken. Nur Mustertexte, keine eigenen Angaben.</span>
+<div id="offlineHelp"><span data-de="Im Browser offline öffnen, je Thema die Sprache wechseln und eine oder alle Sprachen drucken. Die HTML-Datei enthält nur Mustertexte." data-en="Open offline in your browser, switch languages by topic and print one or all languages. The HTML file contains sample text only." data-ro="Deschide fișierul în browser fără internet, schimbă limba pentru fiecare subiect și tipărește în una sau în toate limbile. Fișierul HTML conține doar textul demonstrativ.">Im Browser offline öffnen, je Thema die Sprache wechseln und eine oder alle Sprachen drucken. Die HTML-Datei enthält nur Mustertexte.</span>
 <span role="status" id="readerStatus"></span>
 <a id="readerRetry" download hidden data-de="Datei erneut speichern" data-en="Save file again" data-ro="Salvează din nou fișierul">Datei erneut speichern</a></div>
 <div class="guideShare">
@@ -915,11 +915,48 @@ function offlineText(){
  header{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-weight:bold;font-size:.95rem}
  h1,h2:not(.topic){font:normal clamp(2rem,7vw,3rem)/1.12 Georgia,serif;margin:1.1rem 0;border-bottom:4px solid #bb4c29;padding-bottom:.8rem}
  h3,h2.topic{margin:1rem 0 .25rem;font-size:1.15rem}p{margin:0 0 1.15rem}
+ .tools{max-width:42rem;margin:auto;padding:1rem 1.25rem 0}
+ .tools label,summary{display:flex;align-items:center;gap:.55rem;min-height:46px;font-weight:bold;cursor:pointer}
+ input{width:1.3rem;height:1.3rem;accent-color:#123e35;flex-shrink:0}
+ summary{display:list-item;padding:.6rem 0}
+ fieldset{margin:.5rem 0;padding:.6rem 1rem;border:1px solid #58776d;border-radius:12px;min-width:0}
+ legend{padding:0 .4rem;font-weight:bold}
+ details{border-block:1px solid #92a899;margin-bottom:1rem}
+ .contents a{display:block;background:transparent;text-underline-offset:3px}
+ .translations{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem}
+ .translations a{font-size:1rem;min-height:46px}
+ .topic{scroll-margin:1rem}
+ :focus-visible{outline:3px solid #993712;outline-offset:2px}
+ .topic:target:not(p){border-left:4px solid #9a3819;padding-left:.6rem}
+ @media screen{body:has(#larger:checked) article{font-size:1.36rem}body:has(#larger:checked) .topic:not(p){font-size:1.5rem}}
  @page{size:A4;margin:20mm}
+ @media print{
+ .tools,details,.translations{display:none!important}
+ body:has(#print-de:checked) article:not(#de),body:has(#print-en:checked) article:not(#en),body:has(#print-ro:checked) article:not(#ro){display:none}
+ body:has(.single:checked) main article{break-before:auto}
+ .topic:target:not(p){border:0;padding:0}
+ }
  @media print{nav,article>a{display:none}body{background:white;font-size:12pt}article{max-width:none;padding:0;border:0}article+article{break-before:page}h1,h2:not(.topic){font-size:28pt}h3,h2.topic{font-size:14pt;break-after:avoid}}
  `);
  const nav=add(doc.body,'nav',null,{id:'languages',tabindex:'-1'});
  for(const code of codes)add(nav,'a',names[code],{lang:code,href:'#'+code});
+ const tools=add(doc.body,'div',null,{class:'tools'});
+ const zoom=add(tools,'label');
+ const larger=add(zoom,'input',null,{type:'checkbox',id:'larger'});
+ larger.defaultChecked=demo.classList.contains('large');
+ add(zoom,'span',$('#largeText').textContent);
+ const options=add(tools,'details');
+ add(options,'summary',local('Druckauswahl','Print options','Opțiuni de tipărire'));
+ const group=add(options,'fieldset');
+ add(group,'legend',local('Sprache für den Druck','Print language','Limba pentru tipărire'));
+ for(const code of ['all',...codes]){
+  const label=add(group,'label');
+  const option=add(label,'input',null,{type:'radio',name:'print',id:'print-'+code});
+  if(code==='all')option.defaultChecked=true;
+  else option.className='single';
+  add(label,'span',names[code]||local('Alle drei Sprachen','All three languages','Toate cele trei limbi'),{lang:code==='all'?language:code});
+ }
+ add(options,'p',local('Öffne danach das Druckmenü deines Browsers. Prüfe die Seiten in der Vorschau.','Then open your browser’s print menu and check the pages in the preview.','Apoi deschide meniul de tipărire al browserului și verifică paginile în previzualizare.'));
  const main=add(doc.body,'main');
  for(const code of codes){
   const page=add(main,'article',null,{lang:code,id:code,tabindex:'-1','aria-labelledby':'title-'+code});
@@ -927,8 +964,24 @@ function offlineText(){
   add(header,'span','Gastfibel · '+labels[code]);
   add(header,'span',names[code]);
   add(page,code===language?'h1':'h2',source.querySelector('h2').dataset[code],{id:'title-'+code});
+  const contents=add(page,'details',null,{class:'contents'});
+  add(contents,'summary',{de:'Inhalt',en:'Contents',ro:'Cuprins'}[code]);
+  let topic=0;
   for(const el of source.querySelectorAll(':scope > h3,:scope > p')){
-   add(page,el.tagName==='P'?'p':code===language?'h2':'h3',el.dataset[code],{class:'topic'});
+   if(el.tagName==='H3'){
+    const id=code+'-'+(++topic);
+    add(contents,'a',el.dataset[code],{href:'#'+id});
+    add(page,code===language?'h2':'h3',el.dataset[code],{id,tabindex:'-1',class:'topic'});
+   }else{
+    add(page,'p',el.dataset[code],{class:'topic'});
+    if(!topic||el.nextElementSibling?.tagName==='P')continue;
+    const links=add(page,'div',null,{class:'translations'});
+    for(const other of codes.filter(c=>c!==code)){
+     const title=doc.getElementById(code+'-'+topic);
+     const link=add(links,'a',names[other],{href:'#'+other+'-'+topic,lang:other,id:code+'-'+topic+'-'+other});
+     link.setAttribute('aria-labelledby',link.id+' '+title.id);
+    }
+   }
   }
   add(page,'a',{de:'↑ Sprachen',en:'↑ Languages',ro:'↑ Limbi'}[code],{href:'#languages'});
  }
@@ -1572,6 +1625,7 @@ $('#endGuide').onclick=()=>demo.close();
 $('#largeText').onclick=()=>{
  const on=demo.classList.toggle('large');
  $('#largeText').setAttribute('aria-pressed',String(on));
+ resetReader();
 };
 // Some browsers return from print() before the print layout is captured.
 function finishCardPrint(){
@@ -1661,7 +1715,14 @@ function restoreAddress(initial=false){
  }
  const lang=query.get('lang')||'de';
  if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
- if(sample)$('#guideChoice').value=guide;
+ if(sample){
+  $('#guideChoice').value=guide;
+  if(enquiry){
+   resetGuideLink();
+   updateGuidePdf();
+   renderGuideChoice();
+  }
+ }
  // Update the destination before exposing the dialog after history traversal.
  if(returning)syncAddress(true);
  if(sample&&!enquiry){
