@@ -237,6 +237,15 @@ html:not(.interactive) .readGuide{display:none}
  #demo.large #topicActions button{font-size:1.2rem}
 }
 @media print{#topicActions{display:none!important}}
+@media screen{
+ #otherPdfs{background:#edf1e8;border-radius:12px;padding:0 12px;margin:0 0 12px;overflow-wrap:anywhere}
+ #otherPdfs summary{min-height:44px;padding:11px 0;line-height:1.45}
+ #otherFiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:10px;padding-bottom:12px}
+ #otherFiles a{display:block;color:#123e35;background:white;border-radius:9px;padding:10px;min-height:44px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+ #otherFiles a:hover{color:#883319}
+ #demo.large #otherPdfs{font-size:1.25rem}
+}
+@media print{#otherPdfs{display:none!important}}
 </style>
 </head>
 <body>
@@ -362,7 +371,10 @@ html:not(.interactive) .readGuide{display:none}
 <div class="row" style="margin-top:16px"><select aria-label="Sprache der Mustermappe" style="padding:10px;font-size:16px" id="lang"><option value="de">Deutsch</option>
 <option value="en">English</option>
 <option value="ro">Română</option></select></div>
-<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><div class="guideShare">
+<label for="guideChoice" class="guideLabel" data-de="Mustermappe wählen" data-en="Choose a sample guide" data-ro="Alege un ghid demonstrativ">Mustermappe wählen</label><select id="guideChoice"><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select><a class="btn" id="guidePdf" download="Gastfibel-lake-de.pdf" href="pdf/Gastfibel-lake-de.pdf" data-de="Muster als PDF herunterladen" data-en="Download sample PDF" data-ro="Descarcă exemplul PDF">Muster als PDF herunterladen</a><details id="otherPdfs">
+<summary data-de="Diese Mappe in weiteren Sprachen" data-en="This guide in other languages" data-ro="Acest ghid în alte limbi">Diese Mappe in weiteren Sprachen</summary>
+<div id="otherFiles"></div>
+</details><div class="guideShare">
 <button type="button" id="copyGuide" data-de="Link zum Muster kopieren" data-en="Copy sample link" data-ro="Copiază linkul exemplului">Link zum Muster kopieren</button>
 <span id="guideNotice" role="status"></span>
 <div hidden id="manualLink"><label for="guideUrl" data-de="Musterlink zum Kopieren" data-en="Sample link to copy" data-ro="Linkul exemplului pentru copiere">Musterlink zum Kopieren</label><input id="guideUrl" readonly type="text"></div>
@@ -1083,13 +1095,29 @@ function exportCard(pdf){
 $('#saveCard').onclick=()=>exportCard(false);
 $('#saveCardPdf').onclick=()=>exportCard(true);
 function updateGuidePdf(){
- const city=$('#guideChoice').value==='city';
- const file='Gastfibel-'+(city?'city':'lake')+'-'+language+'.pdf';
- const link=$('#guidePdf');
- link.href='pdf/'+file;
- link.download=file;
- link.setAttribute('hreflang',language);
- link.setAttribute('aria-label',link.dataset[language]+' · '+$(city?'#cityTitle':'#demoTitle').textContent+' · '+language.toUpperCase());
+ const guide=selectedGuide();
+ const title=$(guide==='city'?'#cityTitle':'#demoTitle').textContent;
+ const primary=$('#guidePdf');
+ const others=$('#otherFiles');
+ const names={de:'Deutsch',en:'English',ro:'Română'};
+ const links=[];
+ for(const [code,name] of Object.entries(names)){
+  const file='Gastfibel-'+guide+'-'+code+'.pdf';
+  const source=document.querySelector('#pdf a[download][href="pdf/'+file+'"]');
+  const size=source.textContent.split(' · ').pop();
+  const link=code===language?primary:document.createElement('a');
+  link.href='pdf/'+file;
+  link.download=file;
+  link.setAttribute('hreflang',code);
+  link.setAttribute('aria-label',primary.dataset[language]+' · '+title+' · '+name+' · '+size);
+  if(link===primary){
+   link.textContent=primary.dataset[language]+' · '+size;
+  }else{
+   link.textContent=name+' · PDF · '+size+' ↓';
+   links.push(link);
+  }
+ }
+ others.replaceChildren(...links);
 }
 $('#guideChoice').onchange=()=>{
  resetGuideLink();
