@@ -73,8 +73,8 @@ body.printCard>*:not(.studio),body.printCard .inputs,body.printCard .preview>*:n
 body.printCard .studio,body.printCard #karte,body.printCard .preview{display:block!important;background:white;padding:0;width:100%}
 body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;max-width:175mm;height:auto}
 }
-#sampleEnquiry,#saveText,#backToGuide{margin:8px 0;width:100%}
-#backToGuide,#saveText{background:#e4ecdf;color:#123e35}
+#sampleEnquiry,#saveText,#backToCard,#backToGuide{margin:8px 0;width:100%}
+#backToCard,#backToGuide,#saveText{background:#e4ecdf;color:#123e35}
 #request select{display:block;width:100%;margin:6px 0 16px;padding:10px;font-size:16px;border:1px solid #617b71;border-radius:8px;background:white;color:inherit}
 #request :is(input,textarea){font-size:16px}
 #request [aria-invalid=true]{border:2px solid #9b3012}
@@ -101,7 +101,7 @@ body.printCard #postcard{display:block;margin:auto;box-shadow:none;width:100%;ma
  #request #draft{height:clamp(140px,30dvh,260px)}
 }
 @media print{
- #sampleEnquiry,#saveText,#backToGuide,#draftStatus,#feedback,#draftLang,label[for=draftLang],#draft,#request:has(#result:not([hidden])) form{display:none!important}
+ #sampleEnquiry,#saveText,#backToCard,#backToGuide,#draftStatus,#feedback,#draftLang,label[for=draftLang],#draft,#request:has(#result:not([hidden])) form{display:none!important}
  @page{margin:15mm}
  body{background:white}
  body:has(#request[open] #result:not([hidden])) #request{display:none!important}
@@ -260,7 +260,7 @@ html:not(.interactive) .readGuide{display:none}
 <div id="pdfCardFallback" hidden><a id="retryPDF" download data-de="PDF erneut speichern" data-en="Save PDF again" data-ro="Salvează din nou fișierul PDF">PDF erneut speichern</a><a id="openCardPdf" target="_blank" rel="noopener noreferrer" data-de="PDF öffnen (neuer Tab)" data-en="Open PDF (new tab)" data-ro="Deschide PDF-ul (filă nouă)">PDF öffnen (neuer Tab)</a></div>
 <button id="saveCard" type="button" data-de="Karte als PNG speichern ↓" data-en="Save card as PNG ↓" data-ro="Salvează cardul în format PNG ↓">Karte als PNG speichern ↓</button>
 <div id="pngFallback" hidden><a id="retryPNG" download data-de="PNG erneut speichern" data-en="Save PNG again" data-ro="Salvează din nou fișierul PNG">PNG erneut speichern</a><a id="openPng" target="_blank" rel="noopener noreferrer" data-de="PNG zum Speichern öffnen (neuer Tab)" data-en="Open PNG to save it (new tab)" data-ro="Deschide imaginea PNG pentru salvare (filă nouă)">PNG zum Speichern öffnen (neuer Tab)</a></div>
-<button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite" aria-atomic="true"></div>
+<button type="button" class="more" id="printCard" data-de="Karte drucken" data-en="Print card" data-ro="Tipărește cardul">Karte drucken</button><button type="button" id="transfer" aria-controls="request" aria-haspopup="dialog" data-de="Anfrage mit Kartendaten vorbereiten" data-en="Draft an enquiry using this card" data-ro="Pregătește o cerere cu datele de pe card">Anfrage mit Kartendaten vorbereiten</button><div role="status" id="cardStatus" aria-live="polite" aria-atomic="true"></div>
 <button type="button" class="more openGuide" aria-haspopup="dialog" aria-controls="demo" onclick="showExample(this)" data-de="Komplette Gästemappe ansehen →" data-en="View the full sample guide →" data-ro="Vezi ghidul complet →">Komplette Gästemappe ansehen →</button>
 </div>
 </section>
@@ -344,7 +344,7 @@ html:not(.interactive) .readGuide{display:none}
 </div>
 <details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Sichere deinen Entwurf vor dem Neuladen als Datei." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. Save the draft as a file before reloading." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Salvează cererea ca fișier înainte de a reîncărca pagina.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Sichere deinen Entwurf vor dem Neuladen als Datei.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
 
-<button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website und des Entwurfs" data-en="Website and draft language" data-ro="Limba site-ului și a cererii">Sprache der Website und des Entwurfs</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off" spellcheck="false"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
+<button id="backToCard" hidden type="button" data-de="Zurück zur Willkommenskarte" data-en="Back to welcome card" data-ro="Înapoi la cardul de bun venit">Zurück zur Willkommenskarte</button><button id="backToGuide" hidden type="button" data-de="Zurück zur Mustermappe" data-en="Back to sample guide" data-ro="Înapoi la ghidul demonstrativ">Zurück zur Mustermappe</button><label for="draftLang" data-de="Sprache der Website und des Entwurfs" data-en="Website and draft language" data-ro="Limba site-ului și a cererii">Sprache der Website und des Entwurfs</label><select id="draftLang"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option></select><div id="feedback" role="status"></div><form novalidate autocomplete="off" spellcheck="false"><label for="reference" data-de="Stilvorlage (optional)" data-en="Style reference (optional)" data-ro="Model de stil (opțional)">Stilvorlage (optional)</label><select id="reference"><option value="none" data-de="Keine Vorgabe" data-en="No preference" data-ro="Fără preferințe">Keine Vorgabe</option><option value="lake" data-de="Haus am See" data-en="Lake House" data-ro="Casa de la lac">Haus am See</option><option value="city" data-de="Loft am Markt" data-en="Market Square Loft" data-ro="Loft în Piața Centrală">Loft am Markt</option></select>
 <label for="house"><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span> <span class="mandatory" data-de="(Pflichtfeld)" data-en="(required)" data-ro="(obligatoriu)">(Pflichtfeld)</span></label><input required maxlength="70" id="house" enterkeyhint="next" aria-describedby="houseError houseCount" placeholder="Haus am See"><div class="fieldInfo"><span class="error" id="houseError"></span><span class="count" id="houseCount"></span></div><label><span data-de="Sprachen der Gästemappe" data-en="Languages in the guest guide" data-ro="Limbile ghidului">Sprachen der Gästemappe</span><select style="display:block;margin:6px 0 16px;padding:10px;font-size:16px" id="second" aria-describedby="scope"><option value="none" data-de="Nur Deutsch" data-en="German only" data-ro="Doar germană">Nur Deutsch</option><option value="en" data-de="Deutsch und Englisch" data-en="German and English" data-ro="Germană și engleză">Deutsch und Englisch</option>
 <option value="ro" data-de="Deutsch und Rumänisch" data-en="German and Romanian" data-ro="Germană și română">Deutsch und Rumänisch</option>
 </select></label>
@@ -479,6 +479,7 @@ $('#sampleEnquiry').onclick=()=>{
   url.hash='anfrage';
   try{history.pushState({gastfibelSample:selectedGuide()},'',url.href)}catch{}
  }
+ $('#backToCard').hidden=true;
  fromSample=true;
  styleChoice.value=$('#guideChoice').value;
  if(!result.hidden)createDraft();
@@ -487,7 +488,7 @@ $('#sampleEnquiry').onclick=()=>{
  $('#backToGuide').hidden=false;
  $('#requestTitle').focus();
 };
-$('#backToGuide').onclick=()=>request.close();
+$('#backToCard').onclick=$('#backToGuide').onclick=()=>request.close();
 $('#editDraft').onclick=()=>{
  if(!result.hidden)focusRequestField(house);
 };
@@ -642,15 +643,42 @@ for(const button of document.querySelectorAll('.readGuide')){
   $('#guideChoice').onchange();
  };
 }
-for(const link of document.querySelectorAll('a[href="#anfrage"]')){
+const requestOpeners=[$('#transfer'),...document.querySelectorAll('a[href="#anfrage"]')];
+let closingRequest=false;
+function focusRequestOrigin(){
+ const trigger=requestTrigger;
+ requestTrigger=null;
+ if(trigger)trigger.focus();
+}
+function openLocalRequest(trigger){
+ if(request.open)return;
+ requestTrigger=trigger;
+ const index=requestOpeners.indexOf(trigger);
+ if(index>=0&&['https:','http:'].includes(location.protocol)&&location.hash!=='#anfrage'){
+  const url=new URL(location.href);
+  url.hash='anfrage';
+  try{history.pushState({gastfibelRequest:index},'',url.href)}catch{}
+ }
+ $('#backToCard').hidden=trigger!==$('#transfer');
+ request.showModal();
+ request.scrollTop=0;
+ $('#requestTitle').focus({preventScroll:true});
+}
+for(const link of requestOpeners.slice(1)){
  link.setAttribute('aria-haspopup','dialog');
  link.setAttribute('aria-controls','request');
  link.addEventListener('click',e=>{
-  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0)requestTrigger=link;
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  feedback.textContent='';
+  openLocalRequest(link);
  });
 }
 function check() {
   if(location.hash==='#anfrage'){if(!request.open){
+    const index=history.state?.gastfibelRequest;
+    requestTrigger=Number.isInteger(index)?requestOpeners[index]||null:null;
+    $('#backToCard').hidden=requestTrigger!==$('#transfer');
     request.showModal();
     request.scrollTop=0;
     $('#requestTitle').focus({preventScroll:true});
@@ -658,6 +686,12 @@ function check() {
 }
 request.onclose = () => {
   if(request.open)return;
+  $('#backToCard').hidden=true;
+  if(location.hash==='#anfrage'&&Number.isInteger(history.state?.gastfibelRequest)){
+    closingRequest=true;
+    history.back();
+    return;
+  }
   if(fromSample){
     fromSample=false;
     $('#backToGuide').hidden=true;
@@ -672,10 +706,7 @@ request.onclose = () => {
   }
   if (location.hash === '#anfrage') history.replaceState(null,'',location.pathname+location.search);
   if(demo.open)$('#guideChoice').onchange();
-  if(requestTrigger){
-    requestTrigger.focus({preventScroll:true});
-    requestTrigger=null;
-  }
+  focusRequestOrigin();
 };
 window.onhashchange = check;
 // The card is drawn locally, without fetching or uploading guest information.
@@ -995,8 +1026,6 @@ $('#transfer').onclick=()=>{
  const code=cardLanguageCode();
  if(!picked&&!keepName&&!keepNotes)second.value=code==='de'?'none':code;
  if(original[0]!==house.value||original[1]!==notes.value||original[2]!==second.value)invalidate();
- requestTrigger=$('#transfer');
- if(!request.open)request.showModal();
  const messages=[];
  if(clearOldName)messages.push(local('Der frühere Kartenname wurde entfernt. Bitte gib den Unterkunftsnamen ein.','The previous card name was cleared. Please enter the property name.','Numele anterior de pe card a fost eliminat. Introdu numele proprietății.'));
  if(keepName&&name&&name!==house.value.trim())messages.push(local('Dein eigener Unterkunftsname bleibt erhalten.','Your own property name was kept.','Am păstrat numele introdus de tine.'));
@@ -1004,8 +1033,7 @@ $('#transfer').onclick=()=>{
  if(!keepNotes)messages.push(local('Anreise und Abreise aus der Karte übernommen.','Check-in and check-out times copied from the card.','Am preluat orele de sosire și de plecare de pe card.'));
  messages.push(local('Bitte prüfe die Sprachen der Mappe.','Check the guide languages.','Verifică limbile ghidului.'));
  feedback.textContent=messages.join(' ');
- request.scrollTop=0;
- $('#requestTitle').focus({preventScroll:true});
+ openLocalRequest($('#transfer'));
 };
 function restoreAddress(initial=false){
  const query=new URLSearchParams(location.search);
@@ -1014,6 +1042,14 @@ function restoreAddress(initial=false){
  const enquiry=location.hash==='#anfrage';
  const returning=sample&&!enquiry&&(returningToSample||fromSample);
  returningToSample=false;
+ if(closingRequest){
+  closingRequest=false;
+  if(!sample&&!enquiry){
+   syncAddress();
+   focusRequestOrigin();
+   return;
+  }
+ }
  const closedHere=closingGuide&&!sample&&!enquiry;
  closingGuide=false;
  if(closedHere){
