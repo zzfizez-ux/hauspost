@@ -51,7 +51,13 @@ dialog button,.btn{text-align:center}
 #feedback{font-size:15px;margin-bottom:12px}
 :focus-visible{outline:3px solid #943417;outline-offset:3px}
 @media screen{
-#demo.large article :is(h3,p){font-size:1.375rem;line-height:1.6}
+#demo.large article p{font-size:1.375rem;line-height:1.6;overflow-wrap:anywhere}
+#demo.large article h3{font-size:1.5rem;line-height:1.35;overflow-wrap:anywhere}
+#demo.large .topics :is(summary,.jumpTopic),#demo.large :is(#largeText,#sampleEnquiry,#guidePdf,.guideLabel){
+ font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere;white-space:normal
+}
+#demo.large .topics{padding-inline:clamp(6px,3vw,14px)}
+#demo.large article h2{font-size:clamp(1.875rem,8vw,2.625rem);overflow-wrap:anywhere}
 nav,nav div,.row,footer{flex-wrap:wrap;height:auto}
 nav{min-height:76px;padding:12px 0}
 main>*,.times>*,.choices>*,.row>*,nav>*{min-width:0;max-width:100%}
@@ -683,9 +689,13 @@ $('#copyGuide').onclick=async()=>{
 const guideOpeners=Array.from(document.querySelectorAll('.openGuide,.readGuide'));
 let closingGuide=false;
 function focusGuideOrigin(){
- const target=sampleTrigger||guideOpeners[0];
+ // Shared links have no opener. Return to the matching guide and language.
+ const target=sampleTrigger||guideOpeners.find(button=>
+  button.dataset.guide===selectedGuide()&&button.lang===language
+ )||guideOpeners[0];
  sampleTrigger=null;
- target.focus();
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 }
 demo.onclose=()=>{
  if(demo.open)return;
@@ -693,12 +703,17 @@ demo.onclose=()=>{
  resetGuideLink();
  if(request.open)return;
  // Only go back for an entry we created when opening a guide on this page.
- if(Number.isInteger(history.state?.gastfibelOpener)&&new URLSearchParams(location.search).has('guide')){
+ if(Number.isInteger(history.state?.gastfibelOpener)&&history.state.guidePage===performance.timeOrigin&&new URLSearchParams(location.search).has('guide')){
   closingGuide=true;
   history.back();
   return;
  }
+ // Reloaded entries can have a different document behind them. Stay here.
  syncAddress();
+ if(Number.isInteger(history.state?.gastfibelOpener)){
+  const {gastfibelOpener,guidePage,...rest}=history.state;
+  try{history.replaceState(rest,'',location.href)}catch{}
+ }
  focusGuideOrigin();
 };
 function setLanguage(code,writeAddress=true) {
@@ -738,7 +753,7 @@ function showExample(trigger){
    url.searchParams.set('guide',selectedGuide());
    if(language==='de')url.searchParams.delete('lang');
    else url.searchParams.set('lang',language);
-   try{history.pushState({gastfibelOpener:index},'',url.href)}catch{}
+   try{history.pushState({gastfibelOpener:index,guidePage:performance.timeOrigin},'',url.href)}catch{}
   }
  }
  renderGuideChoice();
