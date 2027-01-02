@@ -320,6 +320,10 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
  .workFile [hidden]{display:none!important}
  .workFile button{display:block;width:100%;margin:8px 0;min-height:44px;padding:12px;white-space:normal}
  .workFile .openWork,.workFile .cancelWork{background:white;color:#123e35;border:1px solid #678479}
+ .workActions{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+ .workFile .workActions button{flex:1 1 9rem;min-width:0;margin:0;padding:10px;background:white;color:#123e35;border:1px solid #678479;overflow-wrap:anywhere}
+ .workFile .pickCount{padding:9px 5px;font-weight:bold}
+ .workFile .pickCount:focus,.workFile .workActions button:focus-visible{outline:3px solid #943417;outline-offset:2px}
  .workFile .summaryWork{background:white;border-radius:8px;overflow-wrap:anywhere}
  .workFile .summaryWork label,#karte .summaryWork label{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:8px;min-height:44px;padding:12px 8px;cursor:pointer;border-bottom:1px solid #bec7b9;font-size:16px;line-height:1.45}
  .workFile .summaryWork input[type=checkbox]{width:20px;height:20px;margin:2px 0;min-height:0;accent-color:#123e35}
@@ -461,7 +465,12 @@ html:not(.interactive) #useWriting{display:none}
 <button type="button" class="readWork" data-de="Eingefügten Text prüfen" data-en="Check pasted text" data-ro="Verifică textul lipit">Eingefügten Text prüfen</button></details>
 <div class="workStatus" role="status"></div>
 <button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
-<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
+<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="workActions">
+<button type="button" class="pickAll" data-de="Alle auswählen" data-en="Select all" data-ro="Selectează tot">Alle auswählen</button>
+<button type="button" class="pickNone" data-de="Alle abwählen" data-en="Deselect all" data-ro="Deselectează tot">Alle abwählen</button>
+<button type="button" class="pickDefault" data-de="Vorauswahl wiederherstellen" data-en="Restore default selection" data-ro="Restabilește selecția inițială">Vorauswahl wiederherstellen</button>
+</div><div class="pickCount" role="status" tabindex="-1"></div>
+<div class="summaryWork" dir="auto"></div>
 <button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
 <button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <label><span data-de="Name der Unterkunft" data-en="Property name" data-ro="Numele proprietății">Name der Unterkunft</span><input spellcheck="false" id="cardName" maxlength="40" autocomplete="off"></label>
@@ -607,7 +616,12 @@ html:not(.interactive) #useWriting{display:none}
 <div class="workStatus" role="status"></div>
 <button hidden class="continueWork" type="button" data-de="Entwurf aus den Angaben erstellen" data-en="Create draft from these details" data-ro="Generează cererea din aceste date">Entwurf aus den Angaben erstellen</button>
 <button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
-<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
+<div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="workActions">
+<button type="button" class="pickAll" data-de="Alle auswählen" data-en="Select all" data-ro="Selectează tot">Alle auswählen</button>
+<button type="button" class="pickNone" data-de="Alle abwählen" data-en="Deselect all" data-ro="Deselectează tot">Alle abwählen</button>
+<button type="button" class="pickDefault" data-de="Vorauswahl wiederherstellen" data-en="Restore default selection" data-ro="Restabilește selecția inițială">Vorauswahl wiederherstellen</button>
+</div><div class="pickCount" role="status" tabindex="-1"></div>
+<div class="summaryWork" dir="auto"></div>
 <button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
 <button type="button" class="cancelWork" data-de="Abbrechen" data-en="Cancel" data-ro="Anulează">Abbrechen</button></div></details>
 <details class="dataInfo"><summary data-de="Was passiert mit meinen Angaben?" data-en="What happens to my entries?" data-ro="Ce se întâmplă cu datele introduse?">Was passiert mit meinen Angaben?</summary><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></details>
@@ -1992,6 +2006,20 @@ function workFile(kind,ids){
  }
  let pending=null,version=0,previous=null;
  const undo=get('.undoWork'),apply=get('.applyWork');
+ const count=get('.pickCount');
+ function updateCount(){
+  if(!pending)return;
+  const total=pending.choices.length,n=pending.choices.filter(item=>item.box.checked).length;
+  apply.disabled=!n;
+  count.textContent=local(n+' von '+total+' Änderungen ausgewählt',n+' of '+total+' changes selected',n+' din '+total+' modificări selectate');
+ }
+ for(const [selector,mode] of [['.pickAll',true],['.pickNone',false],['.pickDefault',null]]){
+  get(selector).onclick=()=>{
+   if(!pending)return;
+   for(const item of pending.choices)item.box.checked=mode??item.initial;
+   updateCount();
+  };
+ }
  const equal=(a,b)=>a.every((v,i)=>v===b[i]);
  function forgetUndo(){
   previous=null;
@@ -2009,7 +2037,9 @@ function workFile(kind,ids){
  function clear(preserveText=false){
   if(preserveText!==true){textBox.value='';displayed=false}
   version++;
-  forgetUndo();
+  if(previous&&!equal(previous.values,snapshot().fields))forgetUndo();
+  undo.hidden=!previous;
+  count.textContent='';
   pending=null;
   file.value='';
   summary.textContent='';
@@ -2024,7 +2054,7 @@ function workFile(kind,ids){
   return obj?.format==='Gastfibel-1'&&obj.kind===kind&&Array.isArray(obj.fields)&&obj.fields.length===fields.length&&fields.every((el,i)=>{
    const value=obj.fields[i];
    if(el.type==='checkbox')return typeof value==='boolean';
-   if(typeof value!=='string'||/[\x00-\x08\x0b-\x1f\x7f]/.test(value))return false;
+   if(typeof value!=='string'||/[\uD800-\uDFFF]/u.test(value)||/[\x00-\x08\x0b-\x1f\x7f]/.test(value))return false;
    if(el.tagName==='SELECT')return Array.from(el.options).some(option=>option.value===value);
    if(el.type==='time')return value===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
    return value.length<=el.maxLength&&(el.tagName==='TEXTAREA'||!value.includes('\n'));
@@ -2059,9 +2089,23 @@ function workFile(kind,ids){
   clear(preserveText);
   const token=version;
   try{
-   if(selected.size>16384)throw Error();
-   const data=JSON.parse(await selected.text());
+   if(selected.size>16384){
+    status.textContent=local('Die Arbeitsdatei darf höchstens 16 KiB groß sein.','The work file must be 16 KiB or smaller.','Fișierul de lucru trebuie să aibă cel mult 16 KiB.');
+    return;
+   }
+   let data;
+   try{
+    const raw=selected.arrayBuffer?new TextDecoder('utf-8',{fatal:true}).decode(await selected.arrayBuffer()):await selected.text();
+    data=JSON.parse(raw.replace(/^\uFEFF/,''));
+   }catch{
+    if(token===version)status.textContent=local('JSON nicht lesbar. Bitte prüfe, ob der Text vollständig ist.','Cannot read JSON. Check that the text is complete.','Nu se poate citi textul JSON. Verifică dacă este complet.');
+    return;
+   }
    if(token!==version)return;
+   if(data?.format==='Gastfibel-1'&&data.kind===(card?'draft':'card')){
+    status.textContent=card?local('Das ist eine Anfrage. Öffne sie im Anfrageformular.','This is an enquiry. Open it in the enquiry form.','Aceasta este o cerere. Deschide-o în formularul de cerere.'):local('Das ist eine Karte. Öffne sie im Karteneditor.','This is a card. Open it in the card editor.','Acesta este un card. Deschide-l în editorul de carduri.');
+    return;
+   }
    const times=prepare(data);
    if(!valid(data))throw Error();
    const before=snapshot().fields;
@@ -2095,20 +2139,20 @@ function workFile(kind,ids){
     group.append(title,current,next);
     label.append(box,group);
     summary.append(label);
-    choices.push({box,i,value});
-    box.onchange=()=>{apply.disabled=!choices.some(item=>item.box.checked)};
+    choices.push({box,i,value,initial:box.checked});
+    box.onchange=updateCount;
    });
    if(!choices.length){
     if(resume)resume.hidden=false;
     status.textContent=local('Die Angaben stimmen bereits überein.','All entries already match.','Toate datele coincid deja.');
     return;
    }
+   undo.hidden=true;
    pending={before,choices,times};
-   choices[0].box.onchange();
-   summary.tabIndex=-1;
    preview.hidden=false;
+   updateCount();
    status.textContent=local('Datei geprüft. Noch nichts übernommen.','File checked. No changes yet.','Fișier verificat. Nu s-a modificat nimic.');
-   summary.focus();
+   get('.pickAll').focus();
   }catch{
    if(token===version)status.textContent=local('Diese Datei passt nicht zu diesem Bereich. Alle Angaben bleiben erhalten.','This file does not match this section. Your entries are unchanged.','Fișierul nu corespunde acestei secțiuni. Datele tale rămân neschimbate.');
   }
@@ -2164,6 +2208,7 @@ function workFile(kind,ids){
   if(!previous)return;
   if(!equal(previous.values,snapshot().fields))return stale();
   const state=previous;
+  forgetUndo();
   clear();
   if(!card)({picked,importedName,importedNotes,importedTimes,restoredTimes}=state);
   write(state.before);
@@ -2175,8 +2220,9 @@ function workFile(kind,ids){
   get('.openWork').focus();
  };
  panel.addEventListener('toggle',()=>{if(!panel.open)clear()});
- panel.addEventListener('resetWork',clear);
- if(!card)request.addEventListener('close',clear);
+ function endSession(){forgetUndo();clear()}
+ panel.addEventListener('resetWork',endSession);
+ if(!card)request.addEventListener('close',endSession);
 }
 workFile('card',['cardName','arrival','departure','cardNote','note-de','note-en','note-ro','cardLanguage','palette']);
 workFile('draft',['house','second','reference','notes',...topicInputs.map(el=>el.id)]);
