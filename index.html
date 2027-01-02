@@ -367,6 +367,20 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 @media print{.printHelp{display:none!important}}
 #readSeparate{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;line-height:1.45}
 @media print{#readSeparate{display:none!important}}
+#writing{margin:2.4rem 0 0;background:#faf7ed;color:#123e35;border-radius:20px;padding:clamp(16px,3vw,34px);overflow-wrap:anywhere}
+#writing h3{font:normal clamp(1.7rem,4vw,2.4rem)/1.2 Georgia;margin:0}
+#writing p{font:1.04rem/1.55 Arial;max-width:60ch;margin:.4rem 0 1rem;color:#123e35}
+#writing details{border:0;border-top:1px solid #a2b9ae;padding:0}
+#writing summary{font:bold 1.13rem/1.4 Arial;padding:14px 0;min-height:44px}
+#writing .columns{display:grid;grid-template-columns:2fr 3fr;gap:6%}
+#writing .columns>div{min-width:0}
+#writing b,#writing strong{font:bold 1rem/1.4 Arial;color:#893718}
+#writing strong{display:none}
+#writing>.columns{padding:10px 0}
+#writing button{margin-top:12px;max-width:100%;white-space:normal;line-height:1.4;min-height:44px;background:#123e35;color:white}
+html:not(.interactive) #useWriting{display:none}
+@media(max-width:700px){#writing .columns{display:block}#writing>.columns{display:none}#writing strong{display:block}}
+@media print{#writing{display:none!important}}
 </style>
 </head>
 <body>
@@ -486,7 +500,7 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 <small data-de="03 / Prüfen" data-en="03 / Review" data-ro="03 / Verificare">03 / Prüfen</small><h3 data-de="Dein fertiges PDF" data-en="Your finished PDF" data-ro="Ghidul tău în format PDF">Dein fertiges PDF</h3>
 <p data-de="Du prüfst alle Angaben. Eine Korrekturrunde und das fertige PDF sind im Pilotpreis von 49 € enthalten." data-en="You check the details. The €49 introductory price includes one round of revisions and the final PDF." data-ro="Tu verifici informațiile. Prețul de lansare de 49 € include o rundă de modificări și fișierul PDF final.">Du prüfst alle Angaben. Eine Korrekturrunde und das fertige PDF sind im Pilotpreis von 49 € enthalten.</p>
 </div>
-</div></section></div>
+</div><div id="writing"><h3><span data-de="So lesen es deine Gäste" data-en="What your guests will read" data-ro="Ce vor citi oaspeții">So lesen es deine Gäste</span></h3><p data-de="Fiktives Beispiel · Ferienwohnung im Birkenhof" data-en="Fictional example · Birkenhof apartment" data-ro="Exemplu fictiv · Apartamentul Birkenhof">Fiktives Beispiel · Ferienwohnung im Birkenhof</p><div class="columns"><b data-de="Deine Notizen" data-en="Your notes" data-ro="Notițele tale">Deine Notizen</b><b data-de="Text für die Gästemappe" data-en="Guest guide text" data-ro="Textul din ghid">Text für die Gästemappe</b></div><details open><summary data-de="Parken im Hof" data-en="Parking in the courtyard" data-ro="Parcarea în curte">Parken im Hof</summary><div class="columns"><div><strong data-de="Deine Notizen" data-en="Your notes" data-ro="Notițele tale">Deine Notizen</strong><p data-de="Platz 4 links im Hof. Tor ab 20 Uhr zu. Erst Schlüssel holen, passt auch fürs Tor." data-en="Space 4 on left in courtyard. Gate closes at 8 pm. Pick up key first, also opens gate." data-ro="Locul 4 în stânga curții. Poarta se închide la 20:00. Întâi cheia, deschide și poarta.">Platz 4 links im Hof. Tor ab 20 Uhr zu. Erst Schlüssel holen, passt auch fürs Tor.</p></div><div><strong data-de="Text für die Gästemappe" data-en="Guest guide text" data-ro="Textul din ghid">Text für die Gästemappe</strong><p data-de="Euer Stellplatz 4 liegt links im Hof. Ab 20 Uhr ist das Hoftor geschlossen. Holt dann zuerst den Schlüssel am Fußgängereingang. Damit öffnet ihr auch das Hoftor." data-en="Your parking space is number 4 on the left in the courtyard. The gate closes at 8 pm. If you arrive later, pick up the key at the pedestrian entrance first. It also opens the gate." data-ro="Locul vostru de parcare este numărul 4, în stânga curții. Poarta se închide la ora 20:00. Dacă sosiți după această oră, luați mai întâi cheia de la intrarea pietonală. Cu ea puteți deschide și poarta.">Euer Stellplatz 4 liegt links im Hof. Ab 20 Uhr ist das Hoftor geschlossen. Holt dann zuerst den Schlüssel am Fußgängereingang. Damit öffnet ihr auch das Hoftor.</p></div></div></details><details><summary data-de="Anreise ab 16 Uhr" data-en="Check-in from 4 pm" data-ro="Sosire de la ora 16:00">Anreise ab 16 Uhr</summary><div class="columns"><div><strong data-de="Deine Notizen" data-en="Your notes" data-ro="Notițele tale">Deine Notizen</strong><p data-de="Schlüsseltresor rechts am Fußgängereingang. Code vorab separat. 1. Stock rechts." data-en="Key safe on right at pedestrian entrance. Separate message with code before arrival. One floor up, right." data-ro="Cutie cu cheia la dreapta intrării pietonale. Cod separat înainte de sosire. Etajul 1, dreapta.">Schlüsseltresor rechts am Fußgängereingang. Code vorab separat. 1. Stock rechts.</p></div><div><strong data-de="Text für die Gästemappe" data-en="Guest guide text" data-ro="Textul din ghid">Text für die Gästemappe</strong><p data-de="Rechts am Fußgängereingang findet ihr den Schlüsseltresor. Den Code bekommt ihr vor der Anreise in einer separaten Nachricht. Die Wohnung liegt im ersten Stock rechts." data-en="The key safe is to the right of the pedestrian entrance. We’ll send the code separately before you arrive. Go up one flight of stairs. The apartment is on the right." data-ro="Cutia cu cheia se află în dreapta intrării pietonale. Veți primi codul într-un mesaj separat înainte de sosire. Apartamentul este la primul etaj, pe dreapta.">Rechts am Fußgängereingang findet ihr den Schlüsseltresor. Den Code bekommt ihr vor der Anreise in einer separaten Nachricht. Die Wohnung liegt im ersten Stock rechts.</p></div></div></details><details><summary data-de="Abreise bis 10 Uhr" data-en="Check-out by 10 am" data-ro="Plecare până la ora 10:00">Abreise bis 10 Uhr</summary><div class="columns"><div><strong data-de="Deine Notizen" data-en="Your notes" data-ro="Notițele tale">Deine Notizen</strong><p data-de="Fenster und Tür zu. Erst Auto raus. Schlüssel in Tresor, schließen, Zahlen verstellen." data-en="Close windows and door. Car out first. Key back in safe, close it and scramble numbers." data-ro="Închideți ferestrele și ușa. Întâi mașina afară. Cheia în cutie, închideți și rotiți cifrele.">Fenster und Tür zu. Erst Auto raus. Schlüssel in Tresor, schließen, Zahlen verstellen.</p></div><div><strong data-de="Text für die Gästemappe" data-en="Guest guide text" data-ro="Textul din ghid">Text für die Gästemappe</strong><p data-de="Schließt bitte die Fenster und zieht die Wohnungstür zu. Fahrt zuerst das Auto aus dem Hof. Legt erst danach den Schlüssel in den Tresor zurück und verstellt die Zahlen." data-en="Please close the windows and pull the apartment door shut. Drive out of the courtyard before returning the key to the safe. Close the safe and scramble the numbers." data-ro="Închideți ferestrele și ușa apartamentului. Scoateți mașina din curte înainte de a pune cheia înapoi în cutie. Închideți cutia și rotiți cifrele.">Schließt bitte die Fenster und zieht die Wohnungstür zu. Fahrt zuerst das Auto aus dem Hof. Legt erst danach den Schlüssel in den Tresor zurück und verstellt die Zahlen.</p></div></div></details><button type="button" id="useWriting" aria-haspopup="dialog" aria-controls="request" data-de="Anreise, Parken und Abreise zur Anfrage hinzufügen" data-en="Add check-in, parking and check-out to my enquiry" data-ro="Adaugă sosirea, parcarea și plecarea la cerere">Anreise, Parken und Abreise zur Anfrage hinzufügen</button></div></section></div>
 <section id="pdf" tabindex="-1" aria-labelledby="sampleDownloads">
 <h2 id="sampleDownloads" data-de="Gästemappen als PDF" data-en="PDF guest guides" data-ro="Ghiduri pentru oaspeți în format PDF">Gästemappen als PDF</h2>
 <p data-de="Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „Lesen“ öffnet das Muster in der gewählten Sprache. „PDF öffnen“ zeigt das Muster in einem neuen Tab, sofern dein Browser PDFs anzeigt." data-en="Two fictional properties, one A4 page per language. “Read” opens the sample in your chosen language. “Open PDF” opens the sample in a new tab if your browser supports PDF viewing." data-ro="Două proprietăți fictive, câte o pagină A4 în fiecare limbă. „Citește” deschide exemplul în limba aleasă. „Deschide PDF” afișează exemplul într-o filă nouă dacă browserul permite vizualizarea fișierelor PDF.">Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „PDF öffnen“ öffnet einen neuen Tab.</p>
@@ -1273,7 +1287,7 @@ for(const button of document.querySelectorAll('.readGuide')){
 const shortcuts=$('#shortcuts'),menuToggle=shortcuts.querySelector('summary');
 const menuRequest=$('#destinations a[href="#anfrage"]');
 // Keep the previous opener indexes for existing browser history entries.
-const requestOpeners=[$('#transfer'),...Array.from(document.querySelectorAll('a[href="#anfrage"]')).filter(link=>link!==menuRequest),menuRequest];
+const requestOpeners=[$('#transfer'),...Array.from(document.querySelectorAll('a[href="#anfrage"]')).filter(link=>link!==menuRequest),menuRequest,$('#useWriting')];
 shortcuts.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&shortcuts.open){
   e.preventDefault();
@@ -1333,6 +1347,16 @@ for(const link of requestOpeners.slice(1)){
   e.preventDefault();
   showFeedback();
   if(link===menuRequest)shortcuts.open=false;
+  if(link.id==='useWriting'){
+   for(const i of [0,1,7]){
+    const field=$('#formPick'+i);
+    if(!field.checked){
+     field.checked=true;
+     field.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+   }
+   showFeedback(['Anreise, Parken und Abreise sind ausgewählt. Deine bisherigen Angaben bleiben erhalten. Die Beispieltexte werden nicht übernommen.','Check-in, parking and check-out are selected. Your entries are unchanged. No sample text was copied.','Sosirea, parcarea și plecarea sunt selectate. Datele tale rămân neschimbate. Textele demonstrative nu au fost copiate.']);
+  }
   openLocalRequest(link);
  });
 }
