@@ -139,7 +139,7 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 .pdfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .pdfGrid>div{background:#e8eee3;border-radius:14px;padding:20px;min-width:0}
 .pdfGrid h3{margin:0 0 10px}
-html:not(.interactive) .readGuide{display:none}
+.sampleRow a.readGuide{padding:9px 14px;text-decoration:none}
 .sampleRow{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;border-top:1px solid #b2c5b7;padding:12px 0}
 .sampleRow h4{flex:1 0 100%;font-size:1.04rem;line-height:1.35;margin:0}
 .sampleRow .readGuide,.sampleRow a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:bold 1rem/1.3 Arial;padding:9px 14px;max-width:100%}
@@ -377,10 +377,10 @@ html:not(.interactive) .readGuide{display:none}
 <summary aria-controls="destinations" data-de="Menü" data-en="Menu" data-ro="Meniu">Menü</summary>
 <ul id="destinations"><li><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a></li><li><a href="#karte" data-de="Willkommenskarte" data-en="Welcome card" data-ro="Card de bun venit">Willkommenskarte</a></li><li><a href="#ablauf" data-de="So geht’s" data-en="How it works" data-ro="Cum funcționează">So geht’s</a></li><li><a href="#fragen" data-de="Häufige Fragen" data-en="Frequently asked questions" data-ro="Întrebări frecvente">Häufige Fragen</a></li><li><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a></li><li><a href="#anfrage" data-de="Anfrage vorbereiten" data-en="Draft an enquiry" data-ro="Pregătește cererea">Anfrage vorbereiten</a></li></ul></details></nav>
 <div class="basicIntro">
-<p>Die PDF-Muster kannst du direkt öffnen. Karteneditor und Anfrageentwurf benötigen JavaScript.</p>
-<p lang="en">Download the sample PDFs below. The card editor and enquiry draft require JavaScript.</p>
-<p lang="ro">Descarcă exemplele PDF de mai jos. Editorul de carduri și cererea necesită JavaScript.</p>
-<a class="btn" href="#pdf">PDF · Deutsch / English / Română ↓</a>
+<p>Wähle eine Sprache zum Lesen oder Herunterladen der Muster. Karteneditor und Anfrageentwurf benötigen JavaScript.</p>
+<p lang="en">Choose a language to read or download the samples. The card editor and enquiry draft require JavaScript.</p>
+<p lang="ro">Alege limba pentru a citi sau a descărca exemplele. Editorul de carduri și cererea necesită JavaScript.</p>
+<div class="quick"><a href="#pdf-de" lang="de">Deutsch ↓</a><a href="#pdf-en" lang="en">English ↓</a><a href="#pdf-ro" lang="ro">Română ↓</a></div>
 </div>
 <main><div>
 <small data-de="Für Ferienwohnungen" data-en="For holiday rentals" data-ro="Pentru locuințe de vacanță">Für Ferienwohnungen</small><h1>
@@ -487,27 +487,27 @@ html:not(.interactive) .readGuide{display:none}
 </div></section></div>
 <section id="pdf" tabindex="-1" aria-labelledby="sampleDownloads">
 <h2 id="sampleDownloads" data-de="Gästemappen als PDF" data-en="PDF guest guides" data-ro="Ghiduri pentru oaspeți în format PDF">Gästemappen als PDF</h2>
-<p data-de="Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „Lesen“ wechselt die Sprache der Website. „PDF öffnen“ zeigt das Muster in einem neuen Tab, sofern dein Browser PDFs anzeigt." data-en="Two fictional properties, one A4 page per language. “Read” changes the site language. “Open PDF” opens the sample in a new tab if your browser supports PDF viewing." data-ro="Două proprietăți fictive, câte o pagină A4 în fiecare limbă. „Citește” schimbă limba site-ului. „Deschide PDF” afișează exemplul într-o filă nouă dacă browserul permite vizualizarea fișierelor PDF.">Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „PDF öffnen“ öffnet einen neuen Tab.</p>
+<p data-de="Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „Lesen“ öffnet das Muster in der gewählten Sprache. „PDF öffnen“ zeigt das Muster in einem neuen Tab, sofern dein Browser PDFs anzeigt." data-en="Two fictional properties, one A4 page per language. “Read” opens the sample in your chosen language. “Open PDF” opens the sample in a new tab if your browser supports PDF viewing." data-ro="Două proprietăți fictive, câte o pagină A4 în fiecare limbă. „Citește” deschide exemplul în limba aleasă. „Deschide PDF” afișează exemplul într-o filă nouă dacă browserul permite vizualizarea fișierelor PDF.">Zwei fiktive Unterkünfte, je eine A4-Seite pro Sprache. „PDF öffnen“ öffnet einen neuen Tab.</p>
 <div class="pdfGrid">
-<div lang="de"><h3>Deutsch</h3><div class="sampleRow"><h4>Haus am See</h4>
-<button type="button" class="readGuide" data-guide="lake" lang="de" aria-label="Lesen · Haus am See" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
+<div lang="de" id="pdf-de" tabindex="-1"><h3>Deutsch</h3><div class="sampleRow"><h4>Haus am See</h4>
+<a class="readGuide" href="guide-lake-de.html" data-guide="lake" lang="de" aria-label="Lesen · Haus am See">Lesen</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF öffnen · Haus am See · neuer Tab">PDF öffnen</a>
 <a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF speichern · Haus am See · 127 kB">PDF speichern · 127 kB</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
-<button type="button" class="readGuide" data-guide="city" lang="de" aria-label="Lesen · Loft am Markt" aria-haspopup="dialog" aria-controls="demo">Lesen</button>
+<a class="readGuide" href="guide-city-de.html" data-guide="city" lang="de" aria-label="Lesen · Loft am Markt">Lesen</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF öffnen · Loft am Markt · neuer Tab">PDF öffnen</a>
 <a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF speichern · Loft am Markt · 129 kB">PDF speichern · 129 kB</a></div></div>
-<div lang="en"><h3>English</h3><div class="sampleRow"><h4>Lake House</h4>
-<button type="button" class="readGuide" data-guide="lake" lang="en" aria-label="Read · Lake House" aria-haspopup="dialog" aria-controls="demo">Read</button>
+<div lang="en" id="pdf-en" tabindex="-1"><h3>English</h3><div class="sampleRow"><h4>Lake House</h4>
+<a class="readGuide" href="guide-lake-en.html" data-guide="lake" lang="en" aria-label="Read · Lake House">Read</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Open PDF · Lake House · new tab">Open PDF</a>
 <a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Save PDF · Lake House · 126 kB">Save PDF · 126 kB</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
-<button type="button" class="readGuide" data-guide="city" lang="en" aria-label="Read · Market Square Loft" aria-haspopup="dialog" aria-controls="demo">Read</button>
+<a class="readGuide" href="guide-city-en.html" data-guide="city" lang="en" aria-label="Read · Market Square Loft">Read</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Open PDF · Market Square Loft · new tab">Open PDF</a>
 <a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Save PDF · Market Square Loft · 128 kB">Save PDF · 128 kB</a></div></div>
-<div lang="ro"><h3>Română</h3><div class="sampleRow"><h4>Casa de la lac</h4>
-<button type="button" class="readGuide" data-guide="lake" lang="ro" aria-label="Citește · Casa de la lac" aria-haspopup="dialog" aria-controls="demo">Citește</button>
+<div lang="ro" id="pdf-ro" tabindex="-1"><h3>Română</h3><div class="sampleRow"><h4>Casa de la lac</h4>
+<a class="readGuide" href="guide-lake-ro.html" data-guide="lake" lang="ro" aria-label="Citește · Casa de la lac">Citește</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Deschide PDF · Casa de la lac · filă nouă">Deschide PDF</a>
 <a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Salvează PDF · Casa de la lac · 128 kB">Salvează PDF · 128 kB</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
-<button type="button" class="readGuide" data-guide="city" lang="ro" aria-label="Citește · Loft în Piața Centrală" aria-haspopup="dialog" aria-controls="demo">Citește</button>
+<a class="readGuide" href="guide-city-ro.html" data-guide="city" lang="ro" aria-label="Citește · Loft în Piața Centrală">Citește</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Deschide PDF · Loft în Piața Centrală · filă nouă">Deschide PDF</a>
 <a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Salvează PDF · Loft în Piața Centrală · 130 kB">Salvează PDF · 130 kB</a></div></div>
 </div></section>
@@ -1102,9 +1102,7 @@ function syncAddress(restoringGuide=false){
  }
 }
 function sampleAddress(){
- const url=new URL('./',location.href);
- url.searchParams.set('lang',language);
- url.searchParams.set('guide',selectedGuide());
+ const url=new URL('guide-'+selectedGuide()+'-'+language+'.html',location.href);
  return url.href;
 }
 $('#copyGuide').onclick=async()=>{
@@ -1240,7 +1238,11 @@ function showExample(trigger){
 let requestTrigger=null;
 let sampleTrigger=null;
 for(const button of document.querySelectorAll('.readGuide')){
- button.onclick=()=>{
+ button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-controls','demo');
+ button.onclick=e=>{
+  if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.button!==0)return;
+  e.preventDefault();
   $('#guideChoice').value=button.dataset.guide;
   setLanguage(button.lang,false);
   showExample(button);
