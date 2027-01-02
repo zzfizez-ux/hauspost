@@ -358,6 +358,13 @@ html:not(.interactive) .readGuide{display:none}
 #request #outputLang{display:block;width:100%;margin:6px 0;min-height:44px;font:inherit;font-size:1rem;padding:8px;background:#fffdf5;color:#123e35;border:1px solid #58776d;border-radius:10px}
 #request #outputHelp,.pasteNotice{margin:0;font:1rem/1.45 Arial,sans-serif;overflow-wrap:anywhere}
 .pasteNotice:not(:empty){padding:10px 0;color:#912d11}
+#request .workText,#karte .workText{display:block;width:100%;min-width:0;max-width:100%;padding:10px;font:16px/1.35 monospace;overflow-wrap:anywhere;white-space:pre-wrap;resize:vertical}
+.workFile .manualWork{margin:8px 0;border-block:1px solid #76968a}
+.workFile .manualWork label{display:block;font-weight:bold}
+.workFile .manualWork .showWork{background:white;color:#123e35;border:1px solid #678479}
+.printHelp{font-size:1rem;margin:10px 0;overflow-wrap:anywhere}
+.printHelp a{display:inline-block;min-height:44px;padding-block:10px;text-decoration:underline}
+@media print{.printHelp{display:none!important}}
 </style>
 </head>
 <body>
@@ -418,6 +425,11 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" class="saveWork" data-de="Arbeitsdatei speichern ↓" data-en="Save work file ↓" data-ro="Salvează fișierul de lucru ↓">Arbeitsdatei speichern ↓</button>
 <button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
 <input type="file" accept=".json,application/json" hidden tabindex="-1">
+<details class="manualWork"><summary data-de="Ohne Datei sichern oder öffnen" data-en="Save or resume without a file" data-ro="Salvează sau reia fără fișier">Ohne Datei sichern oder öffnen</summary>
+<p data-de="Kopiere den angezeigten JSON-Text in eine private Notiz. Er enthält deine Eingaben im Klartext. Füge ihn später hier ein und prüfe die Änderungen." data-en="Copy the JSON text into a private note. It contains your entries in plain text. Paste it here later to review the changes." data-ro="Copiază textul JSON într-o notiță privată. Datele sunt în clar. Lipește textul aici mai târziu pentru a verifica modificările.">Kopiere den angezeigten JSON-Text in eine private Notiz. Er enthält deine Eingaben im Klartext. Füge ihn später hier ein und prüfe die Änderungen.</p>
+<button type="button" class="showWork" data-de="Aktuelle Angaben als Text markieren" data-en="Select current entries as text" data-ro="Selectează datele curente ca text">Aktuelle Angaben als Text markieren</button>
+<label><span data-de="JSON-Text zum Kopieren oder Einfügen" data-en="JSON text to copy or paste" data-ro="Text JSON de copiat sau lipit">JSON-Text zum Kopieren oder Einfügen</span><textarea class="workText" rows="4" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></label>
+<button type="button" class="readWork" data-de="Eingefügten Text prüfen" data-en="Check pasted text" data-ro="Verifică textul lipit">Eingefügten Text prüfen</button></details>
 <div class="workStatus" role="status"></div>
 <button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
 <div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
@@ -536,7 +548,8 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" id="endGuide" data-de="Mappe schließen" data-en="Close guide" data-ro="Închide ghidul">Mappe schließen</button>
 </div>
 <fieldset class="pick" id="guidePick" aria-describedby="guideHelp"><legend data-de="Themen für deine Anfrage" data-en="Topics for your enquiry" data-ro="Subiecte pentru cererea ta">Themen für deine Anfrage</legend><div id="guideHelp" data-de="Wähle passende Themen aus. Die Angaben aus dem Beispiel werden nicht kopiert." data-en="Choose the topics you need. Details from the example will not be copied." data-ro="Alege subiectele dorite. Detaliile din exemplu nu se copiază.">Wähle passende Themen aus. Die Angaben aus dem Beispiel werden nicht kopiert.</div><div class="pickGrid"><label><input id="guidePick0" type="checkbox" autocomplete="off" data-pick="0"><span data-de="Anreise und Schlüssel" data-en="Arrival and keys" data-ro="Sosire și chei">Anreise und Schlüssel</span></label><label><input id="guidePick1" type="checkbox" autocomplete="off" data-pick="1"><span data-de="Parken" data-en="Parking" data-ro="Parcare">Parken</span></label><label><input id="guidePick2" type="checkbox" autocomplete="off" data-pick="2"><span data-de="WLAN und Arbeiten" data-en="Wi-Fi and workspace" data-ro="Wi-Fi și spațiu de lucru">WLAN und Arbeiten</span></label><label><input id="guidePick3" type="checkbox" autocomplete="off" data-pick="3"><span data-de="Heizung und Geräte" data-en="Heating and appliances" data-ro="Încălzire și aparate">Heizung und Geräte</span></label><label><input id="guidePick4" type="checkbox" autocomplete="off" data-pick="4"><span data-de="Ausflüge und Umgebung" data-en="Local sights and walks" data-ro="Excursii și împrejurimi">Ausflüge und Umgebung</span></label><label><input id="guidePick5" type="checkbox" autocomplete="off" data-pick="5"><span data-de="Einkaufen und Essen" data-en="Shops and dining" data-ro="Magazine și restaurante">Einkaufen und Essen</span></label><label><input id="guidePick6" type="checkbox" autocomplete="off" data-pick="6"><span data-de="Hausregeln" data-en="House rules" data-ro="Regulile casei">Hausregeln</span></label><label><input id="guidePick7" type="checkbox" autocomplete="off" data-pick="7"><span data-de="Abreise" data-en="Departure" data-ro="Plecare">Abreise</span></label></div><span class="pickCount" role="status"></span></fieldset>
-<button type="button" aria-haspopup="dialog" id="sampleEnquiry" data-de="Anfrage in diesem Stil vorbereiten" data-en="Draft an enquiry in this style" data-ro="Pregătește o cerere în acest stil">Anfrage in diesem Stil vorbereiten</button><button onclick="window.print()" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button></dialog>
+<button type="button" aria-haspopup="dialog" id="sampleEnquiry" data-de="Anfrage in diesem Stil vorbereiten" data-en="Draft an enquiry in this style" data-ro="Pregătește o cerere în acest stil">Anfrage in diesem Stil vorbereiten</button><button type="button" id="printGuide" data-de="Drucken / als PDF speichern" data-en="Print / Save as PDF" data-ro="Tipărește / Salvează ca PDF">Drucken / als PDF speichern</button>
+<div class="printHelp" id="guidePrintHelp" hidden><span data-de="Kein Druckdialog?" data-en="No print dialog?" data-ro="Nu se deschide fereastra de tipărire?">Kein Druckdialog?</span> <a target="_blank" rel="noopener" id="viewGuide" data-de="PDF in neuem Tab öffnen" data-en="Open PDF in a new tab" data-ro="Deschide PDF-ul într-o filă nouă">PDF in neuem Tab öffnen</a></div></dialog>
 <dialog id="request" aria-labelledby="requestTitle"><div class="row">
 <small id="pilotPrice" data-de="Pilotpreis · einmalig 49 €" data-en="One-off introductory price · €49" data-ro="Preț de lansare · 49 € o singură dată">Pilotpreis · einmalig 49 €</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
 </div>
@@ -552,6 +565,11 @@ html:not(.interactive) .readGuide{display:none}
 <button type="button" class="saveWork" data-de="Arbeitsdatei speichern ↓" data-en="Save work file ↓" data-ro="Salvează fișierul de lucru ↓">Arbeitsdatei speichern ↓</button>
 <button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
 <input type="file" accept=".json,application/json" hidden tabindex="-1">
+<details class="manualWork"><summary data-de="Ohne Datei sichern oder öffnen" data-en="Save or resume without a file" data-ro="Salvează sau reia fără fișier">Ohne Datei sichern oder öffnen</summary>
+<p data-de="Kopiere den angezeigten JSON-Text in eine private Notiz. Er enthält deine Eingaben im Klartext. Füge ihn später hier ein und prüfe die Änderungen." data-en="Copy the JSON text into a private note. It contains your entries in plain text. Paste it here later to review the changes." data-ro="Copiază textul JSON într-o notiță privată. Datele sunt în clar. Lipește textul aici mai târziu pentru a verifica modificările.">Kopiere den angezeigten JSON-Text in eine private Notiz. Er enthält deine Eingaben im Klartext. Füge ihn später hier ein und prüfe die Änderungen.</p>
+<button type="button" class="showWork" data-de="Aktuelle Angaben als Text markieren" data-en="Select current entries as text" data-ro="Selectează datele curente ca text">Aktuelle Angaben als Text markieren</button>
+<label><span data-de="JSON-Text zum Kopieren oder Einfügen" data-en="JSON text to copy or paste" data-ro="Text JSON de copiat sau lipit">JSON-Text zum Kopieren oder Einfügen</span><textarea class="workText" rows="4" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></label>
+<button type="button" class="readWork" data-de="Eingefügten Text prüfen" data-en="Check pasted text" data-ro="Verifică textul lipit">Eingefügten Text prüfen</button></details>
 <div class="workStatus" role="status"></div>
 <button hidden class="continueWork" type="button" data-de="Entwurf aus den Angaben erstellen" data-en="Create draft from these details" data-ro="Generează cererea din aceste date">Entwurf aus den Angaben erstellen</button>
 <button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
@@ -601,7 +619,8 @@ html:not(.interactive) .readGuide{display:none}
 <p data-de="Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert." data-en="The print dialog shows page breaks. The clipboard copy and TXT file stay unchanged." data-ro="Poți verifica paginarea în fereastra de tipărire. Textul copiat și fișierul TXT rămân neschimbate.">Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert.</p>
 <label id="compactChoice" hidden><input type="checkbox" id="compactPrint" aria-controls="reviewText"><span data-de="Leerzeilen in meinen Notizen nur beim Drucken entfernen" data-en="Remove blank lines from my notes for printing only" data-ro="Elimină rândurile goale din notițe doar la tipărire">Leerzeilen in meinen Notizen nur beim Drucken entfernen</span></label>
 <div id="reviewText" dir="auto"></div>
-</details><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button></div>
+</details><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button>
+<div class="printHelp" id="draftPrintHelp" hidden><span data-de="Kein Druckdialog? Kopiere den Entwurf in ein Dokument." data-en="No print dialog? Copy the draft into a document." data-ro="Nu apare fereastra de tipărire? Copiază cererea într-un document.">Kein Druckdialog? Kopiere den Entwurf in ein Dokument.</span><button type="button" id="manualDraft" data-de="Entwurf markieren" data-en="Select draft text" data-ro="Selectează textul cererii">Entwurf markieren</button></div></div>
 <button type="button" id="exitRequest" data-de="Vorschau schließen" data-en="Close preview" data-ro="Închide previzualizarea">Vorschau schließen</button></dialog>
 <div id="draftSheet" aria-hidden="true">
  <div class="sheetBrand">Gastfibel</div>
@@ -781,6 +800,7 @@ function refreshPrintText(){
 }
 let txtUrl;
 function resetTxt(){
+ $('#draftPrintHelp').hidden=true;
  if(!txtUrl)return;
  $('#txtHelp').hidden=true;
  $('#txtAgain').removeAttribute('href');
@@ -878,12 +898,24 @@ function prepareDraftPrint(){
  document.body.classList.toggle('printingDraft',request.open&&!result.hidden&&!!draft.value);
 }
 window.addEventListener('beforeprint',prepareDraftPrint);
-window.addEventListener('afterprint',()=>document.body.classList.remove('printingDraft'));
+function finishDraftPrint(){document.body.classList.remove('printingDraft')}
+for(const event of ['afterprint','pagehide','pointerdown','keydown','input','popstate'])window.addEventListener(event,finishDraftPrint,true);
+request.addEventListener('close',finishDraftPrint);
+$('#printGuide').onclick=()=>{
+ const link=$('#viewGuide');
+ link.href=$('#guidePdf').href;
+ link.hreflang=language;
+ $('#guidePrintHelp').hidden=false;
+ try{window.print()}catch{link.focus()}
+};
+$('#manualDraft').onclick=selectDraftText;
 $('#printDraft').onclick=()=>{
  if(!request.open||result.hidden||!draft.value)return;
+ $('#draftPrintHelp').hidden=false;
  if(typeof window.print==='function'){
   try{window.print();return}catch{}
  }
+ $('#manualDraft').focus();
  $('#draftStatus').textContent=local('Drucken nicht verfügbar. Speichere den Entwurf als TXT.','Printing unavailable. Save the draft as TXT.','Tipărirea nu este disponibilă. Salvează cererea în format TXT.');
 };
 copy.onclick=async()=>{
@@ -1048,6 +1080,7 @@ $('#offlineGuide').onclick=()=>{
  }
 };
 function resetGuideLink(){
+ $('#guidePrintHelp').hidden=true;
  resetReader();
  shareRevision++;
  $('#guideNotice').textContent='';
@@ -1689,6 +1722,7 @@ $('#printCard').onclick=()=>{
  for(const id of ['#arrival','#departure'])if(!$(id).reportValidity())return;
  const issue=renderCard();
  if(issue){issue.focus();return}
+ $('#cardStatus').textContent=local('Kein Druckdialog? Nutze die A4-PDF der Karte.','No print dialog? Use the A4 PDF of the card.','Nu apare fereastra de tipărire? Folosește PDF-ul A4 al cardului.');
  document.body.classList.add('printCard');
  try{window.print()}catch{
   $('#cardStatus').textContent=local('Drucken nicht verfügbar. Speichere die Karte als A4-PDF.','Printing unavailable. Save the card as an A4 PDF.','Tipărirea nu este disponibilă. Salvează cardul ca PDF A4.');
@@ -1812,6 +1846,26 @@ function workFile(kind,ids){
  // Keep the original positional file format readable by previous releases.
  if(!card)fields.push(outputLang);
  const resume=get('.continueWork');
+ const manual=get('.manualWork'),textBox=get('.workText');
+ let displayed=false;
+ function showText(){
+  clear();
+  textBox.value=JSON.stringify(fileData());
+  displayed=true;
+  textBox.focus();
+  textBox.select();
+ }
+ get('.showWork').onclick=showText;
+ get('.readWork').onclick=()=>{
+  const text=textBox.value;
+  review({size:new Blob([text]).size,text:()=>text},true);
+ };
+ textBox.oninput=()=>{displayed=false;clear(true)};
+ manual.addEventListener('toggle',()=>{
+  if(manual.open)return;
+  if(pending&&textBox.value)clear();
+  else{textBox.value='';displayed=false}
+ });
  if(resume)resume.onclick=()=>form.requestSubmit();
  function fileData(){
   const data=snapshot();
@@ -1848,14 +1902,15 @@ function workFile(kind,ids){
  }
  function changed(){
   const expected=pending?.before||previous?.values;
-  if(expected&&!equal(expected,snapshot().fields))clear();
+  if(!expected||!equal(expected,snapshot().fields))clear(!displayed);
  }
  for(const field of fields){
   field.addEventListener('input',changed);
   field.addEventListener('change',changed);
  }
  if(!card)for(const item of document.querySelectorAll('#guidePick input'))item.addEventListener('input',changed);
- function clear(){
+ function clear(preserveText=false){
+  if(preserveText!==true){textBox.value='';displayed=false}
   version++;
   forgetUndo();
   pending=null;
@@ -1887,14 +1942,24 @@ function workFile(kind,ids){
    a.download='Gastfibel-'+kind+'.json';
    setTimeout(()=>URL.revokeObjectURL(url),30000);
    a.click();
-   status.textContent=local('Download angefordert. Keine Daten gesendet.','Download requested. Nothing sent.','Descărcare solicitată. Nu s-a trimis nimic.');
-  }catch{status.textContent=local('Speichern fehlgeschlagen.','Could not save the file.','Salvarea a eșuat.')}
+   status.textContent=local('Download angefordert. Keine Datei? Nutze die Textoption oben.','Download requested. No file? Use the text option above.','Descărcare solicitată. Nu ai primit fișierul? Folosește opțiunea de text de mai sus.');
+  }catch{
+   manual.open=true;
+   showText();
+   status.textContent=local('Download nicht möglich. Sichere den Text privat.','Download unavailable. Keep a private copy of the text.','Descărcare indisponibilă. Păstrează textul într-un loc privat.');
+  }
  };
- get('.openWork').onclick=()=>{clear();file.click()};
- file.onchange=async()=>{
-  const selected=file.files[0];
-  if(!selected)return;
+ get('.openWork').onclick=()=>{
   clear();
+  try{
+   file.click();
+   status.textContent=local('Keine Dateiauswahl? Füge den JSON-Text oben ein.','No file picker? Paste the JSON text above.','Nu apare selectorul de fișiere? Lipește textul JSON mai sus.');
+  }catch{manual.open=true;textBox.focus()}
+ };
+ file.onchange=()=>review(file.files[0]);
+ async function review(selected,preserveText=false){
+  if(!selected)return;
+  clear(preserveText);
   const token=version;
   try{
    if(selected.size>16384)throw Error();
