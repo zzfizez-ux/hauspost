@@ -38,16 +38,42 @@ section{padding:1.4rem 0;border-bottom:1px solid #aac2b4}
 footer{padding:0 0 2rem;font-size:1rem}
 @page{size:A4;margin:20mm}
 @media print{body{background:white;font:12pt/1.45 Arial}header,footer,.actions{display:none}main{width:100%;padding:0}section{break-inside:avoid;padding:12pt 0}h1{font-size:30pt}h2{font-size:16pt}}
+
+@media screen{
+ .skip{position:absolute;inset:0 auto auto 5%;transform:translateY(-150%);padding:.7rem 1rem;background:white}
+ .skip:focus{transform:none}
+ .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:.5rem 1rem;margin:0 0 1rem;font-size:1rem}
+ details{flex:1 1 14rem;min-width:0}
+ summary,.zoom{min-height:44px;cursor:pointer;font-weight:650}
+ summary{padding:.55rem 0}
+ .zoom,.langs{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+ .zoom input{width:1.25rem;height:1.25rem;margin:0;accent-color:#123e35}
+ details a{display:flex;padding:.4rem 0;gap:.6rem}
+ .langs{margin-top:.8rem;font-size:1rem}
+ .langs a{background:#e1ebdf;padding:.4rem .8rem;border-radius:20px}
+ .langs a:last-child{background:transparent;margin-left:auto}
+ :focus-visible{outline:3px solid #a43514;outline-offset:3px}
+ h2{scroll-margin:1.5rem}
+ h2:target{border-inline-start:4px solid #b84520;padding-inline-start:.6rem}
+ main:has(#large:checked) article p{font-size:1.45rem}
+ main:has(#large:checked) h2{font-size:2rem}
+ .draft{margin-top:1.6rem;border-top:1px solid #87a297;padding-top:1rem}
+ .draft a{font-weight:700}
+ .draft p{font-size:1rem}
+}
+@media print{.controls,.langs,.draft,.skip{display:none!important}}
 </style></head>
-<body><header><a href="index.html?lang=en">Gastfibel</a><nav aria-label="Language"><a href="guide-city-de.html" lang="de" hreflang="de">Deutsch</a><a href="guide-city-en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="guide-city-ro.html" lang="ro" hreflang="ro">Română</a></nav></header>
-<main><small>Gastfibel · Guest guide · Fictional example</small><h1>Market Square Loft</h1>
-<article><section><h2>Check-in · from 4 pm</h2><p>Get off at the Market Square stop. Walk under the arches to the blue door next to the bookshop. The lift on the right in the courtyard takes you to the third floor.</p></section>
-<section><h2>Wi-Fi and workspace</h2><p>The Wi-Fi card is in the top desk drawer. For video calls, slide the glass door shut between the study nook and the living room.</p></section>
-<section><h2>Saturday at the market</h2><p>Stallholders start setting up at 6 am. For a lie-in, close the windows facing the square the night before. Pick up fresh bread rolls by the fountain from 8 am.</p></section>
-<section><h2>Check-out · by 11 am</h2><p>Take your luggage down to the courtyard. Then drop the key into the green letterbox marked “Loft”. The courtyard gate opens from inside without a key.</p></section>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="index.html?lang=en">Gastfibel</a><nav aria-label="Language"><a href="guide-city-de.html" lang="de" hreflang="de">Deutsch</a><a href="guide-city-en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="guide-city-ro.html" lang="ro" hreflang="ro">Română</a></nav></header>
+<main id="content" tabindex="-1"><small>Gastfibel · Guest guide · Fictional example</small><h1>Market Square Loft</h1>
+<div class="controls"><details><summary>Chapters</summary><a href="#arrival"><span aria-hidden="true">01</span>Check-in · from 4 pm</a><a href="#wifi"><span aria-hidden="true">02</span>Wi-Fi and workspace</a><a href="#local"><span aria-hidden="true">03</span>Saturday at the market</a><a href="#departure"><span aria-hidden="true">04</span>Check-out · by 11 am</a></details>
+<label class="zoom"><input type="checkbox" id="large">Larger text</label></div>
+<article><section><h2 id="arrival" tabindex="-1">Check-in · from 4 pm</h2><p>Get off at the Market Square stop. Walk under the arches to the blue door next to the bookshop. The lift on the right in the courtyard takes you to the third floor.</p><div class="langs" role="group" aria-label="Other languages"><a id="arrival-de" lang="de" hreflang="de" href="guide-city-de.html#arrival" aria-labelledby="arrival-de arrival">Deutsch</a><a id="arrival-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#arrival" aria-labelledby="arrival-ro arrival">Română</a><a href="#content">↑ Back to top</a></div></section>
+<section><h2 id="wifi" tabindex="-1">Wi-Fi and workspace</h2><p>The Wi-Fi card is in the top desk drawer. For video calls, slide the glass door shut between the study nook and the living room.</p><div class="langs" role="group" aria-label="Other languages"><a id="wifi-de" lang="de" hreflang="de" href="guide-city-de.html#wifi" aria-labelledby="wifi-de wifi">Deutsch</a><a id="wifi-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#wifi" aria-labelledby="wifi-ro wifi">Română</a><a href="#content">↑ Back to top</a></div></section>
+<section><h2 id="local" tabindex="-1">Saturday at the market</h2><p>Stallholders start setting up at 6 am. For a lie-in, close the windows facing the square the night before. Pick up fresh bread rolls by the fountain from 8 am.</p><div class="langs" role="group" aria-label="Other languages"><a id="local-de" lang="de" hreflang="de" href="guide-city-de.html#local" aria-labelledby="local-de local">Deutsch</a><a id="local-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#local" aria-labelledby="local-ro local">Română</a><a href="#content">↑ Back to top</a></div></section>
+<section><h2 id="departure" tabindex="-1">Check-out · by 11 am</h2><p>Take your luggage down to the courtyard. Then drop the key into the green letterbox marked “Loft”. The courtyard gate opens from inside without a key.</p><div class="langs" role="group" aria-label="Other languages"><a id="departure-de" lang="de" hreflang="de" href="guide-city-de.html#departure" aria-labelledby="departure-de departure">Deutsch</a><a id="departure-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#departure" aria-labelledby="departure-ro departure">Română</a><a href="#content">↑ Back to top</a></div></section>
 </article>
 <div class="actions"><a class="primary" href="pdf/Gastfibel-city-en.pdf" download>Save PDF ↓</a>
-<a href="pdf/Gastfibel-city-en.pdf">Open PDF</a></div></main>
+<a href="pdf/Gastfibel-city-en.pdf">Open PDF</a></div><div class="draft"><a href="index.html?lang=en&amp;guide=city#anfrage" aria-describedby="hint">Draft an enquiry using this sample →</a><p id="hint">Only on this device. Nothing is sent.</p></div></main>
 <footer><a href="guide-lake-en.html">Other sample · Lake House →</a>
 <a href="index.html?lang=en&amp;guide=city">Interactive preview →</a></footer>
 </body></html>
