@@ -365,6 +365,8 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 .printHelp{font-size:1rem;margin:10px 0;overflow-wrap:anywhere}
 .printHelp a{display:inline-block;min-height:44px;padding-block:10px;text-decoration:underline}
 @media print{.printHelp{display:none!important}}
+#readSeparate{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;line-height:1.45}
+@media print{#readSeparate{display:none!important}}
 </style>
 </head>
 <body>
@@ -535,6 +537,7 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 <div id="offlineHelp"><span data-de="Im Browser offline öffnen, je Thema die Sprache wechseln und eine oder alle Sprachen drucken. Die HTML-Datei enthält nur Mustertexte." data-en="Open offline in your browser, switch languages by topic and print one or all languages. The HTML file contains sample text only." data-ro="Deschide fișierul în browser fără internet, schimbă limba pentru fiecare subiect și tipărește în una sau în toate limbile. Fișierul HTML conține doar textul demonstrativ.">Im Browser offline öffnen, je Thema die Sprache wechseln und eine oder alle Sprachen drucken. Die HTML-Datei enthält nur Mustertexte.</span>
 <span role="status" id="readerStatus"></span>
 <a id="readerRetry" download hidden data-de="Datei erneut speichern" data-en="Save file again" data-ro="Salvează din nou fișierul">Datei erneut speichern</a></div>
+<a id="readSeparate" target="_blank" rel="noopener noreferrer" data-de="Lesefassung in neuem Tab öffnen" data-en="Open reading view in a new tab" data-ro="Deschide versiunea de lectură într-o filă nouă">Lesefassung in neuem Tab öffnen</a>
 <div class="guideShare">
 <button type="button" id="copyGuide" data-de="Link zum Muster kopieren" data-en="Copy sample link" data-ro="Copiază linkul exemplului">Link zum Muster kopieren</button>
 <span id="guideNotice" role="status"></span>
@@ -630,6 +633,13 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 </div>
 <script>
 const $ = selector => document.querySelector(selector);
+const localFile=location.protocol==='file:';
+// File URLs cannot reliably replace their search parameters. Keep only the
+// sample identifier in history, never a property name or any user input.
+function saveLocalGuide(guide){
+ if(!localFile)return;
+ try{history.replaceState({...history.state,localGuide:guide},'')}catch{}
+}
 const demo = $('#demo'), request = $('#request'), form = $('form');
 const house = $('#house'), notes = $('#notes'), second = $('#second');
 const result = $('#result'), draft = $('#draft'), copy = $('#copy');
@@ -868,10 +878,10 @@ let returningToSample=false;
 $('#sampleEnquiry').onclick=()=>{
  if(!demo.open)return;
  syncAddress();
- if(['https:','http:'].includes(location.protocol)){
+ if(['https:','http:','file:'].includes(location.protocol)){
   const url=new URL(location.href);
   url.hash='anfrage';
-  try{history.pushState({gastfibelSample:selectedGuide(),requestPage:performance.timeOrigin},'',url.href)}catch{}
+  try{history.pushState({gastfibelSample:selectedGuide(),localGuide:selectedGuide(),requestPage:performance.timeOrigin},'',url.href)}catch{}
  }
  $('#backToCard').hidden=true;
  fromSample=true;
@@ -954,6 +964,11 @@ function selectDraftText(){
 }
 $('#txtSelect').onclick=selectDraftText;
 if(!['http:','https:'].includes(location.protocol))$('.guideShare').hidden=true;
+if(localFile){
+ for(const link of document.querySelectorAll('.locales a[lang]')){
+  link.href=location.pathname.split('/').pop()+'?lang='+link.lang;
+ }
+}
 let shareRevision=0;
 let readerUrl;
 function resetReader(){
@@ -1091,6 +1106,10 @@ function selectedGuide(){
  return $('#guideChoice').value==='city'?'city':'lake';
 }
 function syncAddress(restoringGuide=false){
+ if(localFile){
+  saveLocalGuide(demo.open||fromSample||restoringGuide===true?selectedGuide():null);
+  return;
+ }
  if(!['https:','http:'].includes(location.protocol))return;
  const url=new URL(location.href);
  if(language==='de')url.searchParams.delete('lang');
@@ -1138,7 +1157,7 @@ demo.onclose=()=>{
  resetGuideLink();
  if(request.open)return;
  // Only go back for an entry we created when opening a guide on this page.
- if(Number.isInteger(history.state?.gastfibelOpener)&&history.state.guidePage===performance.timeOrigin&&new URLSearchParams(location.search).has('guide')){
+ if(Number.isInteger(history.state?.gastfibelOpener)&&history.state.guidePage===performance.timeOrigin&&(localFile||new URLSearchParams(location.search).has('guide'))){
   closingGuide=true;
   history.back();
   return;
@@ -1221,12 +1240,14 @@ function showExample(trigger){
  if(trigger){
   sampleTrigger=trigger;
   const index=guideOpeners.indexOf(trigger);
-  if(index>=0&&['https:','http:'].includes(location.protocol)){
+  if(index>=0&&['https:','http:','file:'].includes(location.protocol)){
    const url=new URL(location.href);
-   url.searchParams.set('guide',selectedGuide());
-   if(language==='de')url.searchParams.delete('lang');
-   else url.searchParams.set('lang',language);
-   try{history.pushState({gastfibelOpener:index,guidePage:performance.timeOrigin},'',url.href)}catch{}
+   if(!localFile){
+    url.searchParams.set('guide',selectedGuide());
+    if(language==='de')url.searchParams.delete('lang');
+    else url.searchParams.set('lang',language);
+   }
+   try{history.pushState({gastfibelOpener:index,localGuide:selectedGuide(),guidePage:performance.timeOrigin},'',url.href)}catch{}
   }
  }
  renderGuideChoice();
@@ -1294,7 +1315,7 @@ function openLocalRequest(trigger){
  if(request.open)return;
  requestTrigger=trigger;
  const index=requestOpeners.indexOf(trigger);
- if(index>=0&&['https:','http:'].includes(location.protocol)&&location.hash!=='#anfrage'){
+ if(index>=0&&['https:','http:','file:'].includes(location.protocol)&&location.hash!=='#anfrage'){
   const url=new URL(location.href);
   url.hash='anfrage';
   try{history.pushState({gastfibelRequest:index,requestPage:performance.timeOrigin},'',url.href)}catch{}
@@ -1349,7 +1370,7 @@ request.onclose = () => {
   if(location.hash==='#anfrage'){
     const url=new URL(location.href);
     url.hash=requestTrigger===$('#transfer')?'karte':'';
-    try{history.replaceState(null,'',url.href)}catch{}
+    try{history.replaceState(localFile?{localGuide:demo.open?selectedGuide():null}:null,'',url.href)}catch{}
   }
   if(demo.open)$('#guideChoice').onchange();
   focusRequestOrigin();
@@ -1645,6 +1666,10 @@ function updateGuidePdf(){
  const guide=selectedGuide();
  const title=$(guide==='city'?'#cityTitle':'#demoTitle').textContent;
  const primary=$('#guidePdf');
+ const reading=$('#readSeparate');
+ reading.href=sampleAddress();
+ reading.hreflang=language;
+ reading.setAttribute('aria-label',reading.textContent+' · '+title);
  const others=$('#otherFiles');
  const names={de:'Deutsch',en:'English',ro:'Română'};
  const links=[];
@@ -1782,7 +1807,8 @@ $('#transfer').onclick=()=>{
 };
 function restoreAddress(initial=false){
  const query=new URLSearchParams(location.search);
- const guide=query.get('guide');
+ const guide=localFile&&(initial!==true||Object.hasOwn(history.state||{},'localGuide'))
+  ?history.state?.localGuide:query.get('guide');
  const sample=guide==='lake'||guide==='city';
  const enquiry=location.hash==='#anfrage';
  const returning=sample&&!enquiry&&(returningToSample||fromSample);
@@ -1802,7 +1828,7 @@ function restoreAddress(initial=false){
   focusGuideOrigin();
   return;
  }
- const lang=query.get('lang')||'de';
+ const lang=localFile&&initial!==true?language:query.get('lang')||'de';
  if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
  if(sample){
   $('#guideChoice').value=guide;
