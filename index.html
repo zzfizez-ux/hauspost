@@ -349,6 +349,23 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
  #destinations a:focus-visible{outline-offset:-2px}
  #destinations a:hover{background:#edf1e8}
  #destinations a[href="#anfrage"]{font-weight:bold}
+ @media(max-height:440px) and (min-width:500px){
+  #shortcuts[open] #destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,580px);column-gap:12px;max-height:calc(100dvh - 112px);padding:4px 10px}
+  #destinations li:nth-child(2){border-top:0}
+ }
+ @media(max-height:260px){#shortcuts[open] #destinations{max-height:60dvh}}
+ #demo[open],#request[open]{padding-top:0;scroll-padding-top:calc(var(--bar,56px) + 8px)}
+ dialog[open]>.row:first-child{position:sticky;top:0;z-index:5;background:#fffdf5;border-bottom:1px solid #b5c8bf;padding:5px 0;gap:8px}
+ dialog[open]>.row:first-child .close{min-height:44px}
+ @media(max-height:440px){
+  #demo[open],#request[open]{max-height:96dvh;padding-inline:14px}
+  dialog[open]>.row:first-child{padding:2px 0}
+  #request #draft,#request #notes{max-height:38dvh;min-height:72px}
+ }
+ @media(max-height:220px){
+  dialog[open]>.row:first-child{position:static}
+  #demo[open],#request[open]{scroll-padding-top:6px}
+ }
  .locales .toStart{margin-right:auto}
  #start:focus-visible,section[tabindex]:focus-visible{outline-offset:0}
  html:not(.interactive) #destinations :is(a[href="#anfrage"],a[href="#karte"]){display:none}
@@ -530,25 +547,25 @@ html:not(.interactive) #useWriting{display:none}
 <div lang="de" id="pdf-de" tabindex="-1"><h3>Deutsch</h3><div class="sampleRow"><h4>Haus am See</h4>
 <a class="readGuide" href="guide-lake-de.html" data-guide="lake" lang="de" aria-label="Lesen · Haus am See">Lesen</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF öffnen · Haus am See · neuer Tab">PDF öffnen</a>
-<a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF speichern · Haus am See · 127 kB">PDF speichern · 127 kB</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
+<a download hreflang="de" href="pdf/Gastfibel-lake-de.pdf" aria-label="PDF speichern · 127 kB · Haus am See">PDF speichern · 127 kB</a></div><div class="sampleRow"><h4>Loft am Markt</h4>
 <a class="readGuide" href="guide-city-de.html" data-guide="city" lang="de" aria-label="Lesen · Loft am Markt">Lesen</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF öffnen · Loft am Markt · neuer Tab">PDF öffnen</a>
-<a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF speichern · Loft am Markt · 129 kB">PDF speichern · 129 kB</a></div></div>
+<a download hreflang="de" href="pdf/Gastfibel-city-de.pdf" aria-label="PDF speichern · 129 kB · Loft am Markt">PDF speichern · 129 kB</a></div></div>
 <div lang="en" id="pdf-en" tabindex="-1"><h3>English</h3><div class="sampleRow"><h4>Lake House</h4>
 <a class="readGuide" href="guide-lake-en.html" data-guide="lake" lang="en" aria-label="Read · Lake House">Read</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Open PDF · Lake House · new tab">Open PDF</a>
-<a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Save PDF · Lake House · 126 kB">Save PDF · 126 kB</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
+<a download hreflang="en" href="pdf/Gastfibel-lake-en.pdf" aria-label="Save PDF · 126 kB · Lake House">Save PDF · 126 kB</a></div><div class="sampleRow"><h4>Market Square Loft</h4>
 <a class="readGuide" href="guide-city-en.html" data-guide="city" lang="en" aria-label="Read · Market Square Loft">Read</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Open PDF · Market Square Loft · new tab">Open PDF</a>
-<a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Save PDF · Market Square Loft · 128 kB">Save PDF · 128 kB</a></div></div>
+<a download hreflang="en" href="pdf/Gastfibel-city-en.pdf" aria-label="Save PDF · 128 kB · Market Square Loft">Save PDF · 128 kB</a></div></div>
 <div lang="ro" id="pdf-ro" tabindex="-1"><h3>Română</h3><div class="sampleRow"><h4>Casa de la lac</h4>
 <a class="readGuide" href="guide-lake-ro.html" data-guide="lake" lang="ro" aria-label="Citește · Casa de la lac">Citește</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Deschide PDF · Casa de la lac · filă nouă">Deschide PDF</a>
-<a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Salvează PDF · Casa de la lac · 128 kB">Salvează PDF · 128 kB</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
+<a download hreflang="ro" href="pdf/Gastfibel-lake-ro.pdf" aria-label="Salvează PDF · 128 kB · Casa de la lac">Salvează PDF · 128 kB</a></div><div class="sampleRow"><h4>Loft în Piața Centrală</h4>
 <a class="readGuide" href="guide-city-ro.html" data-guide="city" lang="ro" aria-label="Citește · Loft în Piața Centrală">Citește</a>
 <a target="_blank" rel="noopener noreferrer" type="application/pdf" hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Deschide PDF · Loft în Piața Centrală · filă nouă">Deschide PDF</a>
-<a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Salvează PDF · Loft în Piața Centrală · 130 kB">Salvează PDF · 130 kB</a></div></div>
-</div><article id="birkenhof" tabindex="-1" aria-labelledby="birkenTitle"><h3 id="birkenTitle" data-de="Birkenhof · Vier Seiten für den Aufenthalt" data-en="Birkenhof · A four-page guide to your stay" data-ro="Birkenhof · Patru pagini pentru sejurul vostru">Birkenhof · Vier Seiten für den Aufenthalt</h3><p data-de="Fiktives Beispiel. Wähle eine PDF-Sprache oder lies die vier Kapitel direkt hier. Im PDF kannst du unten auf jeder Seite zum gewünschten Kapitel springen." data-en="Fictional example. Choose a PDF language or read the four chapters below. Use the links at the bottom of each PDF page to jump between chapters." data-ro="Exemplu fictiv. Alege limba PDF-ului sau citește cele patru capitole aici. Linkurile din partea de jos a fiecărei pagini din PDF te duc la capitolul dorit.">Fiktives Beispiel. Wähle eine PDF-Sprache oder lies die vier Kapitel direkt hier. Im PDF kannst du unten auf jeder Seite zum gewünschten Kapitel springen.</p><div class="fullFiles"><div lang="de"><b>Deutsch</b><a href="pdf/Gastfibel-birkenhof-de.pdf" target="_blank" rel="noopener noreferrer" hreflang="de" aria-label="PDF öffnen · Birkenhof · Deutsch · neuer Tab">PDF öffnen ↗</a><a href="pdf/Gastfibel-birkenhof-de.pdf" download hreflang="de" aria-label="Speichern · Birkenhof · Deutsch · 76 kB">Speichern · 76 kB ↓</a></div><div lang="en"><b>English</b><a href="pdf/Gastfibel-birkenhof-en.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="Open PDF · Birkenhof · English · new tab">Open PDF ↗</a><a href="pdf/Gastfibel-birkenhof-en.pdf" download hreflang="en" aria-label="Save · Birkenhof · English · 75 kB">Save · 75 kB ↓</a></div><div lang="ro"><b>Română</b><a href="pdf/Gastfibel-birkenhof-ro.pdf" target="_blank" rel="noopener noreferrer" hreflang="ro" aria-label="Deschide PDF · Birkenhof · Română · filă nouă">Deschide PDF ↗</a><a href="pdf/Gastfibel-birkenhof-ro.pdf" download hreflang="ro" aria-label="Salvează · Birkenhof · Română · 76 kB">Salvează · 76 kB ↓</a></div></div><div class="birkenTools">
+<a download hreflang="ro" href="pdf/Gastfibel-city-ro.pdf" aria-label="Salvează PDF · 130 kB · Loft în Piața Centrală">Salvează PDF · 130 kB</a></div></div>
+</div><article id="birkenhof" tabindex="-1" aria-labelledby="birkenTitle"><h3 id="birkenTitle" data-de="Birkenhof · Vier Seiten für den Aufenthalt" data-en="Birkenhof · A four-page guide to your stay" data-ro="Birkenhof · Patru pagini pentru sejurul vostru">Birkenhof · Vier Seiten für den Aufenthalt</h3><p data-de="Fiktives Beispiel. Wähle eine PDF-Sprache oder lies die vier Kapitel direkt hier. Im PDF kannst du unten auf jeder Seite zum gewünschten Kapitel springen." data-en="Fictional example. Choose a PDF language or read the four chapters below. Use the links at the bottom of each PDF page to jump between chapters." data-ro="Exemplu fictiv. Alege limba PDF-ului sau citește cele patru capitole aici. Linkurile din partea de jos a fiecărei pagini din PDF te duc la capitolul dorit.">Fiktives Beispiel. Wähle eine PDF-Sprache oder lies die vier Kapitel direkt hier. Im PDF kannst du unten auf jeder Seite zum gewünschten Kapitel springen.</p><div class="fullFiles"><div lang="de"><b>Deutsch</b><a href="pdf/Gastfibel-birkenhof-de.pdf" target="_blank" rel="noopener noreferrer" hreflang="de" aria-label="PDF öffnen · Birkenhof · Deutsch · neuer Tab">PDF öffnen ↗</a><a href="pdf/Gastfibel-birkenhof-de.pdf" download hreflang="de" aria-label="Speichern · 76 kB ↓ · Birkenhof · Deutsch">Speichern · 76 kB ↓</a></div><div lang="en"><b>English</b><a href="pdf/Gastfibel-birkenhof-en.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="Open PDF · Birkenhof · English · new tab">Open PDF ↗</a><a href="pdf/Gastfibel-birkenhof-en.pdf" download hreflang="en" aria-label="Save · 75 kB ↓ · Birkenhof · English">Save · 75 kB ↓</a></div><div lang="ro"><b>Română</b><a href="pdf/Gastfibel-birkenhof-ro.pdf" target="_blank" rel="noopener noreferrer" hreflang="ro" aria-label="Deschide PDF · Birkenhof · Română · filă nouă">Deschide PDF ↗</a><a href="pdf/Gastfibel-birkenhof-ro.pdf" download hreflang="ro" aria-label="Salvează · 76 kB ↓ · Birkenhof · Română">Salvează · 76 kB ↓</a></div></div><div class="birkenTools">
 <button type="button" id="birkenSave" data-de="Birkenhof in 3 Sprachen offline lesen ↓" data-en="Read Birkenhof offline in 3 languages ↓" data-ro="Citește ghidul Birkenhof offline în 3 limbi ↓">Birkenhof in 3 Sprachen offline lesen ↓</button>
 <span id="birkenStatus" role="status"></span>
 <a id="birkenRetry" hidden download data-de="Datei erneut speichern" data-en="Save file again" data-ro="Salvează din nou fișierul">Datei erneut speichern</a></div>
@@ -562,7 +579,7 @@ html:not(.interactive) #useWriting{display:none}
 <details><summary data-de="Wann wäre die Mappe fertig?" data-en="When would my guide be ready?" data-ro="Când ar fi gata ghidul?">Wann wäre die Mappe fertig?</summary><p data-de="Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin." data-en="The preview does not reserve a delivery date. Once enquiries open, we’ll agree on the content and delivery date before you place an order." data-ro="Previzualizarea nu rezervă o dată de livrare. Când vei putea trimite cereri, vom stabili conținutul și termenul de livrare înainte de comandă.">Die Vorschau reserviert keinen Termin. Sobald Anfragen möglich sind, klären wir vor einem Auftrag die Inhalte und den Liefertermin.</p></details>
 </section>
 <section id="datenschutz" tabindex="-1" aria-labelledby="dataTitle"><h2 id="dataTitle" data-de="Datenschutzhinweise" data-en="Privacy information" data-ro="Informații despre confidențialitate">Datenschutzhinweise</h2><p data-de="Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen." data-en="Your browser creates the card and draft. Gastfibel does not save your entries for later visits. To resume later, save the card and enquiry as separate JSON files. Reopen each in its own section. Files are read only in your browser." data-ro="Cardul și cererea sunt create în browser. Gastfibel nu păstrează datele introduse pentru vizite viitoare. Pentru a continua mai târziu, salvează separat cardul și cererea ca fișiere JSON. Redeschide fiecare fișier în secțiunea sa. Fișierele sunt citite doar în browser.">Karte und Entwurf entstehen in deinem Browser. Gastfibel speichert deine Angaben nicht für spätere Besuche. Zum Weiterbearbeiten speicherst du Karte und Anfrage separat als JSON-Dateien. Öffne sie später im jeweiligen Bereich. Die Dateien werden nur im Browser gelesen.</p><p data-de="Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel." data-en="Saved files and copied text may contain your entries. The sample link button includes only the language and the selected example." data-ro="Fișierele salvate și textele copiate pot conține datele introduse. Linkul copiat cu butonul din exemplu include doar limba și exemplul ales.">Gespeicherte Dateien und kopierte Texte können deine Angaben enthalten. Der Button zum Kopieren eines Musterlinks übernimmt nur die Sprache und das gewählte Beispiel.</p><p data-de="GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken." data-en="GitHub Pages hosts this site. When you visit, GitHub logs and stores your IP address for security purposes." data-ro="Site-ul este găzduit de GitHub Pages. Când vizitezi pagina, GitHub înregistrează și stochează adresa ta IP din motive de securitate.">GitHub Pages stellt diese Seite bereit. Beim Aufruf protokolliert und speichert GitHub deine IP-Adresse zu Sicherheitszwecken.</p><a target="_blank" rel="noreferrer noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" data-de="Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)" data-en="How GitHub collects data (new tab)" data-ro="Cum colectează GitHub datele (în engleză, filă nouă)">Hinweise von GitHub zur Datenerfassung (Englisch, neuer Tab)</a></section>
-<div class="locales"><a class="toStart" href="#start" data-de="↑ Zum Seitenanfang" data-en="↑ Back to top" data-ro="↑ Înapoi sus">↑ Zum Seitenanfang</a><a href="./" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" lang="en" hreflang="en">English</a><a href="?lang=ro" lang="ro" hreflang="ro">Română</a></div><footer><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a><span data-de="Gastfibel · Vorschau" data-en="Gastfibel · Preview" data-ro="Gastfibel · Previzualizare">Gastfibel · Vorschau</span><a class="btn" href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></footer>
+<div class="locales" role="navigation" aria-label="Sprache und Seitenanfang"><a class="toStart" href="#start" data-de="↑ Zum Seitenanfang" data-en="↑ Back to top" data-ro="↑ Înapoi sus">↑ Zum Seitenanfang</a><a href="./" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" lang="en" hreflang="en">English</a><a href="?lang=ro" lang="ro" hreflang="ro">Română</a></div><footer><a href="#pdf" data-de="PDF-Muster" data-en="Sample PDFs" data-ro="Exemple PDF">PDF-Muster</a><a href="#datenschutz" data-de="Datenschutz" data-en="Privacy" data-ro="Confidențialitate">Datenschutz</a><span data-de="Gastfibel · Vorschau" data-en="Gastfibel · Preview" data-ro="Gastfibel · Previzualizare">Gastfibel · Vorschau</span><a class="btn" href="#anfrage" data-de="Anfrage vorbereiten ↗" data-en="Draft an enquiry ↗" data-ro="Pregătește cererea ↗">Anfrage vorbereiten ↗</a></footer>
 <dialog id="demo" aria-labelledby="demoTitle"><div class="row">
 <small data-de="Fiktives Beispiel" data-en="Fictional example" data-ro="Exemplu fictiv">Fiktives Beispiel</small><button class="close" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
 </div>
@@ -761,6 +778,25 @@ function validate(){
  $('#fixFields').hidden=!first;
  return first;
 }
+// Keep destinations clear of the dialog controls, including at larger text sizes.
+for(const dialog of [demo,request]){
+ const bar=dialog.firstElementChild;
+ if('ResizeObserver' in window)new ResizeObserver(()=>{
+  if(!dialog.open)return;
+  const height=bar.offsetHeight;
+  dialog.style.setProperty('--bar',height+'px');
+ }).observe(bar);
+ dialog.addEventListener('focusin',event=>{
+  const field=event.target;
+  if(bar.contains(field))return;
+  requestAnimationFrame(()=>{
+   if(!dialog.open||document.activeElement!==field||getComputedStyle(bar).position!=='sticky')return;
+   const top=bar.getBoundingClientRect().bottom+5;
+   const rect=field.getBoundingClientRect();
+   if(rect.top<top)dialog.scrollTop-=top-rect.top;
+  });
+ });
+}
 function focusRequestField(field){
  field.focus({preventScroll:true});
  field.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
@@ -770,7 +806,7 @@ function revealError(field){
  if(!request.open||field.getAttribute('aria-invalid')!=='true')return;
  const view=window.visualViewport;
  const box=request.getBoundingClientRect();
- const top=Math.max(box.top,view?.offsetTop||0);
+ const top=Math.max(box.top,request.firstElementChild.getBoundingClientRect().bottom,view?.offsetTop||0);
  const bottom=Math.min(box.bottom,view?view.offsetTop+view.height:box.bottom);
  const extra=Math.max(0,box.bottom-bottom);
  request.style.setProperty('--keyboard-space',extra+'px');
@@ -1289,6 +1325,7 @@ function setLanguage(code,writeAddress=true) {
    if(link.lang===language)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   }
+  $('.locales').setAttribute('aria-label',local('Sprache und Seitenanfang','Language and top of page','Limba și începutul paginii'));
   $('#siteLang').setAttribute('aria-label',t.language);
   $('#lang').setAttribute('aria-label',t.guide);
   document.querySelectorAll('.close').forEach(button => button.setAttribute('aria-label',t.close));
@@ -1764,13 +1801,14 @@ function updateGuidePdf(){
   link.href='pdf/'+file;
   link.download=file;
   link.setAttribute('hreflang',code);
-  link.setAttribute('aria-label',primary.dataset[language]+' · '+title+' · '+name+' · '+size);
+
   if(link===primary){
    link.textContent=primary.dataset[language]+' · '+size;
   }else{
    link.textContent=name+' · PDF · '+size+' ↓';
    links.push(link);
   }
+  link.setAttribute('aria-label',link.textContent+' · '+title+(link===primary?' · '+name:''));
  }
  others.replaceChildren(...links);
 }
