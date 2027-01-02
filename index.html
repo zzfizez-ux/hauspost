@@ -898,6 +898,13 @@ function resetTxt(){
  URL.revokeObjectURL(txtUrl);
  txtUrl=null;
 }
+// Resume only the in-memory draft. Never put form values into history.
+const draftLinks=[...document.querySelectorAll('a[href="#anfrage"]')];
+function refreshDraftLinks(){
+ for(const link of draftLinks){
+  link.textContent=result.hidden?link.dataset[language]:local('Entwurf ansehen','View draft','Vezi cererea');
+ }
+}
 function createDraft(){
  resetTxt();
  revision++;
@@ -908,6 +915,7 @@ function createDraft(){
  refreshPrintText();
  result.hidden=false;
  $('#resumeDraft').hidden=false;
+ refreshDraftLinks();
  $('#draftStatus').textContent=local('Entwurf bereit. Nichts gesendet.','Draft ready. Nothing sent.','Cererea este pregătită. Nu s-a trimis nimic.');
 }
 function invalidate(){
@@ -916,6 +924,7 @@ function invalidate(){
  revision++;
  result.hidden=true;
  $('#resumeDraft').hidden=true;
+ refreshDraftLinks();
  draft.value='';
  $('#reviewText').textContent=$('#paperDraft').textContent='';
  $('#compactStatus').textContent='';
@@ -956,6 +965,11 @@ function sameRequestPage(){
  return history.state?.requestPage===performance.timeOrigin;
 }
 let returningToSample=false;
+let lastRequestField=null;
+request.addEventListener('focusin',event=>{
+ const field=event.target;
+ if(field.matches('#house,#second,#reference,#notes,#outputLang,#draft,[id^="formPick"]'))lastRequestField=field;
+});
 $('#sampleEnquiry').onclick=()=>{
  if(!demo.open)return;
  syncAddress();
@@ -966,6 +980,7 @@ $('#sampleEnquiry').onclick=()=>{
  }
  $('#backToCard').hidden=true;
  fromSample=true;
+ lastRequestField=null;
  styleChoice.value=$('#guideChoice').value;
  if(!result.hidden)createDraft();
  demo.close();request.showModal();request.scrollTop=0;
@@ -1423,6 +1438,7 @@ function focusRequestOrigin(){
 }
 function openLocalRequest(trigger){
  if(request.open)return;
+ lastRequestField=null;
  requestTrigger=trigger;
  const index=requestOpeners.indexOf(trigger);
  if(index>=0&&['https:','http:','file:'].includes(location.protocol)&&location.hash!=='#anfrage'){
@@ -1433,7 +1449,8 @@ function openLocalRequest(trigger){
  $('#backToCard').hidden=trigger!==$('#transfer');
  request.showModal();
  request.scrollTop=0;
- $('#requestTitle').focus({preventScroll:true});
+ if(draftLinks.includes(trigger)&&!result.hidden)focusRequestField(draft);
+ else $('#requestTitle').focus({preventScroll:true});
 }
 for(const link of requestOpeners.slice(1)){
  link.setAttribute('aria-haspopup','dialog');
@@ -1456,14 +1473,16 @@ for(const link of requestOpeners.slice(1)){
   openLocalRequest(link);
  });
 }
-function check() {
+function check(restoreField=false) {
   if(location.hash==='#anfrage'){if(!request.open){
     const index=history.state?.gastfibelRequest;
     requestTrigger=Number.isInteger(index)?requestOpeners[index]||null:null;
     $('#backToCard').hidden=requestTrigger!==$('#transfer');
+    const resume=restoreField===true&&sameRequestPage()?lastRequestField:null;
     request.showModal();
     request.scrollTop=0;
-    $('#requestTitle').focus({preventScroll:true});
+    if(resume&&resume.getClientRects().length&&!resume.disabled)focusRequestField(resume);
+    else $('#requestTitle').focus({preventScroll:true});
   }}else if(request.open)request.close();
 }
 request.onclose = () => {
@@ -1928,7 +1947,9 @@ $('#transfer').onclick=()=>{
 };
 function restoreAddress(initial=false){
  const query=new URLSearchParams(location.search);
- const guide=localFile&&(initial!==true||Object.hasOwn(history.state||{},'localGuide'))
+ // The explicit return button names a specific guide. Its history entry
+ // may have been edited after Back, before the user chose Forward.
+ const guide=returningToSample?selectedGuide():localFile&&(initial!==true||Object.hasOwn(history.state||{},'localGuide'))
   ?history.state?.localGuide:query.get('guide');
  const sample=guide==='lake'||guide==='city';
  const enquiry=location.hash==='#anfrage';
@@ -1949,7 +1970,8 @@ function restoreAddress(initial=false){
   focusGuideOrigin();
   return;
  }
- const lang=localFile&&initial!==true?language:query.get('lang')||'de';
+ const leavingDialog=initial!==true&&!sample&&!enquiry&&(demo.open||request.open);
+ const lang=leavingDialog||localFile&&initial!==true?language:query.get('lang')||'de';
  if(!returning&&(initial===true||lang!==language))setLanguage(lang,false);
  if(sample){
   $('#guideChoice').value=guide;
@@ -1982,7 +2004,8 @@ function restoreAddress(initial=false){
    showFeedback(['Nach dem Neuladen können Angaben fehlen. Prüfe die Willkommenskarte und übernimm sie bei Bedarf erneut.','Some details may be missing after reloading. Check the welcome card and import it again if needed.','După reîncărcare pot lipsi unele date. Verifică mesajul și orele de pe card și preia din nou datele dacă este nevoie.']);
   }
   if(demo.open)demo.close();
-  check();
+  check(initial!==true);
+  if(leavingDialog)syncAddress();
  }
 }
 
