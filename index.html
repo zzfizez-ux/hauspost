@@ -220,6 +220,16 @@ html:not(.interactive) :is(#siteLang,.studio,.actions,.try,.previewNote,a[href="
 #fragen details a{display:inline-block;color:inherit;padding:12px 0;font-weight:bold}
 #fragen :is(summary,a):focus-visible{outline:3px solid currentColor;outline-offset:2px}
 #printReview{padding:0;margin:6px 0 12px;border-block:1px solid #bec7b9}
+#printLayout{display:block;width:100%;min-height:44px;margin:6px 0 12px;padding:8px;font-size:1rem;background:white;color:#123e35;border:1px solid #58776d;border-radius:10px}
+#reviewText[data-layout="dense"]{font-size:.92rem;line-height:1.28}
+#reviewText[data-layout="large"]{font-size:1.34rem;line-height:1.55}
+@media print{
+ #draftSheet[data-layout="dense"] #paperDraft{font:11pt/1.28 Arial,sans-serif}
+ #draftSheet[data-layout="dense"] h2{font-size:19pt;margin-top:8pt}
+ #draftSheet[data-layout="dense"] p{margin-bottom:8pt}
+ #draftSheet[data-layout="large"] #paperDraft{font:16pt/1.55 Arial,sans-serif}
+ #draftSheet[data-layout="large"] p{font-size:14pt}
+}
 #printReview summary{padding:12px 0;min-height:44px;overflow-wrap:anywhere}
 #printReview p{margin:0 0 10px;font-size:1rem}
 #compactChoice:not([hidden]){display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;margin:0 0 12px}
@@ -680,8 +690,14 @@ html:not(.interactive) #useWriting{display:none}
 <button id="txtSelect" type="button" data-de="Text markieren" data-en="Select text" data-ro="Selectează textul">Text markieren</button>
 </div>
 <div role="status" id="compactStatus"></div><details id="printReview">
-<summary data-de="Drucktext prüfen" data-en="Review print text" data-ro="Verifică textul pentru tipărire">Drucktext prüfen</summary>
+<summary data-de="Drucktext und Schriftgröße" data-en="Print text and size" data-ro="Text și mărime la tipărire">Drucktext und Schriftgröße</summary>
 <p data-de="Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert." data-en="The print dialog shows page breaks. The clipboard copy and TXT file stay unchanged." data-ro="Poți verifica paginarea în fereastra de tipărire. Textul copiat și fișierul TXT rămân neschimbate.">Die Seitenumbrüche siehst du im Druckdialog. Kopie und TXT-Datei bleiben unverändert.</p>
+<label for="printLayout" data-de="Schrift im Ausdruck" data-en="Print size" data-ro="Mărimea textului tipărit">Schrift im Ausdruck</label>
+<select id="printLayout" aria-controls="reviewText">
+<option value="normal" data-de="Standard · 12 pt" data-en="Standard · 12 pt" data-ro="Standard · 12 pt">Standard · 12 pt</option>
+<option value="dense" data-de="Platzsparend · 11 pt" data-en="Compact · 11 pt" data-ro="Compact · 11 pt">Platzsparend · 11 pt</option>
+<option value="large" data-de="Groß · 16 pt" data-en="Large · 16 pt" data-ro="Mare · 16 pt">Groß · 16 pt</option>
+</select>
 <label id="compactChoice" hidden><input type="checkbox" id="compactPrint" aria-controls="reviewText"><span data-de="Leerzeilen in meinen Notizen nur beim Drucken entfernen" data-en="Remove blank lines from my notes for printing only" data-ro="Elimină rândurile goale din notițe doar la tipărire">Leerzeilen in meinen Notizen nur beim Drucken entfernen</span></label>
 <div id="reviewText" dir="auto"></div>
 </details><button type="button" id="printDraft" data-de="Entwurf drucken / als PDF speichern" data-en="Print draft / Save as PDF" data-ro="Tipărește cererea / Salvează ca PDF">Entwurf drucken / als PDF speichern</button>
@@ -881,12 +897,22 @@ function formatDraft(topics){
 }
 function refreshPrintText(){
  const original=outputNotes();
- const compact=original.split('\n').filter(line=>line.trim()).join('\n');
+ // Preserve paragraph boundaries without producing pages of blank lines.
+ const lines=original.split('\n');
+ const compact=lines.filter(line=>line.trim()).join('\n');
+ const spaced=lines.map(line=>line.trim()?line:'').join('\n').replace(/\n{3,}/g,'\n\n');
  const toggle=$('#compactPrint');
+ const layout=$('#printLayout');
  $('#compactChoice').hidden=original===compact;
  if(original===compact)toggle.checked=false;
- $('#compactStatus').textContent=toggle.checked?local('Druck ohne Leerzeilen in den Notizen.','Printing notes without blank lines.','Notițele se tipăresc fără rânduri goale.'):'';
- const text=toggle.checked?formatDraft(compact):draft.value;
+ const notices=[];
+ if(layout.value!=='normal')notices.push(layout.selectedOptions[0].textContent);
+ if(toggle.checked)notices.push(local('Druck ohne Leerzeilen in den Notizen.','Printing notes without blank lines.','Notițele se tipăresc fără rânduri goale.'));
+ else if(spaced!==original)notices.push(local('Nur im Druck bleibt zwischen Absätzen eine Leerzeile.','Printing keeps one blank line between paragraphs.','La tipărire se păstrează un singur rând gol între paragrafe.'));
+ $('#compactStatus').textContent=notices.join(' · ');
+ const printNotes=toggle.checked?compact:spaced;
+ const text=printNotes===original?draft.value:formatDraft(printNotes);
+ $('#reviewText').dataset.layout=$('#draftSheet').dataset.layout=layout.value;
  $('#reviewText').textContent=$('#paperDraft').textContent=text;
 }
 let txtUrl;
@@ -997,7 +1023,7 @@ for(const jump of document.querySelectorAll('#editDraft button')){
   focusRequestField(target);
  };
 }
-$('#compactPrint').onchange=()=>{
+$('#printLayout').onchange=$('#compactPrint').onchange=()=>{
  if(!result.hidden&&draft.value)refreshPrintText();
 };
 function prepareDraftPrint(){
