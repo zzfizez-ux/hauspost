@@ -38,16 +38,42 @@ section{padding:1.4rem 0;border-bottom:1px solid #aac2b4}
 footer{padding:0 0 2rem;font-size:1rem}
 @page{size:A4;margin:20mm}
 @media print{body{background:white;font:12pt/1.45 Arial}header,footer,.actions{display:none}main{width:100%;padding:0}section{break-inside:avoid;padding:12pt 0}h1{font-size:30pt}h2{font-size:16pt}}
+
+@media screen{
+ .skip{position:absolute;inset:0 auto auto 5%;transform:translateY(-150%);padding:.7rem 1rem;background:white}
+ .skip:focus{transform:none}
+ .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:.5rem 1rem;margin:0 0 1rem;font-size:1rem}
+ details{flex:1 1 14rem;min-width:0}
+ summary,.zoom{min-height:44px;cursor:pointer;font-weight:650}
+ summary{padding:.55rem 0}
+ .zoom,.langs{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+ .zoom input{width:1.25rem;height:1.25rem;margin:0;accent-color:#123e35}
+ details a{display:flex;padding:.4rem 0;gap:.6rem}
+ .langs{margin-top:.8rem;font-size:1rem}
+ .langs a{background:#e1ebdf;padding:.4rem .8rem;border-radius:20px}
+ .langs a:last-child{background:transparent;margin-left:auto}
+ :focus-visible{outline:3px solid #a43514;outline-offset:3px}
+ h2{scroll-margin:1.5rem}
+ h2:target{border-inline-start:4px solid #b84520;padding-inline-start:.6rem}
+ main:has(#large:checked) article p{font-size:1.45rem}
+ main:has(#large:checked) h2{font-size:2rem}
+ .draft{margin-top:1.6rem;border-top:1px solid #87a297;padding-top:1rem}
+ .draft a{font-weight:700}
+ .draft p{font-size:1rem}
+}
+@media print{.controls,.langs,.draft,.skip{display:none!important}}
 </style></head>
-<body><header><a href="index.html?lang=de">Gastfibel</a><nav aria-label="Sprache"><a href="guide-city-de.html" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="guide-city-en.html" lang="en" hreflang="en">English</a><a href="guide-city-ro.html" lang="ro" hreflang="ro">Română</a></nav></header>
-<main><small>Gastfibel · Gästemappe · Fiktives Beispiel</small><h1>Loft am Markt</h1>
-<article><section><h2>Anreise · ab 16 Uhr</h2><p>Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock.</p></section>
-<section><h2>WLAN und Arbeiten</h2><p>Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu.</p></section>
-<section><h2>Samstag auf dem Markt</h2><p>Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen.</p></section>
-<section><h2>Abreise · bis 11 Uhr</h2><p>Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel.</p></section>
+<body><a class="skip" href="#content">Zum Inhalt</a><header><a href="index.html?lang=de">Gastfibel</a><nav aria-label="Sprache"><a href="guide-city-de.html" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="guide-city-en.html" lang="en" hreflang="en">English</a><a href="guide-city-ro.html" lang="ro" hreflang="ro">Română</a></nav></header>
+<main id="content" tabindex="-1"><small>Gastfibel · Gästemappe · Fiktives Beispiel</small><h1>Loft am Markt</h1>
+<div class="controls"><details><summary>Kapitel</summary><a href="#arrival"><span aria-hidden="true">01</span>Anreise · ab 16 Uhr</a><a href="#wifi"><span aria-hidden="true">02</span>WLAN und Arbeiten</a><a href="#local"><span aria-hidden="true">03</span>Samstag auf dem Markt</a><a href="#departure"><span aria-hidden="true">04</span>Abreise · bis 11 Uhr</a></details>
+<label class="zoom"><input type="checkbox" id="large">Größere Schrift</label></div>
+<article><section><h2 id="arrival" tabindex="-1">Anreise · ab 16 Uhr</h2><p>Steigt an der Haltestelle Markt aus. Geht unter den Arkaden zur blauen Tür neben der Buchhandlung. Im Innenhof findet ihr rechts den Aufzug in den dritten Stock.</p><div class="langs" role="group" aria-label="In anderen Sprachen"><a id="arrival-en" lang="en" hreflang="en" href="guide-city-en.html#arrival" aria-labelledby="arrival-en arrival">English</a><a id="arrival-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#arrival" aria-labelledby="arrival-ro arrival">Română</a><a href="#content">↑ Zum Anfang</a></div></section>
+<section><h2 id="wifi" tabindex="-1">WLAN und Arbeiten</h2><p>Die WLAN-Karte liegt in der oberen Schreibtischschublade. Für Videogespräche schiebt ihr die Glastür zwischen Arbeitsnische und Wohnzimmer zu.</p><div class="langs" role="group" aria-label="In anderen Sprachen"><a id="wifi-en" lang="en" hreflang="en" href="guide-city-en.html#wifi" aria-labelledby="wifi-en wifi">English</a><a id="wifi-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#wifi" aria-labelledby="wifi-ro wifi">Română</a><a href="#content">↑ Zum Anfang</a></div></section>
+<section><h2 id="local" tabindex="-1">Samstag auf dem Markt</h2><p>Ab 6 Uhr bauen die Händler ihre Stände auf. Wenn ihr ausschlafen möchtet, schließt abends die Fenster zum Platz. Frische Brötchen gibt es ab 8 Uhr am Brunnen.</p><div class="langs" role="group" aria-label="In anderen Sprachen"><a id="local-en" lang="en" hreflang="en" href="guide-city-en.html#local" aria-labelledby="local-en local">English</a><a id="local-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#local" aria-labelledby="local-ro local">Română</a><a href="#content">↑ Zum Anfang</a></div></section>
+<section><h2 id="departure" tabindex="-1">Abreise · bis 11 Uhr</h2><p>Nehmt euer Gepäck mit in den Innenhof. Werft dann den Schlüssel in den grünen Briefkasten mit der Aufschrift „Loft“. Das Hoftor öffnet ihr von innen ohne Schlüssel.</p><div class="langs" role="group" aria-label="In anderen Sprachen"><a id="departure-en" lang="en" hreflang="en" href="guide-city-en.html#departure" aria-labelledby="departure-en departure">English</a><a id="departure-ro" lang="ro" hreflang="ro" href="guide-city-ro.html#departure" aria-labelledby="departure-ro departure">Română</a><a href="#content">↑ Zum Anfang</a></div></section>
 </article>
 <div class="actions"><a class="primary" href="pdf/Gastfibel-city-de.pdf" download>PDF speichern ↓</a>
-<a href="pdf/Gastfibel-city-de.pdf">PDF öffnen</a></div></main>
+<a href="pdf/Gastfibel-city-de.pdf">PDF öffnen</a></div><div class="draft"><a href="index.html?lang=de&amp;guide=city#anfrage" aria-describedby="hint">Entwurf mit diesem Muster erstellen →</a><p id="hint">Nur auf diesem Gerät. Es wird nichts gesendet.</p></div></main>
 <footer><a href="guide-lake-de.html">Zweites Beispiel · Haus am See →</a>
 <a href="index.html?lang=de&amp;guide=city">Interaktive Vorschau →</a></footer>
 </body></html>
