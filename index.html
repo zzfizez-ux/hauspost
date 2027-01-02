@@ -548,10 +548,12 @@ html:not(.interactive) .readGuide{display:none}
 </div>
 <details class="workFile" id="draftWork"><summary data-de="Anfrage sichern oder weiterbearbeiten" data-en="Save or resume your enquiry" data-ro="Salvează sau reia cererea">Anfrage sichern oder weiterbearbeiten</summary>
 <p data-de="Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload." data-en="Save unfinished work as a JSON file and reopen it here. It contains your entries in plain text. Keep it private. Nothing is uploaded." data-ro="Poți salva datele incomplete într-un fișier JSON și îl poți redeschide aici. Fișierul conține datele introduse în clar. Păstrează-l privat. Nu se încarcă pe server.">Auch unvollständige Angaben kannst du als JSON-Datei speichern und hier wieder öffnen. Die Datei enthält deine Eingaben im Klartext. Bewahre sie privat auf. Kein Upload.</p>
+<p data-de="Die Datei merkt sich die Entwurfssprache. Bei „Wie die Website“ gilt die Sprache beim Öffnen. Eigene Notizen werden nicht übersetzt." data-en="The file remembers your draft language. “Same as website” uses the site language when reopened. Your own notes are not translated." data-ro="Fișierul păstrează limba cererii. „La fel ca site-ul” folosește limba site-ului la redeschidere. Notițele proprii nu se traduc.">Die Datei merkt sich die Entwurfssprache. Bei „Wie die Website“ gilt die Sprache beim Öffnen. Eigene Notizen werden nicht übersetzt.</p>
 <button type="button" class="saveWork" data-de="Arbeitsdatei speichern ↓" data-en="Save work file ↓" data-ro="Salvează fișierul de lucru ↓">Arbeitsdatei speichern ↓</button>
 <button type="button" class="openWork" data-de="JSON-Datei auswählen" data-en="Choose JSON file" data-ro="Alege fișierul JSON">JSON-Datei auswählen</button>
 <input type="file" accept=".json,application/json" hidden tabindex="-1">
 <div class="workStatus" role="status"></div>
+<button hidden class="continueWork" type="button" data-de="Entwurf aus den Angaben erstellen" data-en="Create draft from these details" data-ro="Generează cererea din aceste date">Entwurf aus den Angaben erstellen</button>
 <button type="button" class="undoWork" hidden data-de="Übernahme rückgängig machen" data-en="Undo import" data-ro="Anulează importul">Übernahme rückgängig machen</button>
 <div class="pending" hidden><p data-de="Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert." data-en="Choose which changes to apply. Empty fields and deselected topics start unchecked." data-ro="Alege modificările dorite. Câmpurile goale și subiectele deselectate sunt inițial nebifate.">Wähle die Änderungen aus. Leere Felder und abgewählte Themen bleiben zunächst unmarkiert.</p><div class="summaryWork" dir="auto"></div>
 <button type="button" class="applyWork" data-de="Angaben übernehmen" data-en="Apply entries" data-ro="Aplică datele">Angaben übernehmen</button>
@@ -1694,6 +1696,7 @@ $('#printCard').onclick=()=>{
  }
 };
 // Only update values still owned by the last explicit card transfer.
+let restoredTimes=false;
 let picked=false, importedName=null, importedNotes=null, importedTimes=null;
 function outputNotes(){
  return importedTimes&&notes.value===importedNotes?timeNotes(importedTimes,outputCode()).trim():notes.value.trim();
@@ -1708,7 +1711,7 @@ function translateImportedTimes(){
  }
 }
 house.addEventListener('input',()=>{importedName=null});
-notes.addEventListener('input',()=>{importedNotes=importedTimes=null});
+notes.addEventListener('input',()=>{restoredTimes=false;importedNotes=importedTimes=null});
 second.onchange=()=>{picked=true;form.oninput()};
 $('#transfer').onclick=()=>{
  const a=$('#arrival'),d=$('#departure');
@@ -1717,7 +1720,7 @@ $('#transfer').onclick=()=>{
  const times={arrival:a.value,departure:d.value,note:noteField(cardLanguageCode()).value.trim()};
  const text=timeNotes(times);
  const keepName=!!house.value.trim()&&house.value!==importedName;
- const keepNotes=!!notes.value.trim()&&notes.value!==importedNotes;
+ const keepNotes=!!notes.value.trim()&&(restoredTimes||notes.value!==importedNotes);
  const original=[house.value,notes.value,second.value];
  const clearOldName=!name&&!!importedName&&house.value===importedName;
  if(!keepName&&(name||clearOldName)){
@@ -1725,6 +1728,7 @@ $('#transfer').onclick=()=>{
   importedName=name||null;
  }
  if(!keepNotes){
+  restoredTimes=false;
   importedTimes=times;
   notes.value=importedNotes=text;
  }
@@ -1805,6 +1809,36 @@ function workFile(kind,ids){
  const get=selector=>panel.querySelector(selector);
  const file=get('input'),status=get('.workStatus'),preview=get('.pending'),summary=get('.summaryWork');
  const fields=ids.map(id=>$('#'+id));
+ // Keep the original positional file format readable by previous releases.
+ if(!card)fields.push(outputLang);
+ const resume=get('.continueWork');
+ if(resume)resume.onclick=()=>form.requestSubmit();
+ function fileData(){
+  const data=snapshot();
+  if(!card){
+   data.output=data.fields.pop();
+   if(importedTimes&&notes.value===importedNotes){
+    const {arrival,departure}=importedTimes;
+    data.times={arrival,departure,lang:language};
+   }
+  }
+  return data;
+ }
+ function prepare(data){
+  if(card)return null;
+  if(!Array.isArray(data?.fields)||data.fields.length!==ids.length)throw Error();
+  data.fields.push(Object.hasOwn(data,'output')?data.output:outputLang.value);
+  if(!Object.hasOwn(data,'times'))return null;
+  const {arrival,departure,lang}=data.times;
+  const clock=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+  if(!clock(arrival)||!clock(departure)||!['de','en','ro'].includes(lang))throw Error();
+  const raw=data.fields[3];
+  if(typeof raw!=='string'||raw.length>notes.maxLength)throw Error();
+  const times={arrival,departure,note:raw.split('\n').slice(2).join('\n')};
+  if(timeNotes(times,lang)!==raw)throw Error();
+  data.fields[3]=timeNotes(times);
+  return times;
+ }
  let pending=null,version=0,previous=null;
  const undo=get('.undoWork'),apply=get('.applyWork');
  const equal=(a,b)=>a.every((v,i)=>v===b[i]);
@@ -1828,6 +1862,7 @@ function workFile(kind,ids){
   file.value='';
   summary.textContent='';
   preview.hidden=true;
+  if(resume)resume.hidden=true;
   status.textContent='';
  }
  function snapshot(){
@@ -1847,7 +1882,7 @@ function workFile(kind,ids){
   clear();
   try{
    const a=document.createElement('a');
-   const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+   const url=URL.createObjectURL(new Blob([JSON.stringify(fileData())],{type:'application/json'}));
    a.href=url;
    a.download='Gastfibel-'+kind+'.json';
    setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -1865,6 +1900,7 @@ function workFile(kind,ids){
    if(selected.size>16384)throw Error();
    const data=JSON.parse(await selected.text());
    if(token!==version)return;
+   const times=prepare(data);
    if(!valid(data))throw Error();
    const before=snapshot().fields;
    const choices=[];
@@ -1876,7 +1912,8 @@ function workFile(kind,ids){
    };
    fields.forEach((el,i)=>{
     const value=data.fields[i];
-    if(value===before[i])return;
+    const timeChange=el===notes&&!!times!==!!(importedTimes&&notes.value===importedNotes);
+    if(value===before[i]&&!timeChange)return;
     const label=document.createElement('label');
     const box=document.createElement('input');
     box.type='checkbox';
@@ -1888,6 +1925,11 @@ function workFile(kind,ids){
     const current=document.createElement('span'),next=document.createElement('span');
     current.textContent=local('Bisher: ','Current: ','Acum: ')+readable(el,before[i]);
     next.textContent=local('Datei: ','File: ','Fișier: ')+readable(el,value);
+    if(el===notes&&(times||timeChange)){
+     const mode=auto=>auto?local(' (Zeiten folgen der Entwurfssprache)',' (Time labels follow draft language)',' (Etichetele orelor urmează limba cererii)'):local(' (Unveränderter Text)',' (Fixed text)',' (Text fix)');
+     current.textContent+=mode(importedTimes&&notes.value===importedNotes);
+     next.textContent+=mode(times);
+    }
     group.append(title,current,next);
     label.append(box,group);
     summary.append(label);
@@ -1895,10 +1937,11 @@ function workFile(kind,ids){
     box.onchange=()=>{apply.disabled=!choices.some(item=>item.box.checked)};
    });
    if(!choices.length){
+    if(resume)resume.hidden=false;
     status.textContent=local('Die Angaben stimmen bereits überein.','All entries already match.','Toate datele coincid deja.');
     return;
    }
-   pending={before,choices};
+   pending={before,choices,times};
    choices[0].box.onchange();
    summary.tabIndex=-1;
    preview.hidden=false;
@@ -1919,7 +1962,10 @@ function workFile(kind,ids){
   if(card){
    $('#noteVariants').open=cardCodes.some(code=>$('#note-'+code).value);
    renderCard();
-  }else invalidate();
+  }else{
+   for(const node of document.querySelectorAll('.pasteNotice'))node.textContent='';
+   invalidate();
+  }
  }
  function stale(){
   clear();
@@ -1927,29 +1973,42 @@ function workFile(kind,ids){
  }
  apply.onclick=()=>{
   if(!pending||apply.disabled)return;
-  const {before,choices}=pending;
+  const {before,choices,times}=pending;
   if(!equal(before,snapshot().fields))return stale();
   const values=before.slice();
   for(const item of choices)if(item.box.checked)values[item.i]=item.value;
   clear();
-  previous={before,values,picked,importedName,importedNotes,importedTimes};
+  previous={before,values,picked,importedName,importedNotes,importedTimes,restoredTimes,
+   ready:!card&&!result.hidden,compact:$('#compactPrint').checked};
   if(!card){
    if(before[0]!==values[0])importedName=null;
    if(before[1]!==values[1])picked=true;
-   if(before[3]!==values[3])importedNotes=importedTimes=null;
+   if(choices.some(item=>item.i===3&&item.box.checked)){
+    importedTimes=times;
+    restoredTimes=!!times;
+    importedNotes=times?values[3]:null;
+   }
   }
   write(values);
   status.textContent=local('Auswahl übernommen.','Selection applied.','Selecția a fost aplicată.');
+  if(resume){
+   resume.hidden=false;
+   status.textContent+=' '+$('label[for="outputLang"]').textContent+': '+outputLang.selectedOptions[0].textContent+'.';
+  }
   undo.hidden=false;
-  undo.focus();
+  (resume||undo).focus();
  };
  undo.onclick=()=>{
   if(!previous)return;
   if(!equal(previous.values,snapshot().fields))return stale();
   const state=previous;
   clear();
-  if(!card)({picked,importedName,importedNotes,importedTimes}=state);
+  if(!card)({picked,importedName,importedNotes,importedTimes,restoredTimes}=state);
   write(state.before);
+  if(state.ready){
+   $('#compactPrint').checked=state.compact;
+   createDraft();
+  }
   status.textContent=local('Frühere Angaben wiederhergestellt.','Previous entries restored.','Datele anterioare au fost restaurate.');
   get('.openWork').focus();
  };
